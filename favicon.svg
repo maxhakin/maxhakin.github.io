@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<!-- DAX Interactive logo: a mint square, coral triangles top and bottom, and black lines (left edge, an X, a crossbar) -->
+	<clipPath id="c"><rect width="32" height="32"/></clipPath>
+	<g clip-path="url(#c)">
+		<rect width="32" height="32" fill="#8fe0cf"/>
+		<path d="M0 0H32L16 16Z" fill="#d95b45"/>
+		<path d="M16 16 26.4 26.4H5.6Z" fill="#d95b45"/>
+		<g stroke="#111" stroke-width="2.2" fill="none">
+			<path d="M1.1 0V32"/>
+			<path d="M0 0 32 32M0 32 32 0" stroke-linecap="square"/>
+			<path d="M5.6 26.4H26.4"/>
+		</g>
+	</g>
+</svg>
