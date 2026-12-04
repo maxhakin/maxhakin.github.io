@@ -15,7 +15,7 @@ The site serves two separate audiences, and the two halves are kept apart on pur
 
 | Address | Use | Where it appears |
 |---|---|---|
-| `support@daxinteractive.com` | Player support and privacy questions | All privacy policies (`quiltz/privacy/`, `stepquest/privacy/`, `mindbodysoul/privacy/`) |
+| `support@daxinteractive.com` | Player support and privacy questions | All privacy policies (`quiltz/privacy/`, `stepquest/privacy/`, `mindbodysoul/privacy/`) and `quiltz/support/` |
 | `hello@daxinteractive.com` | Client project enquiries (links pre-fill the subject "Project enquiry") | Portfolio pages (`portfolio/`, `portfolio/quiltz/`) |
 
 Don't mix them up: player-facing pages use `support@`, client-facing pages use `hello@`.
@@ -29,6 +29,7 @@ Public:
 - `stepquest/privacy/index.html`: StepQuest's privacy policy (its address is given to App Store Connect, so don't move it)
 - `quiltz/index.html`: about Quiltz (screenshots in `quiltz/images/`)
 - `quiltz/privacy/index.html`: Quiltz's privacy policy (its address goes in the game's Settings and App Store Connect, so don't move it). The source draft lives in the game's repo at `PocketPatterns/docs/privacy_policy.md`; keep the two in step.
+- `quiltz/support/index.html`: Quiltz's support page (its address goes in App Store Connect as the Support URL, so don't move it). The source draft lives in the game's repo at `PocketPatterns/docs/support_page.md`; keep the two in step.
 - `mindbodysoul/index.html`: about Mind, Body, Soul (own style in `mindbodysoul/mbs.css`, which also holds the Home-screen illustration `.mbs-phone`)
 - `mindbodysoul/privacy/index.html`: Mind, Body, Soul's privacy policy (its address goes in the app's `MBSPrivacyPolicyURL` and App Store Connect, so don't move it). The source draft lives in the app's repo at `MindBodySoul/docs/privacy-policy.html`; keep the two in step.
 - `legacy/index.html`: about Legacy
