@@ -15,7 +15,7 @@ The site serves two separate audiences, and the two halves are kept apart on pur
 
 | Address | Use | Where it appears |
 |---|---|---|
-| `support@daxinteractive.com` | Player support and privacy questions | Both privacy policies (`quiltz/privacy/`, `stepquest/privacy/`) |
+| `support@daxinteractive.com` | Player support and privacy questions | All privacy policies (`quiltz/privacy/`, `stepquest/privacy/`, `mindbodysoul/privacy/`) |
 | `hello@daxinteractive.com` | Client project enquiries (links pre-fill the subject "Project enquiry") | Portfolio pages (`portfolio/`, `portfolio/quiltz/`) |
 
 Don't mix them up: player-facing pages use `support@`, client-facing pages use `hello@`.
@@ -29,6 +29,8 @@ Public:
 - `stepquest/privacy/index.html`: StepQuest's privacy policy (its address is given to App Store Connect, so don't move it)
 - `quiltz/index.html`: about Quiltz (screenshots in `quiltz/images/`)
 - `quiltz/privacy/index.html`: Quiltz's privacy policy (its address goes in the game's Settings and App Store Connect, so don't move it). The source draft lives in the game's repo at `PocketPatterns/docs/privacy_policy.md`; keep the two in step.
+- `mindbodysoul/index.html`: about Mind, Body, Soul (own style in `mindbodysoul/mbs.css`, which also holds the Home-screen illustration `.mbs-phone`)
+- `mindbodysoul/privacy/index.html`: Mind, Body, Soul's privacy policy (its address goes in the app's `MBSPrivacyPolicyURL` and App Store Connect, so don't move it). The source draft lives in the app's repo at `MindBodySoul/docs/privacy-policy.html`; keep the two in step.
 - `legacy/index.html`: about Legacy
 
 Client portfolio (unlinked, `noindex`):
@@ -36,3 +38,4 @@ Client portfolio (unlinked, `noindex`):
 - `portfolio/index.html`: client portfolio home (own style in `portfolio/portfolio.css`)
 - `portfolio/quiltz/index.html`: Quiltz case study (Quiltz styles plus `portfolio/quiltz/case.css`, screenshots in `portfolio/quiltz/images/`)
 - `portfolio/stepquest/index.html`: StepQuest case study (own style in `portfolio/stepquest/case.css`; drawn from the game repo's `StepQuest2/docs/`)
+- `portfolio/mindbodysoul/index.html`: Mind, Body, Soul case study (own style in `portfolio/mindbodysoul/case.css`, plus `/mindbodysoul/mbs.css` for the phone illustration; drawn from the app repo's specs and `CLAUDE.md` decision log)

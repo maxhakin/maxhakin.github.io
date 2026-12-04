@@ -42,6 +42,7 @@
 .game.wide { grid-column: 1 / -1; flex-direction: row; }
 .game.wide .art { flex: 1.15; min-height: 380px; }
 .game.wide .body { flex: 1; align-self: center; }
+.game.wide.flip { flex-direction: row-reverse; }
 
 .game .art { position: relative; min-height: 280px; overflow: hidden; }
 .game .body { padding: 26px 28px 28px; }
@@ -108,6 +109,19 @@
 	background: linear-gradient(180deg, transparent 55%, rgba(11, 15, 23, .55));
 }
 
+/* Mind, Body, Soul: three soft overlapping circles, like the app icon */
+.art.mbs { background: #fbfaf7; min-height: 340px; }
+.art.mbs span {
+	position: absolute;
+	width: 46%; aspect-ratio: 1; border-radius: 50%;
+	mix-blend-mode: multiply;
+	font-weight: 700; font-size: 18px; color: #1d1d1f;
+	display: flex; padding: 12%;
+}
+.art.mbs .m { left: 14%; top: 50%; transform: translateY(-78%); background: #d9d5e8; align-items: flex-start; }
+.art.mbs .b { right: 14%; top: 50%; transform: translateY(-78%); background: #c7d9c4; align-items: flex-start; justify-content: flex-end; }
+.art.mbs .s { left: 27%; top: 50%; transform: translateY(-30%); background: #e9ceb8; align-items: flex-end; justify-content: center; }
+
 /* ---- About strip ---- */
 .about {
 	display: grid;
@@ -135,7 +149,7 @@
 
 @media (max-width: 760px) {
 	.games { grid-template-columns: 1fr; }
-	.game.wide { flex-direction: column; }
+	.game.wide, .game.wide.flip { flex-direction: column; }
 	.game.wide .art, .game.wide .body { flex: none; }
 	.intro { padding: 48px 0 40px; }
 	.about { grid-template-columns: 1fr; gap: 12px; }
