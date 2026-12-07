@@ -1,13 +1,14 @@
 /* Mind, Body, Soul: a calm, natural look on top of style.css, in the app's
-   own colours (lavender, sage and terracotta). The .mbs-phone illustration
-   of the Home screen is also used by the portfolio case study. */
+   own colours: soft tints of lavender, sage and terracotta, with the deeper
+   accents the app's Home screen uses. The .mbs-phone illustration of the
+   Home screen is also used by the portfolio case study. */
 :root {
 	--mind: #d9d5e8;
 	--body: #c7d9c4;
 	--soul: #e9ceb8;
-	--mind-ink: #5f5499;
-	--body-ink: #46703f;
-	--soul-ink: #a35a30;
+	--mind-ink: #5b519f;
+	--body-ink: #437055;
+	--soul-ink: #a15437;
 	--mbs-paper: #fbfaf7;
 	--mbs-card: #ffffff;
 	--mbs-ink: #1d1d1f;
@@ -19,9 +20,9 @@
 		--mind: #4a4560;
 		--body: #3f5240;
 		--soul: #5e4535;
-		--mind-ink: #b9b0e6;
-		--body-ink: #9fcf96;
-		--soul-ink: #eaa77c;
+		--mind-ink: #b5add6;
+		--body-ink: #a7c4a2;
+		--soul-ink: #d9b395;
 		--mbs-paper: #17161c;
 		--mbs-card: #222128;
 		--mbs-ink: #f2f2f7;
@@ -30,8 +31,22 @@
 	}
 }
 
-/* ---- The phone: an illustration of the Home screen ---- */
+/* ---- The phone: an illustration of the Home screen ----
+   Drawn from the app as redesigned on 6 December 2026 (Phases 12–19): goal
+   rings, three category tiles with one open, and its activity list flooded
+   in the area's colour. Colours are the app's own (CategoryStyle.swift);
+   sizes are the app's points at about 0.7 scale. The text uses Outfit, the
+   app's typeface, when the page loads it. */
 .mbs-phone {
+	--p-ground: #f7f5f1;
+	--p-card: #ffffff;
+	--p-ink: #111113;
+	--p-muted: #8a8a8e;
+	--p-blue: #007aff;
+	--p-mind: #5b519f;
+	--p-body: #437055;
+	--p-soul: #a15437;
+	--p-gold: #b08423;
 	width: 300px;
 	max-width: 100%;
 	margin: 0 auto;
@@ -39,54 +54,92 @@
 	border-radius: 46px;
 	background: #1c1c1f;
 	box-shadow: 0 40px 70px -35px rgba(40, 30, 20, .45);
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	line-height: 1.3;
+	font-family: Outfit, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.25;
 	text-align: left;
 }
+@media (prefers-color-scheme: dark) {
+	.mbs-phone {
+		--p-ground: #111113;
+		--p-card: #1c1c1e;
+		--p-ink: #ffffff;
+		--p-muted: #8d8d93;
+		--p-blue: #0a84ff;
+		--p-mind: #625aa8;
+		--p-body: #46765a;
+		--p-soul: #a85a3c;
+		--p-gold: #d9ae4e;
+		box-shadow: 0 0 0 1px #2c2c30, 0 40px 70px -35px rgba(0, 0, 0, .7);
+	}
+}
 .mbs-phone .screen {
+	position: relative;
+	aspect-ratio: 402 / 874;
 	border-radius: 37px;
 	overflow: hidden;
-	background: var(--mbs-paper);
-	color: var(--mbs-ink);
-	padding: 14px 14px 18px;
+	background: var(--p-ground);
+	color: var(--p-ink);
+	padding: 10px 12px 0;
 }
-.mbs-phone .sb { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; padding: 2px 10px 10px; }
-.mbs-phone .tools { display: flex; justify-content: flex-end; gap: 14px; padding: 0 6px 4px; color: var(--mbs-muted); }
-.mbs-phone .tools svg { width: 16px; height: 16px; }
-.mbs-phone .date { padding: 0 6px; }
-.mbs-phone .date small { display: block; font-size: 11px; color: var(--mbs-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-.mbs-phone .date b { display: block; font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
-.mbs-phone .goals { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 12px; padding: 0 4px; list-style: none; }
-.mbs-phone .goals li { margin: 0; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: var(--mbs-card); border: 1px solid var(--mbs-line); }
-.mbs-phone .goals li.met { border-color: transparent; }
-.mbs-phone .goals .m.met { background: var(--mind); }
-.mbs-phone .goals .b.met { background: var(--body); }
-.mbs-phone .goals .s.met { background: var(--soul); }
-.mbs-phone .goals .met::after { content: " ✓"; }
-.mbs-phone .sec { background: var(--mbs-card); border-radius: 16px; padding: 8px 10px; margin-top: 8px; }
-.mbs-phone .sec h4 { margin: 0 0 4px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-.mbs-phone .sec h4 span { color: var(--mbs-muted); font-weight: 600; }
-.mbs-phone .sec.m h4 { color: var(--mind-ink); }
-.mbs-phone .sec.b h4 { color: var(--body-ink); }
-.mbs-phone .sec.s h4 { color: var(--soul-ink); }
-.mbs-phone .row { display: flex; align-items: center; gap: 9px; padding: 5px 0; font-size: 13px; }
-.mbs-phone .row + .row { border-top: 1px solid var(--mbs-line); }
-.mbs-phone .tile { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex: none; }
-.mbs-phone .tile svg { width: 15px; height: 15px; }
-.mbs-phone .m .tile { background: var(--mind); color: var(--mind-ink); }
-.mbs-phone .b .tile { background: var(--body); color: var(--body-ink); }
-.mbs-phone .s .tile { background: var(--soul); color: var(--soul-ink); }
-.mbs-phone .row .name { flex: 1; }
-.mbs-phone .check { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--mbs-line); flex: none; }
-.mbs-phone .done .check { border: 0; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; }
-.mbs-phone .done .check::after { content: "✓"; }
-.mbs-phone .m .done .check { background: var(--mind-ink); }
-.mbs-phone .b .done .check { background: var(--body-ink); }
-.mbs-phone .s .done .check { background: var(--soul-ink); }
-.mbs-phone .done .name { color: var(--mbs-muted); }
+.mbs-phone .sb { display: flex; justify-content: space-between; align-items: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 600; padding: 2px 14px 6px; }
+.mbs-phone .sb svg { width: 34px; height: 10px; }
+.mbs-phone .tools { display: flex; justify-content: flex-end; gap: 16px; padding: 2px 2px 6px; color: var(--p-blue); }
+.mbs-phone svg { display: block; }
+.mbs-phone .tools svg { width: 17px; height: 17px; }
+.mbs-phone .today { font-size: 9.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--p-muted); padding: 0 2px; }
+.mbs-phone .date { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.mbs-phone .date b { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
+.mbs-phone .date span { display: flex; gap: 12px; }
+.mbs-phone .date svg { width: 10px; height: 14px; color: var(--p-blue); }
+.mbs-phone .date svg + svg { color: var(--p-muted); opacity: .5; }
+
+.mbs-phone .goals { display: flex; align-items: center; gap: 11px; margin: 12px 0 7px; padding: 7px 13px 7px 8px; border-radius: 18px; background: var(--p-card); box-shadow: 0 2px 10px rgba(40, 30, 20, .06); }
+.mbs-phone .rings { width: 59px; height: 59px; flex: none; transform: rotate(-90deg); }
+.mbs-phone .rings circle { fill: none; stroke-width: 7.5; stroke-linecap: round; }
+.mbs-phone .rings .track { stroke-opacity: .16; }
+.mbs-phone .rings .o { stroke: var(--p-gold); }
+.mbs-phone .rings .m { stroke: var(--p-mind); }
+.mbs-phone .rings .b { stroke: var(--p-body); }
+.mbs-phone .rings .s { stroke: var(--p-soul); }
+.mbs-phone .goals div { flex: 1; }
+.mbs-phone .goals strong { display: block; font-size: 14px; font-weight: 600; }
+.mbs-phone .goals small { display: block; font-size: 10.5px; color: var(--p-muted); }
+.mbs-phone .goals > svg.chev { width: 7px; height: 11px; color: var(--p-muted); }
+
+.mbs-phone .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.mbs-phone .tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 75px; padding-top: 12px; border-radius: 18px; background: var(--p-card); box-shadow: 0 2px 10px rgba(40, 30, 20, .06); }
+.mbs-phone .tile i { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; color: #fff; font-style: normal; font-size: 12.5px; font-weight: 600; }
+.mbs-phone .tile b { font-size: 14px; font-weight: 600; }
+.mbs-phone .tile.m i { background: var(--p-mind); }
+.mbs-phone .tile.b i { background: var(--p-body); }
+.mbs-phone .tile.s i { background: var(--p-soul); }
+/* The open tile has bloomed into its colour and runs down into the list. */
+.mbs-phone .tile.open { height: 82px; border-radius: 18px 18px 0 0; background: var(--p-mind); color: #fff; box-shadow: none; }
+.mbs-phone .tile.open i { background: none; }
+.mbs-phone .tile.open::after { /* the curve where the tile meets the list */
+	content: "";
+	position: absolute;
+	left: 100%;
+	bottom: 0;
+	width: 12px;
+	height: 12px;
+	background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--p-mind) 12px);
+}
+.mbs-phone .list { border-radius: 0 18px 18px 18px; background: var(--p-mind); color: #fff; }
+.mbs-phone .list header { display: flex; justify-content: space-between; align-items: center; height: 36px; padding: 0 14px; font-size: 11px; font-weight: 600; }
+.mbs-phone .list header svg { width: 11px; height: 11px; }
+.mbs-phone .act { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 13px; font-size: 12px; font-weight: 500; border-top: 1px solid rgba(255, 255, 255, .16); }
+.mbs-phone .act .icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, .72); color: var(--p-mind); flex: none; }
+.mbs-phone .act .icon svg { width: 13px; height: 13px; }
+.mbs-phone .act .name { flex: 1; }
+.mbs-phone .act .check { width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .55); flex: none; }
+.mbs-phone .act.done .check { display: grid; place-items: center; border: 0; background: #fff; color: var(--p-mind); }
+.mbs-phone .act.done .check svg { width: 10px; height: 10px; }
 @media (prefers-color-scheme: dark) {
-	.mbs-phone .done .check { color: #17161c; }
+	.mbs-phone .goals, .mbs-phone .tile { box-shadow: none; }
+	.mbs-phone .act .icon { background: rgba(17, 17, 19, .45); color: #fff; }
 }
+.mbs-phone .home-bar { position: absolute; left: 50%; bottom: 7px; width: 96px; height: 4px; margin-left: -48px; border-radius: 2px; background: var(--p-ink); }
 
 /* ---- Product page (<body class="mbs">) ---- */
 body.mbs { background: var(--mbs-paper); color: var(--mbs-ink); }

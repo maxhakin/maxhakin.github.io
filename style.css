@@ -101,3 +101,8 @@ footer {
 }
 
 li { margin: 4px 0; }
+
+/* Pictures in articles (such as the Legacy updates) fit the column. */
+figure { margin: 24px 0; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); }
+figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }

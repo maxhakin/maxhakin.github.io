@@ -109,18 +109,17 @@
 	background: linear-gradient(180deg, transparent 55%, rgba(11, 15, 23, .55));
 }
 
-/* Mind, Body, Soul: three soft overlapping circles, like the app icon */
-.art.mbs { background: #fbfaf7; min-height: 340px; }
-.art.mbs span {
-	position: absolute;
-	width: 46%; aspect-ratio: 1; border-radius: 50%;
-	mix-blend-mode: multiply;
-	font-weight: 700; font-size: 18px; color: #1d1d1f;
-	display: flex; padding: 12%;
-}
-.art.mbs .m { left: 14%; top: 50%; transform: translateY(-78%); background: #d9d5e8; align-items: flex-start; }
-.art.mbs .b { right: 14%; top: 50%; transform: translateY(-78%); background: #c7d9c4; align-items: flex-start; justify-content: flex-end; }
-.art.mbs .s { left: 27%; top: 50%; transform: translateY(-30%); background: #e9ceb8; align-items: flex-end; justify-content: center; }
+/* Mind, Body, Soul: the app icon's three circles (docs/make-placeholder-icon.swift
+   in the app's repo): Mind on top, Body bottom left, Soul bottom right, each
+   centre 0.6 of a radius from the middle, in the area accents at 75% blended
+   with multiply (70% with screen in dark mode), on the app's ground colour. */
+.art.mbs { background: #f7f5f1; min-height: 340px; }
+.art.mbs svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art.mbs circle { opacity: .75; mix-blend-mode: multiply; }
+.art.mbs .m { fill: #5b519f; }
+.art.mbs .b { fill: #437055; }
+.art.mbs .s { fill: #a15437; }
+.art.mbs text { fill: #fff; font: 700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-anchor: middle; }
 
 /* ---- About strip ---- */
 .about {
@@ -140,6 +139,11 @@
 	.chips .live { color: #6fd3a0; border-color: rgba(111, 211, 160, .3); background: rgba(111, 211, 160, .08); }
 	.chips .dev { color: #f0c470; border-color: rgba(240, 196, 112, .3); background: rgba(240, 196, 112, .08); }
 	.game:hover { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .7); }
+	.art.mbs { background: #111113; }
+	.art.mbs circle { opacity: .7; mix-blend-mode: screen; }
+	.art.mbs .m { fill: #625aa8; }
+	.art.mbs .b { fill: #46765a; }
+	.art.mbs .s { fill: #a85a3c; }
 }
 
 @media (prefers-reduced-motion: reduce) {
