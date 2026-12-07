@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Build the Legacy dev blog pages from the game repo's Markdown posts.
+"""Build the Legacy dev blog pages from the Markdown posts in _devblog/legacy/.
 
 The site itself stays plain HTML with no build step: this script is run by hand
 when a new post is ready, and its output is committed like any other page.
 
-    python3 _tools/build_devblog.py ~/GitHub/Legacy/docs/devblog
+    python3 _tools/build_devblog.py
 
 Add --watch while editing: it rebuilds every time a post is saved, so reloading
 the page in the browser shows the change.
 
-It reads every NN-*.md post in that folder (YAML-ish front matter, then Markdown),
+It reads the posts listed in _tools/legacy_posts.txt from that folder (YAML-ish front matter, then Markdown),
 copies the media the posts use into dev-blog/legacy/media/, and writes:
 
     dev-blog/index.html                  the dev blog's front page
@@ -26,7 +26,6 @@ Pages, so this script stays off the live site.
 import html
 import re
 import shutil
-import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -94,13 +93,31 @@ def media_url(path):
     return "/dev-blog/legacy/" + path
 
 
+def read_size(path):
+    """Width and height of a PNG or JPEG, read from its header (no macOS-only tools,
+    so the daily GitHub Action can build too)."""
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(data):
+            while data[i] != 0xFF:
+                i += 1
+            marker = data[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+            i += 2 + length
+    raise ValueError(f"can't read the size of {path}")
+
+
 def image_size(src_dir, rel):
     if rel not in image_sizes:
-        out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(src_dir / rel)],
-                             capture_output=True, text=True, check=True).stdout
-        w = int(re.search(r"pixelWidth: (\d+)", out).group(1))
-        h = int(re.search(r"pixelHeight: (\d+)", out).group(1))
-        image_sizes[rel] = (w, h)
+        image_sizes[rel] = read_size(src_dir / rel)
     return image_sizes[rel]
 
 
@@ -455,8 +472,35 @@ def write_feed(posts):
     (BLOG / "feed.xml").write_text(feed, encoding="utf-8")
 
 
+def write_game_page_list(posts):
+    """The list of posts on the game's own page, /legacy/, between its two marker comments."""
+    page_path = SITE / "legacy" / "index.html"
+    text = page_path.read_text(encoding="utf-8")
+    start, end = "<!-- devblog posts: start -->", "<!-- devblog posts: end -->"
+    a, b = text.index(start) + len(start), text.index(end)
+    indent_ = text[text.rindex("\n", 0, b) + 1:b]
+    items = []
+    for p in posts:
+        label = re.sub(r"^Legacy, part", "Part", p["title"])
+        label = re.sub(r": (\w)", lambda m: ": " + m.group(1).lower(), label, count=1)
+        items.append(f'{indent_}\t<li><a href="{p["url"]}">{html.escape(label)}</a></li>')
+    page_path.write_text(text[:a] + "\n" + "\n".join(items) + "\n" + indent_ + text[b:], encoding="utf-8")
+
+
+def published_files(src_dir):
+    """The posts listed in legacy_posts.txt; any other post in src_dir is a draft."""
+    listed = Path(__file__).with_name("legacy_posts.txt").read_text(encoding="utf-8").splitlines()
+    return [src_dir / name.strip() for name in listed if name.strip() and not name.startswith("#")]
+
+
 def build(src_dir):
-    posts = sorted((parse_post(f) for f in src_dir.glob("[0-9][0-9]-*.md")), key=lambda p: p["series_part"])
+    # A post dated after today is scheduled: it's left out until its day comes, when
+    # the daily GitHub Action (.github/workflows/devblog-daily.yml) rebuilds and publishes it.
+    listed = [parse_post(f) for f in published_files(src_dir)]
+    posts = sorted((p for p in listed if p["date"] <= date.today()), key=lambda p: p["series_part"])
+    for p in sorted((p for p in listed if p["date"] > date.today()), key=lambda p: p["date"]):
+        print(f"scheduled for {p['date']}: {p['title']}")
+        shutil.rmtree(LEGACY / url_name(p["slug"]), ignore_errors=True)  # in case it was built early
     used_media = set()
     for i, p in enumerate(posts):
         write_post(p, posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None,
@@ -464,6 +508,7 @@ def build(src_dir):
     write_legacy_index(posts)
     write_blog_index(posts)
     write_feed(posts)
+    write_game_page_list(posts)
     for rel in sorted(used_media):
         src, dest = src_dir / rel, LEGACY / rel
         if dest.exists() and dest.stat().st_size == src.stat().st_size \
@@ -471,6 +516,14 @@ def build(src_dir):
             continue  # already copied and unchanged
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
+    # The media folder is generated too: drop what no published post uses any more,
+    # so a scheduled post's pictures don't go up before the post does.
+    for f in sorted((LEGACY / "media").rglob("*")):
+        if f.is_file() and f.relative_to(LEGACY).as_posix() not in used_media:
+            f.unlink()
+    for d in sorted((LEGACY / "media").glob("*/"), reverse=True):
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
     print(f"{len(posts)} posts, {len(used_media)} media files")
 
 
@@ -480,7 +533,7 @@ def watch(src_dir):
     print(f"Watching {src_dir} for changes to the posts. Press Ctrl+C to stop.")
 
     def stamp():
-        return {f: f.stat().st_mtime for f in src_dir.glob("[0-9][0-9]-*.md")}
+        return {f: f.stat().st_mtime for f in published_files(src_dir)}
 
     last = None
     while True:
@@ -497,7 +550,7 @@ def watch(src_dir):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--watch"]
-    src_dir = Path(args[0] if args else "~/GitHub/Legacy/docs/devblog").expanduser()
+    src_dir = Path(args[0] if args else str(Path(__file__).resolve().parent.parent / "_devblog" / "legacy")).expanduser()
     if "--watch" in sys.argv:
         try:
             watch(src_dir)

@@ -7,11 +7,11 @@
 	<link rel="icon" href="/favicon.ico" sizes="48x48">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-	<meta name="description" content="Stage 1 of Legacy&#x27;s road to alpha is complete: the game now carries on into a second age, long games load in under a second, the designs for identity and officials are settled (one screen took sixteen mockup rounds), and the chronicle and grand rivers are in.">
+	<meta name="description" content="Stage 1 of Legacy&#x27;s road to alpha is complete: the game now carries on into a second age, long games load in under a second, the designs for identity and officials are settled (one screen took sixteen mockup rounds), and the chronicle is in.">
 	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/alpha-stage-1/">
 	<meta property="og:type" content="article">
 	<meta property="og:title" content="Alpha Stage 1: And the game goes on | DAX Interactive">
-	<meta property="og:description" content="Stage 1 of Legacy&#x27;s road to alpha is complete: the game now carries on into a second age, long games load in under a second, the designs for identity and officials are settled (one screen took sixteen mockup rounds), and the chronicle and grand rivers are in.">
+	<meta property="og:description" content="Stage 1 of Legacy&#x27;s road to alpha is complete: the game now carries on into a second age, long games load in under a second, the designs for identity and officials are settled (one screen took sixteen mockup rounds), and the chronicle is in.">
 	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/alpha-stage-1/">
 	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/04-alpha-stage-1/second-age-begins.png">
 	<meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
 		<article class="post">
 			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
 			<h1 data-title>Alpha Stage 1: And the game goes on</h1>
-			<p class="meta">7 December 2026 · Max Hakin · Part 4 of the Legacy dev blog · 8 min read</p>
+			<p class="meta">7 December 2026 · Max Hakin · Part 4 of the Legacy dev blog · 7 min read</p>
 			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>performance</li><li>ui-design</li><li>mockups</li></ul>
 
 			<p data-b="0">In <a href="/dev-blog/legacy/part-3-alpha-plan/">part 3</a> I laid out my plan for getting Legacy to alpha, in stages. The first, <strong>"Groundwork"</strong>, is done. I planned it on 5 December 2026 and signed it off on 7 December.</p>
@@ -43,7 +43,7 @@
 				<figcaption>One stage down, seven to go.</figcaption>
 			</figure>
 
-			<p data-b="2">Stage 1 was about making the ground solid before piling the rest of the alpha on top of it: get the game past one age, make long games fast to load, settle the designs that reshape existing systems, and build two features that didn't need to wait.</p>
+			<p data-b="2">Stage 1 was about making the ground solid before piling the rest of the alpha on top of it: get the game past one age, make long games fast to load, settle the designs that reshape existing systems, and build the features that didn't need to wait.</p>
 
 			<h2 data-b="3" id="the-game-goes-on">The game goes on</h2>
 
@@ -84,7 +84,7 @@
 
 			<ul data-b="16">
 				<li><strong>The game's shape:</strong> four ages, about 225 rounds, the standard planet with six civilisations, the asteroid and its four survival routes, and what's in and out of the alpha.</li>
-				<li><strong>Identity, civics and government:</strong> the two axes, the quadrants, civic tiers, culture, governments, policy cards and revolutions. The result is 32 civics, 12 governments and a policy card for every civic.</li>
+				<li><strong>Identity, civics and government:</strong> how a civilisation's identity will work from stage 2 on, with two identity axes and four quadrants in place of the slice's three axes, along with civic tiers, culture, governments, policy cards and revolutions. The design has 32 civics, 12 governments and a policy card for every civic. The two axes will get a post of their own.</li>
 				<li><strong>Officials:</strong> the court, posts, heirs, marriages, captives and great people.</li>
 			</ul>
 
@@ -99,7 +99,7 @@
 				<figcaption>Round 1: correct, readable, and not what I wanted.</figcaption>
 			</figure>
 
-			<p data-b="21">Looking at it, I knew what I actually wanted: a graph with a third axis of time. The two identity axes across the floor, time running through them, and a point for my position every turn, so the history looks like <strong>a 3D curve you can scroll through</strong>, with each unlock shown on it.</p>
+			<p data-b="21">Looking at it, I knew what I actually wanted: a graph with a third axis of time. The identity axes would run across the floor, with time running through them, and a point for my position every turn, so the history looks like <strong>a 3D curve you can scroll through</strong>, with each unlock shown on it.</p>
 
 			<figure data-b="22">
 				<img src="/dev-blog/legacy/media/04-alpha-stage-1/civics-mockup-round-02.png" width="1092" height="1098" alt="Mockup round 2: the curve rising through a 3D box with time going up" loading="lazy">
@@ -150,50 +150,33 @@
 				<figcaption>Every unit and army keeps its own history.</figcaption>
 			</figure>
 
-			<h2 data-b="36" id="grand-rivers-worth-settling">Grand rivers worth settling</h2>
+			<p data-b="36">Stage 1 also made grand rivers worth settling beside, which will get a post of its own.</p>
 
-			<p data-b="37">Grand rivers now carry <strong>freshwater fish</strong> (about two per planet), worked by fishing boats. And a city next to a grand river can build a <strong>grand bridge</strong>: it extends the city across the river like a quarter, gives housing and a job, costs half on a ford, and becomes a crossing for everyone, enemies included. The computer builds them too, though rarely, because its cities seldom sit on grand rivers.</p>
+			<h2 data-b="37" id="the-stage-check">The stage check</h2>
 
-			<figure data-b="38">
-				<img src="/dev-blog/legacy/media/04-alpha-stage-1/grand-bridge.png" width="1280" height="720" alt="A grand bridge across a grand river beside Harrowgate" loading="lazy">
-				<figcaption>A grand bridge carrying Harrowgate across its river.</figcaption>
-			</figure>
+			<p data-b="38">To close the stage, I ran <strong>20 two-age games</strong> between computer civilisations and checked them against the budgets:</p>
 
-			<h2 data-b="39" id="one-thing-i-cut">One thing I cut</h2>
-
-			<p data-b="40">One of my notes asked for a layered city wheel: city, then build, then an outer ring of buildings, then pick a tile. It got as far as a mockup before I realised the note was written before the slice's radial menus existed, and the city wheel I already had does the job. So I cut it the same day. Writing ideas down is cheap; checking them against what's already built before building them is what saves the time.</p>
-
-			<figure data-b="41">
-				<img src="/dev-blog/legacy/media/04-alpha-stage-1/2026-12-05-layered-city-wheel-mockup-cut.jpg" width="800" height="654" alt="Mockup of the layered city wheel: an outer ring of everything the city could build around the city&#x27;s wheel" loading="lazy">
-				<figcaption>The layered city wheel mockup, 5 December. Cut the same day.</figcaption>
-			</figure>
-
-			<h2 data-b="42" id="the-stage-check">The stage check</h2>
-
-			<p data-b="43">To close the stage, I ran <strong>20 two-age games</strong> between computer civilisations and checked them against the budgets:</p>
-
-			<ul data-b="44">
+			<ul data-b="39">
 				<li><strong>All 20 reached the end</strong> of both ages, with <strong>no refused commands</strong> and <strong>every replay exact</strong>.</li>
 				<li><strong>Speed:</strong> the slowest computer turn took 178 ms (budget 1 s), the slowest round 394 ms (3 s) and the median round 50 ms. Loading a finished game took 205 ms on average.</li>
 				<li><strong>A lot happened:</strong> 69 wars, 52 cities taken and 122 legendaries crowned across the 20 games.</li>
 				<li><strong>The second age bites.</strong> Computer-only games of the slice never produced a dark age. In these second ages, 20 civilisations went dark. For now the second age simply repeats the first age's content, so I'll look at this again when the later ages get their own content in stage 5.</li>
 			</ul>
 
-			<p data-b="45">I also checked that everything stage 2's plans rely on exists in the code, and made a few small clarifications to those plans.</p>
+			<p data-b="40">I also checked that everything stage 2's plans rely on exists in the code, and made a few small clarifications to those plans.</p>
 
-			<p data-b="46"><strong>What I didn't do:</strong> play a full two-age game myself. I've decided to keep building and play one at the end of stage 2 instead, when the new identity and the court are in, and to ask the slice's open questions again then. It's a trade-off: I'm taking the risk of building longer before playing, in exchange for a playtest that tests something new.</p>
+			<p data-b="41"><strong>What I didn't do:</strong> play a full two-age game myself. I've decided to keep building and play one at the end of stage 2 instead, when the new identity and the court are in, and to ask the slice's open questions again then. It's a trade-off: I'm taking the risk of building longer before playing, in exchange for a playtest that tests something new.</p>
 
-			<h2 data-b="47" id="what-i-took-from-it">What I took from it</h2>
+			<h2 data-b="42" id="what-i-took-from-it">What I took from it</h2>
 
-			<ul data-b="48">
+			<ul data-b="43">
 				<li><strong>Fix the foundations before adding to them.</strong> A save system that took over half a minute to load would have shaped every decision after it. Fixing it first, with a fallback that can't load a game wrong, was the right order.</li>
 				<li><strong>Settle the design, then mock it, then build.</strong> The design gates meant every rule had one answer before any code. The mockups meant the screens did too.</li>
-				<li><strong>Check old ideas against the current game.</strong> The layered wheel would have been a day of work on a problem I'd already solved.</li>
 			</ul>
 
-			<h2 data-b="49" id="next-who-rules">Next: who rules</h2>
+			<h2 data-b="44" id="next-who-rules">Next: who rules</h2>
 
-			<p data-b="50">Stage 2 is fully specified and starts now: the two identity axes, culture, civic tiers, the 3D civics map, governments and policy cards, then the court of officials, their posts, philosophers, envoys, marriages and great people. At the end of it, I'll play a two-age game with all of it in, and write the next update, Alpha Stage 2.</p>
+			<p data-b="45">Stage 2 is fully specified and starts now. It will bring the two identity axes, culture, civic tiers, the 3D civics map, governments and policy cards, then the court of officials, their posts, philosophers, envoys, marriages and great people. At the end of it, I'll play a two-age game with all of it in, and write the next update, Alpha Stage 2.</p>
 		</article>
 
 		<nav class="pager" aria-label="More posts in this series">

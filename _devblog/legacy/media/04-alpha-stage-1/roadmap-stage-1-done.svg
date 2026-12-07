@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif">
+  <title>Legacy's road to alpha</title>
+  <rect width="960" height="520" fill="#0e1420"/>
+  <text x="40" y="50" fill="#ffffff" font-size="24" font-weight="bold">The road to alpha</text>
+  <text x="40" y="76" fill="#9fb3cc" font-size="14">Stages 1–7 build the alpha; stage 8 fine-tunes it for release. December 2026.</text>
+
+  <g font-size="15">
+    <!-- stage rows: x=40, width 880, height 46, gap 8, start y=100 -->
+    <rect x="40" y="100" width="880" height="46" rx="8" fill="#1d2a1d" stroke="#6fbf73" stroke-width="2"/>
+    <text x="60" y="129" fill="#ffffff" font-weight="bold">1 · Groundwork</text>
+    <text x="330" y="129" fill="#cfe6d0">A second age, fast long games, the designs, the chronicle, grand rivers</text>
+    <text x="900" y="129" fill="#6fbf73" text-anchor="end" font-weight="bold">done</text>
+
+    <rect x="40" y="154" width="880" height="46" rx="8" fill="#1a2430" stroke="#4f8fd8" stroke-width="2"/>
+    <text x="60" y="183" fill="#ffffff" font-weight="bold">2 · Who rules</text>
+    <text x="330" y="183" fill="#cddbea">Two identity axes, civics, culture, governments, officials, heirs</text>
+    <text x="900" y="183" fill="#4f8fd8" text-anchor="end" font-weight="bold">next</text>
+
+    <rect x="40" y="208" width="880" height="46" rx="8" fill="#161c26" stroke="#3a4658" stroke-width="2"/>
+    <text x="60" y="237" fill="#ffffff" font-weight="bold">3 · Cities and trade</text>
+    <text x="330" y="237" fill="#aab6c6">Production that employs people, markets, city-to-city routes</text>
+
+    <rect x="40" y="262" width="880" height="46" rx="8" fill="#161c26" stroke="#3a4658" stroke-width="2"/>
+    <text x="60" y="291" fill="#ffffff" font-weight="bold">4 · Diplomacy and war</text>
+    <text x="330" y="291" fill="#aab6c6">Alliances, deals made of terms, war goals, envoys and spies</text>
+
+    <rect x="40" y="316" width="880" height="46" rx="8" fill="#161c26" stroke="#3a4658" stroke-width="2"/>
+    <text x="60" y="345" fill="#ffffff" font-weight="bold">5 · The ages</text>
+    <text x="330" y="345" fill="#aab6c6">Kingdoms, Engines, the Last Age; boats, tunnels, railways, the legacy tracker</text>
+
+    <rect x="40" y="370" width="880" height="46" rx="8" fill="#161c26" stroke="#3a4658" stroke-width="2"/>
+    <text x="60" y="399" fill="#ffffff" font-weight="bold">6 · The endgame</text>
+    <text x="330" y="399" fill="#aab6c6">The asteroid, four ways to survive it, sabotage, the legacy victory</text>
+
+    <rect x="40" y="424" width="880" height="46" rx="8" fill="#161c26" stroke="#3a4658" stroke-width="2"/>
+    <text x="60" y="453" fill="#ffffff" font-weight="bold">7 · The strategic AI</text>
+    <text x="330" y="453" fill="#aab6c6">Computer opponents that judge positions, not single attacks</text>
+
+    <rect x="40" y="478" width="880" height="36" rx="8" fill="#2a251a" stroke="#d8b25a" stroke-width="2"/>
+    <text x="60" y="502" fill="#ffffff" font-weight="bold">8 · After alpha</text>
+    <text x="330" y="502" fill="#e6d8b5">Fine-tune each system, tutorial, final art and audio, Steam</text>
+  </g>
+</svg>

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Edit the dev blog posts on the page itself, on this computer only.
 
-    python3 _tools/devblog_editor.py ~/GitHub/Legacy/docs/devblog
+    python3 _tools/devblog_editor.py
 
 then open http://localhost:8767/dev-blog/legacy/ and pick a post. It serves the
 site like `python3 -m http.server`, and adds an "Edit text" button to each post.
 In edit mode, click a paragraph, heading, list, quote or picture caption to edit
-its Markdown; Save writes it back into the post's .md file in the game repo,
+its Markdown; Save writes it back into the post's .md file in _devblog/legacy/,
 rebuilds the pages with build_devblog.py and reloads. Click the title to rename
 the post.
 
@@ -25,11 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_devblog as blog  # noqa: E402
 
 PORT = 8767
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "~/GitHub/Legacy/docs/devblog").expanduser()
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parent.parent / "_devblog" / "legacy")).expanduser()
 
 
 def find_post(name):
-    for f in SRC.glob("[0-9][0-9]-*.md"):
+    for f in blog.published_files(SRC):
         p = blog.parse_post(f)
         if blog.url_name(p["slug"]) == name:
             return p

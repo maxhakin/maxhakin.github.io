@@ -1,0 +1,54 @@
+# Publishes scheduled dev blog posts on their day.
+#
+# A post whose front-matter date is in the future is left out of the build. Every
+# morning this rebuilds the dev blog from the posts in _devblog/legacy/, and commits
+# and deploys only if a post has come due. Run it by hand from the Actions tab to
+# publish straight away.
+
+name: Publish scheduled dev blog posts
+
+on:
+  schedule:
+    - cron: "0 7 * * *"  # 07:00 UTC, which is 7am in the UK in winter, 8am in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: devblog-daily
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the dev blog
+        run: python3 _tools/build_devblog.py
+
+      - name: Commit and push if a post came due
+        id: commit
+        run: |
+          git add -A dev-blog legacy/index.html
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish today."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dev blog: publish the posts scheduled for $(date -u +%Y-%m-%d)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub Pages to deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will pick up the push on its own."

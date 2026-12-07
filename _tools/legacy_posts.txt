@@ -1,0 +1,11 @@
+# The Legacy posts that are on the site, one source file name per line, in order.
+# Other .md files in the devblog folder are drafts and are left out. Add a post
+# here when it's ready to publish, then run build_devblog.py.
+01-the-idea-and-the-prototype.md
+02-the-vertical-slice.md
+03-the-alpha-plan.md
+04-alpha-stage-1.md
+05-r10-two-axes.md
+06-r11-culture.md
+07-r06-chronicle.md
+08-r08-grand-rivers.md

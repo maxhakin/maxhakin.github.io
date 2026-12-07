@@ -25,8 +25,7 @@
       "name": "devblog-editor",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "_tools/devblog_editor.py",
-        "/Users/maxhakin/GitHub/Legacy/docs/devblog"
+        "_tools/devblog_editor.py"
       ],
       "port": 8767
     }
