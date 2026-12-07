@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Legacy, part 2: The first age, from the menu to the end screen | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="How Legacy grew from a battle prototype into a vertical slice: generated planets, cities that sprawl or build upward, roads worn by commuters, identity that moves with your play, and an age that ends in golden or dark. Plus what I learned building it.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/part-2-vertical-slice/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Legacy, part 2: The first age, from the menu to the end screen | DAX Interactive">
+	<meta property="og:description" content="How Legacy grew from a battle prototype into a vertical slice: generated planets, cities that sprawl or build upward, roads worn by commuters, identity that moves with your play, and an age that ends in golden or dark. Plus what I learned building it.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/part-2-vertical-slice/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/02-vertical-slice/2026-11-05-buildings-on-the-map.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-07">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Legacy, part 2: The first age, from the menu to the end screen</h1>
+			<p class="meta">7 December 2026 · Max Hakin · Part 2 of the Legacy dev blog · 10 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>vertical-slice</li></ul>
+
+			<p data-b="0">In <a href="/dev-blog/legacy/part-1-idea-and-prototype/">part 1</a> I built a prototype to prove that fighting over Legacy's terrain is fun. It was. But a 4X isn't just battles, and the core of my pitch, <em>the land shapes how you play, and how you play shapes who your civilisation becomes</em>, hadn't been tested at all.</p>
+
+			<p data-b="1">So the next phase was a <strong>vertical slice</strong>: one (rough) age of the game, small but complete, playable from the main menu to the end screen. It took me about 2 weeks to complete this slice.</p>
+
+			<figure data-b="2" class="video">
+				<video controls muted playsinline preload="metadata" width="1152" height="648" poster="/dev-blog/legacy/media/02-vertical-slice/timelapse-poster.png">
+					<source src="/dev-blog/legacy/media/02-vertical-slice/slice-first-age-timelapse.mp4" type="video/mp4">
+				</video>
+				<figcaption>A whole first age in 40 seconds: three computer civilisations on a generated planet. Recorded this week from the current build, which plays the slice's content. Cities are founded, footprints spread over the land, roads appear, and at round 79 the age ends and the results come up.</figcaption>
+			</figure>
+
+			<h2 data-b="3" id="the-plan-28-steps-and-two-design-gates">The plan: 28 steps and two design gates</h2>
+
+			<p data-b="4">The slice was a much bigger job than the prototype, so I broke it into <strong>28 steps</strong>, each with its own written spec, and grouped them into milestones I could actually play: <em>New worlds</em>, <em>Settle and grow</em>, <em>Contested land</em>, <em>Who you become</em>, <em>Full slice</em>, <em>Slice done</em>.</p>
+
+			<p data-b="5">The most important thing in the plan wasn't a feature. It was two <strong>design gates</strong>: sessions with no code at all, where I sat down and settled the exact rules and numbers before anything got built. Gate A covered the world, cities, economy and territory; gate B covered identity, civics, ages and legends. My product spec was deliberately vague in places ("cities sprawl across the map"), and without the gates I'd have been making up answers on the fly, a different one in each step.</p>
+
+			<h2 data-b="6" id="what-got-built">What got built</h2>
+
+			<h3 data-b="7">New worlds</h3>
+
+			<p data-b="8">Every game is on a new <strong>procedurally generated planet</strong>. Tectonic plates grow across the tile graph, some become continents, and mountains rise where plates collide. Water is routed downhill to the sea, and a river that would stop on land ends in a lake. Each continent gets exactly one grand river (<em>but I really like them so this is subject to change</em>), fords are rare, and whether you can walk across a continent is left to chance: a mountain range might split it, with only the odd pass between the halves. My verdict when I first saw it was "earth-like enough", which I'll take.</p>
+
+			<figure data-b="9">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-29-first-generated-planet.png" width="1152" height="648" alt="The first generated planet, 29 October 2026: continents, oceans and raised highlands on a globe">
+				<figcaption>The first generated planet, on 29 October 2026, the day the slice started.</figcaption>
+			</figure>
+
+			<figure data-b="10">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-29-generated-coastline.png" width="1152" height="648" alt="A closer view of a generated coastline with rivers, highlands and a grand river running to the sea" loading="lazy">
+				<figcaption>Later the same morning: rivers running downhill to the sea, and highland ranges.</figcaption>
+			</figure>
+
+			<p data-b="11">Fog of war. Unexplored land is hidden. You only know the terrain your units have actually seen.</p>
+
+			<figure data-b="12">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-29-exploration.png" width="1152" height="648" alt="A planet almost entirely dark, with only a strip of explored land around two units" loading="lazy">
+				<figcaption>Exploration: everything your units haven't seen is dark.</figcaption>
+			</figure>
+
+			<figure data-b="13">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/new-game.png" width="1152" height="648" alt="The new game screen: map size, computer civilisations, seed, barbarians and city-states" loading="lazy">
+				<figcaption>Setting up a new game.</figcaption>
+			</figure>
+
+			<figure data-b="14">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/origins.png" width="1152" height="648" alt="Choosing a tribal history and an origin trait, with River folk offered because of the river near the start" loading="lazy">
+				<figcaption>Before you play, you choose a tribal history and an origin trait. The traits on offer depend on where you start: settle by a river and you're offered River folk.</figcaption>
+			</figure>
+
+			<h3 data-b="15">Horizontal or Vertical growth? Founding and expanding cities.</h3>
+
+			<p data-b="16">Cities are founded by settlers.</p>
+
+			<figure data-b="17">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-29-founding-first-city.png" width="1152" height="648" alt="A settler selected, with the tiles its city would claim outlined" loading="lazy">
+				<figcaption>The first city about to be founded, 29 October: the outline shows the core land it would claim.</figcaption>
+			</figure>
+
+			<figure data-b="18">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-29-harrowgate-founded.png" width="1152" height="648" alt="Harrowgate just founded, with its panel showing population 1, food, jobs and yields" loading="lazy">
+				<figcaption>A few hours later: Harrowgate, the first city, with its jobs and yields.</figcaption>
+			</figure>
+
+			<p data-b="19">Every city has a <strong>core</strong> (its centre, its quarters and a ring around them) that only it can build on, and a <strong>disputed</strong> zone beyond that, where neighbours can compete to build improvements.</p>
+
+			<p data-b="20">Cities grow in two directions. <strong>Outward</strong> is cheap, but it eats farmland and gives you a longer border to defend. <strong>Upward</strong>, raising a quarter's density, gets more out of the same tiles, but costs more and needs technology. Replacing a good farm with a market quarter is a real decision.</p>
+
+			<p data-b="21">To grow a cities inner land (the undisputed land only you can utilise) you have to build out the cities core, as can be seen in the screenshot below. This is done by building <strong>Quarters</strong>, adjacent to your city's core (your city centre, and any connected quarter). Technologies / Civics will expand your inner land in the future, as well as your claim on disputed lands.</p>
+
+			<figure data-b="22">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-29-city-production-panel.jpg" width="1600" height="900" alt="Harrowgate at round 50 with a long text panel listing everything it could build" loading="lazy">
+				<figcaption>That evening, production and quarters worked, but everything was a wall of text. Every system shipped playable first, with plain UI, and the look came later.</figcaption>
+			</figure>
+
+			<figure data-b="23">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-05-buildings-on-the-map.png" width="1280" height="720" alt="The same land on 5 November with buildings drawn on the map: Harrowgate, Kelmouth, Ashford and Brindle" loading="lazy">
+				<figcaption>A week later, buildings appeared on the map. They're drawn from their context (tile, neighbours, level), so a future art pass can replace the look without touching the rules.</figcaption>
+			</figure>
+
+			<figure data-b="24" class="natural">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-05-buildings-close-up.png" width="700" height="400" alt="Close-up of Kelmouth&#x27;s mines and houses" loading="lazy">
+				<figcaption>Close up: Kelmouth's mines and the houses of Harrowgate's quarters.</figcaption>
+			</figure>
+
+			<p data-b="25">Every quarter and improvement needs <strong>people</strong> to work it. A farm gives housing and jobs, a mine gives only jobs, and a neighbourhood gives mostly housing.</p>
+
+			<h3 data-b="26">Roads nobody plans</h3>
+
+			<p data-b="27">This is one of my favourite systems. There are no road-building workers. Instead, <strong>people wear paths into the land.</strong> Every round, each worker walks from the city centre to their job, and trade routes add their own traffic. A few journeys make a trail, tens make a dirt path, and hundreds make a road. Roads that stop being used slowly return to nature.</p>
+
+			<p data-b="28">Roads matter: iron only counts while its mine is connected to your cities, and an improvement far from its city with no road or river only yields half.</p>
+
+			<figure data-b="29">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-05-roads-worn-by-traffic.png" width="1280" height="720" alt="Near Kelmouth, labels show a trail, a dirt path and a road worn into the land" loading="lazy">
+				<figcaption>A trail, a dirt path and a road, all worn by traffic. Nobody built them.</figcaption>
+			</figure>
+
+			<h3 data-b="30">Contested land, war and peace</h3>
+
+			<p data-b="31">Moving onto a rival's improvement in peacetime is a <strong>provocation</strong> that gives them a grievance. Grievances are what make a war <em>justified</em>. Declaring war without one costs stability and pushes your identity towards militarist. In war, hold an enemy improvement for a full turn and it's yours.</p>
+
+			<figure data-b="32">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-05-war-declared.png" width="1280" height="720" alt="A banner reading &quot;Northreach declares war!&quot; over the map" loading="lazy">
+				<figcaption>Getting the news.</figcaption>
+			</figure>
+
+			<p data-b="33">The world also has <strong>barbarian camps</strong>, which grow stronger and send out raiders, and <strong>city-states</strong> you can trade with.</p>
+
+			<figure data-b="34" class="natural">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-10-31-barbarian-camp.png" width="700" height="490" alt="Close-up of a barbarian camp labelled Camp 3 next to three units" loading="lazy">
+				<figcaption>A barbarian camp, 31 October.</figcaption>
+			</figure>
+
+			<h3 data-b="35">A new interface</h3>
+
+			<p data-b="36">Partway through I had to revamp the HUD, even if just a little, as it was bumming me out: a yields bar along the top, an end-turn button in one corner and a dial in the other. Clicking a city or a unit opens a <strong>radial menu</strong> around it, with the wedges flying out one after another. I based the animation on a reference video I'd found.</p>
+
+			<figure data-b="37">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-01-first-main-menu.png" width="1152" height="648" alt="The first main menu: New game, Continue, Load, Settings, Quit" loading="lazy">
+				<figcaption>The first main menu, 1 November. Until then the slice was only played from the Godot editor.</figcaption>
+			</figure>
+
+			<figure data-b="38">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-01-hud-before-redesign.jpg" width="1280" height="720" alt="Before the redesign: the game with a plain text panel and buttons, round 30" loading="lazy">
+				<figcaption>The HUD on the afternoon of 1 November, before the redesign.</figcaption>
+			</figure>
+
+			<figure data-b="39">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/2026-11-01-hud-after-redesign.png" width="1280" height="720" alt="After the redesign: a yields bar along the top, a dial bottom left, an end-turn circle bottom right and a card-based tech tree" loading="lazy">
+				<figcaption>The same game later that day, after the redesign, with the new tech tree open.</figcaption>
+			</figure>
+
+			<figure data-b="40">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/city-radial.png" width="1920" height="1080" alt="A city&#x27;s radial menu: improvements, buildings, train, stats and population" loading="lazy">
+				<figcaption>A city's radial menu as it stood at the slice's sign-off, with its build queue on the right.</figcaption>
+			</figure>
+
+			<h3 data-b="41">Who you become</h3>
+
+			<p data-b="42">This was the part I most wanted to prove. Civilisations start almost blank, with three identity axes (<strong>authority–liberty</strong>, <strong>militarist–diplomatic</strong>, <strong>tradition–progress</strong>). Your actions move you along them: wars, peace, captures, quarters, techs. Each source has a cap, so no single action can be farmed.</p>
+
+			<figure data-b="43">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/identity-axes.png" width="1152" height="648" alt="The identity panel showing three axes and the latest shift: +3 diplomatic for making peace" loading="lazy">
+				<figcaption>The identity panel at sign-off. Making peace just nudged this civilisation three points towards diplomatic.</figcaption>
+			</figure>
+
+			<p data-b="44">Twelve <strong>civics</strong> unlock for good when your position reaches them. You can't buy one outside your position; you have to become it.</p>
+
+			<figure data-b="45">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/civics-three-axes.png" width="1152" height="648" alt="The slice&#x27;s civics map: three square charts, one per pair of axes, with twelve civics around them" loading="lazy">
+				<figcaption>The slice's civics map at sign-off. It works, but as you'll see in part 3, it's the screen I've since redesigned most.</figcaption>
+			</figure>
+
+			<h3 data-b="46">The end of an age</h3>
+
+			<p data-b="47">The age ends on a countdown once most of the world has reached the next age's technology. Each civilisation's <strong>age points</strong> (military, science, culture, economy, diplomacy) are compared against a target, and its age is <strong>golden, normal or dark</strong>.</p>
+
+			<ul data-b="48">
+				<li><strong>Golden or normal:</strong> choose one of three heirs, each with a leaning and two characteristics.</li>
+				<li><strong>Dark:</strong> accept a revolution that throws your identity across an axis, or carry on with lasting penalties.</li>
+			</ul>
+
+			<figure data-b="49">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/age-transition.png" width="1152" height="648" alt="The transition screen after a dark age: accept the revolution, or go on with lasting penalties" loading="lazy">
+				<figcaption>A dark age. Accept the revolution, or let Elowen succeed and live with a dark legacy.</figcaption>
+			</figure>
+
+			<h2 data-b="50" id="legends">Legends</h2>
+
+			<p data-b="51">Another design element of the game that I'm really excited about, <em>Legends</em>. Grand strategy games often play along with earths histories, using wonders and great people that we already know. Whenever I would play however I would want to set my own path, make my own history. This is where the idea for Legends came from.</p>
+
+			<p data-b="52">The game is designed to respond to great deeds throughout the world; armies with a mythic battle record, a city that survives a great siege, a bridge that facilitates bountiful trade. All of these become candidates through their deeds during the age, and the best are crowned at the end of each age, and become <em>Legends</em> in their own right.</p>
+
+			<p data-b="53">Legendary units and buildings gain unique bonuses and mechanics. (this bit is to be implemented in the future but you get the intention)</p>
+
+			<figure data-b="54">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/age-end-map.png" width="1152" height="648" alt="The world map at the end of an age, with several civilisations&#x27; cities and borders" loading="lazy">
+				<figcaption>The end of an age in a computer-only game, with the whole map revealed.</figcaption>
+			</figure>
+
+			<h2 data-b="55" id="lessons-learned">Lessons learned</h2>
+
+			<p data-b="56"><strong>1. Decide before you build.</strong> The design gates were the best decision of the slice. Every time a spec left a question open, I made the call once, it was written down, and every later step built on it.</p>
+
+			<p data-b="57"><strong>2. The repository is the memory.</strong> I started every step as if I were coming back to the project cold: from the project's context, the step's own spec and the progress log, and nothing else. Anything a later step would need went into those documents rather than staying in my head. It felt bureaucratic at first, but it meant that when I reached step 23 I knew exactly what I'd decided in step 9.</p>
+
+			<p data-b="58"><strong>3. Good foundations have a running cost, and it's worth paying.</strong> Every new kind of state (cities, roads, identity) had to reach the fingerprint, the player views, the save format and the tests. That cost something in every step. In return, every game I've ever played still replays bit for bit, and problems surfaced as failing tests instead of strange bugs weeks later.</p>
+
+			<p data-b="59"><strong>4. Let the computer play thousands of turns.</strong> The arena from the prototype grew into a full-game arena: 20 computer-only ages checked after each change. It settled two of the prototype's open questions with numbers rather than feelings:</p>
+			<ul data-b="59">
+				<li><strong>Rivers:</strong> standing in a ford is now −35% and attacking out of a small river −20%. A careless charger now beats the river's defender 4 times in 10, down from 10.</li>
+				<li><strong>Randomness:</strong> damage varies by ±10% instead of ±5%, so seeds actually produce different battles.</li>
+			</ul>
+
+			<p data-b="60">It also showed me what numbers <em>can't</em> fix: archers dominate because of a rule (no damage back), not their strength, which makes sense. Archers rule!</p>
+
+			<p data-b="61"><strong>5. Measure speed early.</strong> I set budgets at the start (a computer turn under 1 second, a round under 5, loading a game under 5) and checked them all the way through. When loading crept up to 3 seconds, the profile showed it was almost all fingerprinting, and a faster fingerprint brought it down to 1.5. At sign-off, the slowest computer turn took 67 milliseconds.</p>
+
+			<p data-b="62"><strong>6. Play the whole game earlier.</strong> My biggest mistake. I left full playtests until the very end, and when I finally played three full games I did it to explore rather than to win. I went <strong>dark in all three</strong>, stayed at two cities while each computer reached six, and got the slice's first ever revolutions. They were useful games, but they couldn't fully answer my questions. Of the five questions I set for the slice, I gave a clear yes to the first ("do you choose city sites because of the terrain?"). The others are still open, and I've carried them into the alpha.</p>
+
+			<p data-b="63"><strong>7. "Good for now" is an honest sign-off.</strong> My verdict was "it seems good for now". The loop works end to end, it's fast, and it's exact. What's missing is the part that makes identity <em>feel</em> like yours, and playing it showed me what that needs.</p>
+
+			<h2 data-b="64" id="ideas-that-grew-out-of-playing">Ideas that grew out of playing</h2>
+
+			<p data-b="65">Playing the slice is where most of my new ideas came from. On 5 December I wrote them all down in one go:</p>
+
+			<ul data-b="66">
+				<li><strong>Officials.</strong> The ruler and their family and courtiers, placed in roles: generals, scientists, city administrators, envoys, spies. They should matter, and they should be people.</li>
+				<li><strong>Two identity axes with time as the third.</strong> Three axes made civics hard to steer. Instead: two axes, civics that unlock at set times, and the quadrant you're in deciding what you can take.</li>
+				<li><strong>Culture as a currency</strong>, for buying civics from a neighbouring quadrant.</li>
+				<li><strong>A chronicle.</strong> When something great or terrible happens (a city survives a siege, an army is wiped out), a card should pop up, and the civilisation should keep its history.</li>
+				<li><strong>A grand bridge</strong> to carry a city across a grand river, and <strong>freshwater fish</strong> to make grand rivers worth settling.</li>
+				<li><strong>Real trade</strong> between cities, with markets and traders.</li>
+				<li><strong>Coalitions against a runaway leader</strong>, so one civilisation storming ahead in legacy can be denounced and fought.</li>
+			</ul>
+
+			<p data-b="67">All of them went into the plan for the alpha, which is part 3.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/part-1-idea-and-prototype/"><span>Previous</span>Legacy, part 1: where the land decides the war</a>
+			<a class="next" href="/dev-blog/legacy/part-3-alpha-plan/"><span>Next</span>Legacy, part 3: the plan for the alpha</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>

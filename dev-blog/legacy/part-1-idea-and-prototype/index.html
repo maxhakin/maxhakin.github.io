@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Legacy, part 1: where the land decides the war | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="The idea behind Legacy, a turn-based 4X on a spherical hex planet, what I think makes it different, and the prototype I built to answer one question: is fighting on this terrain fun?">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/part-1-idea-and-prototype/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Legacy, part 1: where the land decides the war | DAX Interactive">
+	<meta property="og:description" content="The idea behind Legacy, a turn-based 4X on a spherical hex planet, what I think makes it different, and the prototype I built to answer one question: is fighting on this terrain fun?">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/part-1-idea-and-prototype/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/01-prototype/2026-10-27-attack-forecast.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-07">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Legacy, part 1: where the land decides the war</h1>
+			<p class="meta">7 December 2026 · Max Hakin · Part 1 of the Legacy dev blog · 10 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>prototype</li></ul>
+
+			<p data-b="0">I've played strategy games for most of my life: Civilization, Humankind, Old World, Crusader Kings. Over the years I kept running into the same itch none of them quite scratched, so I've started building the game I want to play. It's called <strong>Legacy</strong>, and this is the first of a few posts about how it's going. First up was building a prototype.</p>
+
+			<figure data-b="1">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-27-attack-forecast.jpg" width="1152" height="648" alt="The prototype on 27 October 2026: red infantry on high ground above a cliff, blue infantry below, and a forecast showing the defender&#x27;s +20% for high ground">
+				<figcaption>The prototype on 27 October 2026, the day after I started. Before you attack you see exactly what will happen: this attack is a bad idea, because the defender has the high ground (+20%) and two army-mates beside it (+20%).</figcaption>
+			</figure>
+
+			<h2 data-b="2" id="the-itch">The itch</h2>
+
+			<p data-b="3">In most Civ-style games, <strong>combat is shallow</strong>: you stack the bigger number and walk it at the enemy. The <strong>civilisations are costumes</strong> for real-world history: you pick "Rome" and get Rome's bonuses whatever you do with them. And <strong>your identity rarely changes</strong> because of how you play.</p>
+
+			<p data-b="4">Grand-strategy games like Crusader Kings get the personal story right, with rulers, heirs, marriages and betrayals, but there's very little happening on the map itself.</p>
+
+			<p data-b="5">Legacy aims for a gap somewhere between the two. My one-line pitch for it is:</p>
+
+			<blockquote data-b="6"><strong>The land shapes how you play, and how you play shapes who your civilisation becomes.</strong></blockquote>
+
+			<p data-b="7">Three pillars, in order of priority:</p>
+
+			<ol data-b="8">
+				<li><strong>Tactical terrain and warfare.</strong> Height, cliffs, rivers, bridges and chokepoints decide battles. Buildings grow into the land rather than sitting on top of it.</li>
+				<li><strong>Player-made history.</strong> An earth-like world with no borrowed history. Your civics grow out of how you play, a revolution can break the pattern at a cost, and legends are earned by deeds rather than picked from a list.</li>
+				<li><strong>The dynasty.</strong> Inspired by the aristocracy of Dune. A ruling family whose heirs and courtiers rule, fight and marry across the ages. It gives the story faces and names.</li>
+			</ol>
+
+			<h2 data-b="9" id="what-makes-it-different">What makes it different</h2>
+
+			<p data-b="10"><strong>A real planet.</strong> The map is a hex grid wrapped around a sphere, made by subdividing an icosahedron. That always leaves exactly <strong>12 pentagon tiles</strong>, which the generator tucks away in the oceans where it can. Zoomed in, the map looks completely flat. Zoomed out, it curves gently back into a globe.</p>
+
+			<figure data-b="11">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-26-first-sphere.png" width="1152" height="648" alt="The very first build: a plain green hex sphere with one tile selected and its six neighbours highlighted" loading="lazy">
+				<figcaption>Day one, 26 October 2026: 4,002 tiles on a sphere, one selected with its six neighbours. The two small red tiles are pentagons.</figcaption>
+			</figure>
+
+			<figure data-b="12">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-26-zoomed-in-flat.png" width="1152" height="648" alt="The same grid zoomed in, now looking like a flat hex map" loading="lazy">
+				<figcaption>The same planet zoomed in. A shader redraws it around the camera, so up close it's a true flat map.</figcaption>
+			</figure>
+
+			<p data-b="13"><strong>Height matters.</strong> There are five land levels plus water. Any two neighbouring tiles more than one level apart have a <strong>cliff</strong> between them, and cliffs can't be crossed without a path or a climbing unit. High ground gives a clear combat bonus, and it blocks sight: a unit in a valley can't see past the walls of the pass.</p>
+
+			<p data-b="14"><strong>Rivers take up space.</strong> Small rivers can be waded. <strong>Grand rivers</strong> fill the whole tile and can only be crossed at the occasional ford or at a bridge, so a river line is something you plan around.</p>
+
+			<p data-b="15"><strong>Armies of three.</strong> An army is three units standing on three separate tiles, moving as one shape. One order marches the whole army: it stretches into a column to squeeze through a one-tile pass, then fans back out into a wedge, line or triangle on the other side. The units have to stay connected, and two units on either side of a cliff are only linked through a third. That third unit is now the weak point, and breaking an army's formation is a real tactical goal.</p>
+
+			<p data-b="16"><strong>Who you become.</strong> Civilisations start almost blank. Your position on a set of identity axes moves with what you actually do (wars, trade, building upward or outward) and decides which civics you can take. At the end of each age you pick an heir, or a revolution picks one for you.</p>
+
+			<p data-b="17"><strong>An ending everyone builds towards.</strong> Every game ends in a cataclysm. The civilisation with the greatest legacy across every age wins, and surviving the cataclysm is worth a large bonus. Unless, of course, you achieve world domination.</p>
+
+			<h2 data-b="18" id="built-to-last-from-day-one">Built to last from day one</h2>
+
+			<p data-b="19">I come from Godot and GDScript, and Legacy is my first big project in C#. I'm building it in <strong>Godot 4 with C#</strong>, and I set a handful of rules at the very start that I don't break, because they're what will make multiplayer, replays and a learning AI possible later without a rewrite:</p>
+
+			<figure data-b="20">
+				<img src="/dev-blog/legacy/media/01-prototype/architecture.png" width="960" height="450" alt="Diagram: Godot, the computer players and the tests all send commands into the rules library, which sends back events and replays" loading="lazy">
+				<figcaption>Commands in, events out. Godot never changes the game directly.</figcaption>
+			</figure>
+
+			<ul data-b="21">
+				<li><strong>All the game rules live in their own C# library with no Godot in it.</strong> Godot only draws the game, plays sound and takes input.</li>
+				<li><strong>Every player action is a command.</strong> Moving an army or declaring war is a message the rules check and apply. For multiplayer, the same commands will eventually travel over the network.</li>
+				<li><strong>Every change produces a typed event</strong> ("unit moved", "battle resolved"). Godot animates from events, and the same log powers replays and debugging.</li>
+				<li><strong>The simulation is exactly repeatable.</strong> The rules use integer maths only and one seeded random generator, so the same seed and the same commands always give the same game, on any machine. Every turn is fingerprinted, and a replay that drifts by one bit fails loudly.</li>
+				<li><strong>Each player sees only their own view.</strong> Fog of war is built into the rules rather than the rendering, so the computer opponents can't cheat either.</li>
+			</ul>
+
+			<h2 data-b="22" id="the-prototype-one-question">The prototype: one question</h2>
+
+			<p data-b="23">A 4X is a huge project, so I started with the smallest thing that could tell me whether the idea works. The prototype had to answer one question:</p>
+
+			<blockquote data-b="24"><strong>Is tactical combat on this terrain fun?</strong></blockquote>
+
+			<p data-b="25">That meant the map, terrain, units, armies, combat, two players taking turns on one screen, and a basic computer opponent. No cities, economy or diplomacy. I wrote down what success would look like before building anything:</p>
+
+			<ul data-b="26">
+				<li>Do players deliberately use height, cliffs, fords and bridges?</li>
+				<li>Can a smaller, well-placed force beat a larger, careless one?</li>
+				<li>Do three-unit armies feel better than moving single units?</li>
+				<li>Can you read the battlefield at a glance?</li>
+				<li>Does a battle last a satisfying number of turns?</li>
+				<li>Is breaking an enemy's formation a real goal?</li>
+			</ul>
+
+			<p data-b="27">I built it in nine milestones in the last days of October 2026, each one ending in something I could run and see.</p>
+
+			<ol data-b="28">
+				<li><strong>Setup:</strong> the solution, the rules library, tests, and a Godot project that talks to it.</li>
+				<li><strong>The spherical grid</strong>, with tests proving there are exactly 12 pentagons and every neighbour link works both ways. A vertex shader redraws the planet around wherever the camera is looking, so up close it's a true flat map, with no curvature.</li>
+				<li><strong>Terrain:</strong> heights, cliffs, sea cliffs, small and grand rivers, fords, bridges and waterfalls, plus a little in-game painter for making test maps.</li>
+				<li><strong>Units and movement</strong>, with pathfinding that respects all of the above, and a preview of the path before you commit.</li>
+				<li><strong>Armies:</strong> marching in a column through a one-tile pass and redeploying on the far side.</li>
+				<li><strong>Combat</strong>, with a forecast shown before you attack. A test runs 2,000 generated fights and checks that every result lands inside the forecast.</li>
+				<li><strong>Hotseat turns and fog of war</strong>, with a curtain between players and a report of what happened while you were away. A whole scripted skirmish replays to an identical fingerprint.</li>
+				<li><strong>A basic computer opponent</strong> that plays only through commands and only sees what its player sees.</li>
+				<li><strong>Playtesting and tuning.</strong></li>
+			</ol>
+
+			<figure data-b="29">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-26-first-terrain.png" width="1152" height="648" alt="The first terrain on 26 October: grey highland tiles with dark cliff edges, a small river and a grand river" loading="lazy">
+				<figcaption>Terrain on day one: heights, cliffs (the dark bands), a small river running off the highland and a grand river along the coast.</figcaption>
+			</figure>
+
+			<figure data-b="30">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-26-map-painter.png" width="1152" height="648" alt="The map painter, listing problems such as a river flowing uphill" loading="lazy">
+				<figcaption>The in-game map painter. It checks the map as you paint and lists the problems, like a river that flows uphill.</figcaption>
+			</figure>
+
+			<figure data-b="31">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-26-first-unit-path.png" width="1152" height="648" alt="The first unit move: a path drawn along the valley with the turn stops marked" loading="lazy">
+				<figcaption>The first unit to move: the path is shown before you commit, with where each turn ends.</figcaption>
+			</figure>
+
+			<figure data-b="32">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-27-standing-orders.png" width="1152" height="648" alt="A standing order: an army&#x27;s route drawn around the ridge, 16 turns to go" loading="lazy">
+				<figcaption>Long marches are kept as standing orders and carried on each turn. This army has 16 turns to go.</figcaption>
+			</figure>
+
+			<figure data-b="33">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-27-hotseat-curtain.png" width="1152" height="648" alt="The hotseat curtain: Player 1&#x27;s turn, pass the screen, everyone else look away" loading="lazy">
+				<figcaption>Hotseat with fog of war: a curtain falls between turns so you can't see your opponent's units.</figcaption>
+			</figure>
+
+			<figure data-b="34">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-27-since-your-last-turn.png" width="1152" height="648" alt="The map under fog of war, with a note: since your last turn, your archers were hit" loading="lazy">
+				<figcaption>When the curtain lifts, a short report tells you what happened while you were away.</figcaption>
+			</figure>
+
+			<figure data-b="35" class="video">
+				<video controls muted playsinline preload="metadata" width="1152" height="648" poster="/dev-blog/legacy/media/01-prototype/pass-battle-start.png">
+					<source src="/dev-blog/legacy/media/01-prototype/prototype-pass-battle.mp4" type="video/mp4">
+				</video>
+				<figcaption>The prototype's "pass battle", computer against computer, recorded from the prototype's final code (29 October 2026). Red holds the pass with five units; blue comes at it with seven. Red wins after 21 rounds, with 71% of its attacks made from high ground.</figcaption>
+			</figure>
+
+			<p data-b="36">The milestone test for combat was exactly the fantasy I was chasing: <strong>three infantry on the hills at the end of a pass against five careless attackers.</strong> The defenders win under every random seed. Move the same fight onto flat ground and the five win in three rounds. The terrain was doing its job.</p>
+
+			<figure data-b="37">
+				<img src="/dev-blog/legacy/media/01-prototype/pass-battle-result.png" width="1152" height="648" alt="The game-over summary: Player 2 wins after 21 rounds, 71% of attacks from high ground" loading="lazy">
+				<figcaption>The end of that battle. The summary counts how each side fought: blue made 0% of its attacks from high ground, red 71%.</figcaption>
+			</figure>
+
+			<h2 data-b="38" id="what-playtesting-showed">What playtesting showed</h2>
+
+			<p data-b="39">I played against the computer and watched it play itself over dozens of games, using two tools I added for this: a report that turns saved games into statistics, and an "arena" that runs batches of computer-only games to check whether a change to the numbers helps.</p>
+
+			<p data-b="40"><strong>The terrain works.</strong> In my first game I never once attacked uphill and fought where I could flank, winning in 11 rounds. The computer, though, could be <strong>teased off its high ground</strong> and beaten on the flat, because it judges each attack on its own merits rather than the value of the position as a whole. That's a job for a smarter, planning AI later, and I've kept it on the to do list.</p>
+
+			<p data-b="41"><strong>Moving armies felt clunky at first</strong>, so most of the playtest sessions went into reworking the controls:</p>
+
+			<ul data-b="42">
+				<li>Swapping two units used to take three moves through a spare tile. Now it's one command.</li>
+				<li>A march across a ford used to cost the whole army its turn. Now each unit pays only for its own steps.</li>
+				<li>Choosing a formation became "formation first, then positions": pick the shape, see it at the destination however many turns away, then cycle who stands where.</li>
+				<li>Facing became <strong>drag to face</strong>: press on the destination, drag towards where the army should look, and release.</li>
+			</ul>
+
+			<figure data-b="43" class="natural">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-27-formation-positions.png" width="400" height="280" alt="Close-up: see-through markers showing where each unit of an army will stand in its formation" loading="lazy">
+				<figcaption>See-through markers show where each unit will stand when the march ends.</figcaption>
+			</figure>
+
+			<figure data-b="44" class="natural">
+				<img src="/dev-blog/legacy/media/01-prototype/2026-10-27-drag-to-face.png" width="520" height="330" alt="Close-up: a wedge previewed at the destination with the message &quot;no room to form a wedge facing that way&quot;" loading="lazy">
+				<figcaption>Drag to face, with the preview saying when there's no room for the shape you asked for.</figcaption>
+			</figure>
+
+			<p data-b="45"><strong>The arena found things I'd never have felt in a handful of games:</strong></p>
+
+			<ul data-b="46">
+				<li><strong>Rivers gave defenders almost nothing.</strong> A careless charger crossing the river beat the computer defending it six times out of six.</li>
+				<li><strong>Archers dominated</strong>, making about two-thirds of all attacks while being a third of the units, because they take no damage back.</li>
+				<li><strong>The damage roll was too narrow</strong> (±5%). In one scenario, seven of ten seeds produced the same game.</li>
+			</ul>
+
+			<p data-b="47">I didn't fix all of these in the prototype. I wrote them down and carried them into the next phase, where the river and the randomness got fixed (more on that in part 2).</p>
+
+			<h2 data-b="48" id="cleaning-up-before-building-on-top">Cleaning up before building on top</h2>
+
+			<p data-b="49">Before moving on I did a code health review of the whole prototype. Nothing had broken the rules above, but I split up the files that had grown too big, merged duplicated helpers, and built the <strong>snapshot player views and the single "game host" doorway</strong> that make online play possible without a rebuild. To prove it, every computer-only game now also runs through a loopback that turns everything into JSON text and back, the way it would over a network, and gives identical fingerprints. A headless <strong>smoke test</strong> plays every scenario through the real game in about 15 seconds and fails on any error.</p>
+
+			<h2 data-b="50" id="what-i-took-from-it">What I took from it</h2>
+
+			<ul data-b="51">
+				<li><strong>Write the question down first.</strong> Having six concrete success questions stopped me from building "a bit of everything".</li>
+				<li><strong>Statistics beat impressions</strong> for balance, but they can't tell you whether the controls feel good. You need both.</li>
+				<li><strong>The foundations were worth it.</strong> Replays that must match bit for bit caught bugs I'd never have found by playing.</li>
+			</ul>
+
+			<p data-b="52">The answer to the prototype's question was <strong>yes</strong>: fighting over this terrain is fun, with armies that read clearly and a smaller force that can hold a pass. So the next question was much bigger: can the whole loop work, from founding a city to the end of an age? That's part 2.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<span></span>
+			<a class="next" href="/dev-blog/legacy/part-2-vertical-slice/"><span>Next</span>Legacy, part 2: The first age, from the menu to the end screen</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>

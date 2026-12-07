@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civics mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game UI mock-up for the developer's review (R-04), plain about what is proposed.
+   IDEA: the HUD as it ships (Legacy.tres navy panels, blue borders); the civics map as a chart of two axes with time running across.
+   PICTURE: the civics map itself: the quadrant chart with the civilisation's trail, beside the ribbon of eight tiers.
+   COLOUR and TYPE: the theme's navy and blue; one hue per quadrant (Bastion red, Vanguard ochre, Covenant violet, Commonwealth teal); Cinzel titles, Plex Sans body.
+   LAYOUT: the map first, then the tier pick, the government screen, then the tables and questions to review. */
+:root{color-scheme:dark;--bg:#0b0f16;--map:#16241c;--panel:rgba(17,22,31,.95);--p2:#1b2331;--line:#2a578a;--line2:#33507a;--ink:#e0e6f0;--dim:#99a6ba;--blue:#3e8fe0;--gold:#d8b45a;--gold2:#f1dc9c;--B:#cf5b4f;--V:#d6a043;--C:#9a7fd6;--W:#3fb0a6;--cult:#e48bc0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3,.plate{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);margin:0 0 10px}h2{font-size:25px;margin:28px 0 6px}h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:74ch}.dim{color:var(--dim)}.small{font-size:13px}
+.screen{position:relative;margin:14px 0 30px;border:1px solid #222c3b;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2c4a33 0,#1b3324 35%,#122019 70%);padding:46px 14px 18px}
+.yields{position:absolute;left:0;right:0;top:0;height:34px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:0 14px;font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden}
+.yields b{color:var(--ink);font-weight:500}.yields .cu b{color:var(--cult)}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);margin:0 auto}
+.whead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:14px 18px 10px;border-bottom:1px solid #253046}
+.whead h2{margin:0;font-size:23px}.whead .r{margin-left:auto;font-size:14px;color:var(--dim)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;padding:16px 18px}
+.fig{position:relative;aspect-ratio:1;min-height:260px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:#11161f;stroke-width:4px;font-family:"IBM Plex Sans",sans-serif}
+.ribbon{overflow-x:auto}
+.rib{display:grid;grid-template-columns:96px repeat(8,minmax(92px,1fr));gap:4px;min-width:880px;font-size:13px}
+.rib .h{color:var(--dim);text-align:center;padding:2px 0 4px;line-height:1.25}.rib .h b{color:var(--ink);font-weight:600;display:block}
+.rib .q{display:flex;align-items:center;gap:6px;font-weight:600}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+.cell{border:1px solid #2a3446;border-radius:5px;padding:5px 6px;line-height:1.25;background:#141b27;min-height:52px}
+.cell small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.cell.taken{border-color:var(--gold);background:rgba(216,180,90,.13)}.cell.taken small{color:var(--gold2)}
+.cell.missed{border-style:dashed}.cell.closed{opacity:.45}.cell.future{opacity:.55;background:transparent}
+.cell.now{outline:2px solid var(--blue);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--dim);padding:0 18px 14px}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:14px;height:10px;border:1px solid #2a3446;border-radius:2px;display:inline-block}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;padding:14px 18px}
+.fig3{position:relative;height:min(560px,70vw);min-height:360px;border:1px solid #222c3b;border-radius:6px;background:radial-gradient(ellipse at 50% 30%,#162033,#0d121b);touch-action:none;cursor:grab}
+.fig3 canvas{position:absolute;inset:0;width:100%;height:100%}
+.side3{display:flex;flex-direction:column;gap:8px}
+.read{border:1px solid var(--line2);border-radius:6px;padding:8px 10px;background:#141b27;font-size:14px;min-height:96px}
+.read b{font-family:Cinzel,Georgia,serif;font-size:17px;display:block}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+.row3{display:flex;flex-wrap:wrap;gap:6px}.row3 .btn{padding:0 10px}
+.btn[aria-pressed=true]{background:#244068;border-color:var(--blue)}
+.unl{list-style:none;margin:0;padding:0;font-size:13px;display:grid;gap:4px;max-height:250px;overflow:auto}
+.unl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:4px 6px;border-radius:4px;background:#121925}
+.unl li.fut{opacity:.45}.unl .rd{color:var(--dim);text-align:right}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr)}}
+.full3{position:relative;height:min(78vh,760px);min-height:420px;background:radial-gradient(ellipse at 40% 35%,#18233a,#0b1019);touch-action:none;cursor:grab;overflow:hidden}
+.full3 canvas{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;background:rgba(17,22,31,.88);border:1px solid var(--line2);border-radius:6px;padding:8px 12px;font-size:14px}
+.tl3{left:12px;top:12px}.tl3 b{font-family:Cinzel,Georgia,serif;font-size:19px;display:block}
+.tr3{right:12px;top:12px}
+.bot3{left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.tiers{border-top:1px solid #253046;background:var(--panel)}.tiers summary{cursor:pointer;padding:12px 18px;min-height:44px;color:var(--ink)}
+@media(max-width:700px){.bot3{grid-template-columns:minmax(0,1fr)}.tr3{display:none}}
+/* pick */
+.pick{width:min(860px,100%)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px}
+.ch{border:1px solid var(--line2);border-radius:7px;padding:12px 14px;background:#141b27;display:flex;flex-direction:column;gap:4px}
+.ch .k{font-size:13px;display:flex;gap:8px;align-items:center;color:var(--dim)}
+.ch .t{font:700 19px Cinzel,Georgia,serif}
+.ch .card{font-size:13px;color:var(--dim);border-top:1px solid #253046;padding-top:6px;margin-top:4px}
+.ch .price{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{font:inherit;font-size:15px;min-height:40px;padding:0 16px;border-radius:5px;border:1px solid var(--line2);background:#1b2331;color:var(--ink);cursor:pointer}
+.btn.main{background:#244068;border-color:var(--blue)}.btn:disabled{color:#5d6878;cursor:default;background:#141922}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.ch.own{border-color:var(--gold)}.ch.closedc{opacity:.5}
+.cost{white-space:nowrap;font-weight:600;color:var(--cult)}
+.foot{padding:10px 18px 16px;border-top:1px solid #253046;font-size:14px;color:var(--dim)}
+/* government */
+.gov{width:min(980px,100%)}
+.govgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding:16px 18px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.slot{border:1px solid var(--line2);border-radius:6px;padding:8px 10px;min-height:92px;background:#141b27;font-size:14px}
+.slot .kind{font-size:12px;color:var(--dim)}.slot b{display:block;font-weight:600;margin:2px 0}
+.slot.empty{border-style:dashed;color:var(--dim)}
+.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.cards li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:1px solid #2a3446;border-radius:6px;padding:7px 10px;background:#141b27;font-size:14px}
+.cards li small{grid-column:1/-1;color:var(--dim);font-size:13px}
+.pill{font-size:12px;border:1px solid var(--line2);border-radius:10px;padding:0 8px;white-space:nowrap;color:var(--dim)}
+.strain{margin:12px 0 0;padding:8px 10px;border:1px solid #6b3a35;border-radius:6px;background:rgba(207,91,79,.1);font-size:14px}
+/* tables */
+.scroll{overflow-x:auto;margin:8px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #222c3b;vertical-align:top}
+th{color:var(--dim);font-weight:500}td.n{text-align:right;white-space:nowrap}
+tr.sec td{background:#121925;font-weight:600;padding-top:10px}
+.later td{color:var(--dim)}
+.qs{display:grid;gap:10px;margin:10px 0}.qs div{border:1px solid var(--line2);border-radius:7px;padding:10px 14px;background:#121925}
+.qs b{font-family:Cinzel,Georgia,serif}
+@media(max-width:760px){.mapgrid,.govgrid{grid-template-columns:minmax(0,1fr)}.choices{grid-template-columns:minmax(0,1fr)}.fig{max-width:380px;margin:0 auto;width:100%}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}.yields .x{display:none}}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Civics, governments and cards</h1>
+<p>R-04 (design gate D), round 16: the civics map as your history running left to right, turned 20° so the identity axes face you more, a centre line along time, with the curve's shadow, markers only for unlocks and events (the curve itself clickable), through time towards you, with its unlock cards on it, the example passing through all four quadrants (your feedback on rounds 1–3); the other screens as round 1. Two axes, <b>Globalism ↔ Nationalism</b> and <b>Liberalism ↔ Conservatism</b>, with time running across in eight tiers. Your quadrant is simply which side of 0 you are on each axis. When a tier opens you pick one civic at once: your own quadrant's is free, an adjacent one costs culture, the diagonal one can't be picked. Philosophers later recover civics of past tiers for culture and time. The map's example: Eastmark (Raiding clans, starting 10/10 in the Bastion) takes Marcher lords free in the Bastion (r15), drifts into the Covenant (Sacred kingship and Temple state, free, r40), an heir pulls it into the Commonwealth (Trade leagues, r76), it pays 100 culture for the Vanguard's Citizen militia (r101) and crosses into the Vanguard, and a golden revolution throws it back into the Bastion (r130). The pick and government screens (2 and 3) show another game, Eastmark at round 40 and 52 in the Bastion. Every name and number is a starting point.</p>
+
+<h2>1 · The civics map: your history as a curve through time</h2>
+<p class="dim">Round 16 (your feedback on round 15): the axes' frame sits nearer the middle of the screen. Round 15 (approved for building): it opens turned fully right and level, so the two identity axes face you most; the shadow walls carry centre lines, and a Shadows button turns the shadows and those lines off (a setting in the game). Round 14: it turns sideways and tilts one way only, the other way from round 13 (drag, or ▲; ▼ only brings it back to level, never below), and the curve casts a second shadow on the right (nationalist) wall; from round 11: the curve drawn as one smooth line (no beads at each turn), and the frames show ±32 instead of ±50, so the same moves swing much further across them; markers only for unlocks and events, no marker per turn (clicking the curve anywhere still jumps to that turn); a centre line runs along time through the 0/0 point of every frame; round 4 with the curve's shadow on the tunnel's floor, the graph turned 20° to the left so the two identity axes face you more (time at about 25° instead of 45°), and the curve clickable to jump to any turn. From round 4: time runs horizontally from left to right, towards you at about 45°; globalist–nationalist across and liberal–conservative up and down. The curve is your position at every turn start, coloured by the quadrant you were in, and every unlock (civic, government, heir, revolution, a philosopher's recovery) is a card standing on it. Scroll over the graph, or use the slider, the arrow keys or the unlock buttons, to travel back through your history: the frame at the round you are looking at shows that moment's quadrants. You see only your own curve while playing; the end screen shows everyone's. The full tier table opens from "All tiers" for choosing what a philosopher recovers.</p>
+<div class="screen" style="padding:34px 0 0">
+ <div class="yields"><span>Round <b>150</b> · Engines</span><span>Food <b>+31</b></span><span>Prod <b>+26</b></span><span class="x">Wealth <b>+22</b></span><span class="cu">Culture <b>+19</b> · bank <b>141</b></span></div>
+ <div class="full3">
+  <canvas id="c3" role="img" aria-label="Eastmark's position at every turn as a curve running through time towards the viewer, with its unlocks as cards on the curve"></canvas>
+  <div class="ov tl3"><b>Civics map</b><div id="read"></div></div>
+  <div class="ov tr3 small dim">Next tier: Engines II, round 155</div>
+  <div class="ov bot3">
+   <label class="small dim" for="rnd">Round</label>
+   <input id="rnd" type="range" min="1" max="150" value="150">
+   <div class="row3"><button class="btn" id="pv">◀ Earlier unlock</button><button class="btn" id="nx">Later unlock ▶</button><button class="btn" id="l3">Turn ◀</button><button class="btn" id="r3">▶</button><button class="btn" id="u3" aria-label="Tilt up">▲</button><button class="btn" id="d3" aria-label="Tilt back down">▼</button><button class="btn" id="sh3" aria-pressed="true">Shadows</button></div>
+  </div>
+ </div>
+ <details class="tiers"><summary>All tiers (what you took, what you missed, what a philosopher would cost)</summary>
+  <div class="ribbon" style="padding:8px 18px 12px"><div class="rib" id="rib"></div></div>
+  <div class="legend"><span><i style="border-color:var(--gold);background:rgba(216,180,90,.13)"></i>taken</span><span><i style="border-style:dashed"></i>missed: a philosopher can recover it</span><span><i style="opacity:.5"></i>future tier</span><span><i style="outline:2px solid var(--blue)"></i>the next tier</span></div>
+ </details>
+</div>
+
+<h2>2 · A tier opens: pick one, at once</h2>
+<p class="dim">A blocking screen at the start of the player's turn in the round a tier opens (like the transition). Priced by the quadrant you are in now. At a government tier, a second screen of the same shape offers the four governments (adjacent ones cost twice the tier's price).</p>
+<div class="screen">
+ <div class="yields"><span>Round <b>40</b> · Founding</span><span class="cu">Culture <b>+7</b> · bank <b>112</b></span><span class="x">You are in the <b>Bastion</b> (11 nationalist, 6 conservative)</span></div>
+ <div class="win pick">
+  <div class="whead"><h2>Founding, second tier</h2><span class="r">Choose one civic; the others can only be recovered later by a philosopher</span></div>
+  <div class="choices" id="choices"></div>
+  <div class="foot">After this pick: choose your first government (Founding's government tier).</div>
+ </div>
+</div>
+
+<h2>3 · Government and policy cards</h2>
+<p class="dim">Slots come from the government: military, economic, diplomatic and wildcard (any card). Swapping is free when you gain a civic or government and at each transition; otherwise each card changed costs culture (5 × the age's number). A slotted card pulls you 1 towards its pole every 5 rounds.</p>
+<div class="screen">
+ <div class="yields"><span>Round <b>52</b> · Founding</span><span class="cu">Culture <b>+8</b> · bank <b>73</b></span><span class="x">Stability <b>+4</b> stable</span></div>
+ <div class="win gov">
+  <div class="whead"><h2>Kingship</h2><span class="r">Bastion government · Founding · +2 stability</span></div>
+  <div class="govgrid">
+   <div>
+    <h3>Slots</h3>
+    <div class="slots" id="slots"></div>
+    <div class="strain">If your position moves so the Bastion becomes diagonal to you (into the Commonwealth), Kingship costs 1 stability a round, up to 10, until you change government or move back.</div>
+    <p class="small dim" style="margin-top:10px">Held governments: Chiefdom, Kingship. Change to another held government: −5 stability (recovering 1 a round), cards re-slotted free.</p>
+   </div>
+   <div>
+    <h3>Your cards</h3>
+    <ul class="cards" id="cards"></ul>
+    <p class="small dim" style="margin-top:8px">Swapping now: 5 culture per card changed. Free at your next civic, government or transition.</p>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<h2>4 · What moves the axes</h2>
+<p>Your breakdown: conquest nationalist, joining a foreign war globalist; going wide liberal, building up conservative; trade at home nationalist, trade abroad globalist. Every row has a counter (fires once per <i>every</i> events) and a cap per age, as in the slice. Rows in grey come with the stage that adds the action; each later step that adds an action names its row (as RP-2 does for the computer).</p>
+<div class="scroll"><table id="shifts"><thead><tr><th>Event or action</th><th>Who</th><th>Shift</th><th class="n">every</th><th class="n">cap / age</th><th>From the slice</th></tr></thead><tbody></tbody></table></div>
+
+<h2>5 · The civics, tier by tier</h2>
+<p>Each civic gives a lasting effect and unlocks one policy card (slot kind, pole it pulls towards). Founding's eight are concrete and built in stage 2 (the slice's civics, with Levies turned into a card). Later ages are an outline: stage 5's content gate fixes their numbers. The Last Age's civics each favour one survival route.</p>
+<div class="scroll"><table id="civics"><thead><tr><th>Tier</th><th>Quadrant</th><th>Civic</th><th>Effect</th><th>Card</th></tr></thead><tbody></tbody></table></div>
+
+<h2>6 · Governments</h2>
+<div class="scroll"><table id="govs"><thead><tr><th>Tier</th><th>Quadrant</th><th>Government</th><th>Slots</th><th>Bonus</th></tr></thead><tbody></tbody></table></div>
+
+<h2>7 · Culture</h2>
+<div class="scroll"><table><thead><tr><th>Comes from</th><th class="n">Amount</th></tr></thead><tbody>
+<tr><td>Each city centre</td><td class="n">+1 a round</td></tr>
+<tr><td>Forum quarter jobs (new quarter, Writing; a philosopher's seat)</td><td class="n">+2 a job</td></tr>
+<tr><td>Each crowned legendary you hold / each renowned one</td><td class="n">+2 / +1 a round</td></tr>
+<tr><td>A great deed in the chronicle (siege withstood, war won, legendary crowned)</td><td class="n">+10 once</td></tr>
+<tr><td>Civics, cards and governments that give culture</td><td class="n">as given</td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Spent on</th><th class="n">Founding</th><th class="n">Kingdoms</th><th class="n">Engines</th><th class="n">Last Age</th></tr></thead><tbody>
+<tr><td>A tier's civic (adjacent at its opening, or recovered by a philosopher later), tiers 1 / 2 of the age</td><td class="n">40 / 60</td><td class="n">80 / 100</td><td class="n">130 / 160</td><td class="n">190 / 220</td></tr>
+<tr><td>A government (adjacent, or recovered)</td><td class="n">120</td><td class="n">200</td><td class="n">320</td><td class="n">–</td></tr>
+<tr><td>A philosopher's time for a past civic</td><td class="n" colspan="4">4 + the tier's number of rounds (5 to 12)</td></tr>
+<tr><td>Changing a card outside a free moment</td><td class="n">5</td><td class="n">10</td><td class="n">15</td><td class="n">20</td></tr>
+</tbody></table></div>
+<p class="small dim">Culture is banked, carries across ages and is never lost, even when a city is taken. Own bank and income are private; governments, civics and positions are public.</p>
+
+<h2>8 · Questions for this round</h2>
+<div class="qs">
+<div><b>A · The screens.</b> Is the civics map (quadrant chart and tier ribbon), the tier pick and the government screen the right shape to build? Anything to add or remove?</div>
+<div><b>B · The shift breakdown (section 4).</b> Are the rows and their poles right? In particular: city founded liberal, any densifying conservative, a market globalist until stage 3's routes, garrisons both nationalist and conservative.</div>
+<div><b>C · Quadrant names.</b> Bastion (nationalist and conservative), Vanguard (nationalist and liberal), Covenant (globalist and conservative), Commonwealth (globalist and liberal): keep, or rename?</div>
+<div><b>D · The civics and governments (sections 5–6).</b> Is Founding's set right? Is the later outline's direction right, including the Last Age's civics favouring the survival routes?</div>
+</div>
+</div>
+
+<script>
+{
+const Q={B:{n:"Bastion",c:"var(--B)"},V:{n:"Vanguard",c:"var(--V)"},C:{n:"Covenant",c:"var(--C)"},W:{n:"Commonwealth",c:"var(--W)"}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tiers=[["Founding I","round 15",40],["Founding II","round 40",60],["Kingdoms I","age start",80],["Kingdoms II","+25 rounds",100],["Engines I","age start",130],["Engines II","+25 rounds",160],["Last Age I","age start",190],["Last Age II","+20 rounds",220]];
+// civics: tier, quadrant, name, effect, card, slot, pole
+const C=[
+[1,"B","Marcher lords","Units +10% defending in own land.","Levies","military","nationalist","Units and settlers cost 90%."],
+[1,"V","Warrior code","Units +10% attacking.","Raiders","military","nationalist","Units +10% attacking outside own land."],
+[1,"C","Ancestral rites","+1 food per city.","Shrines","economic","conservative","+1 culture per city."],
+[1,"W","Envoys","+1 wealth per city.","Hospitality","diplomatic","globalist","+1 culture per trade deal."],
+[2,"B","Standing army","New units +5 experience.","Garrison duty","military","conservative","Garrison jobs +1 production."],
+[2,"V","Inquiry","+1 knowledge per city.","Pioneers","economic","liberal","Settlers cost 75%."],
+[2,"C","Sacred kingship","+3 stability.","Tribute","diplomatic","globalist","Trade deals +2 wealth."],
+[2,"W","Assemblies","+1 contentment per city.","Town criers","economic","liberal","Neighbourhood jobs +1 culture."],
+[3,"B","Engineers","Quarters cost 85%.","Masons' guild","economic","conservative","Crafts jobs +1 production."],
+[3,"V","Academies","Scholars' jobs +1 knowledge.","Conscription","military","nationalist","Units cost 80% while at war."],
+[3,"C","Dynastic ties","+1 culture per city; each marriage alliance +2 stability.","Court ceremony","diplomatic","conservative","+2 stability."],
+[3,"W","Trade leagues","Market jobs +1 wealth.","Free ports","economic","globalist","Fishing boats +1 wealth per job."],
+[4,"B","Chivalry","Mounted units +15% attacking.","Castellans","military","conservative","Units +15% defending in cities."],
+[4,"V","Citizen militia","City centres +25% defending.","Muster rolls","military","nationalist","New units +10 experience."],
+[4,"C","Pilgrim roads","+2 culture per crowned legendary held.","Holy sites","economic","conservative","Forum jobs +1 culture."],
+[4,"W","Guild charters","Market and crafts quarters cost 75%.","Bills of exchange","economic","globalist","+1 wealth per trader."],
+[5,"B","Fortress state","Built crossings and grand bridges in own land +25% defending.","Drill","military","nationalist","Units +10% attacking and defending."],
+[5,"V","Popular press","Scholars' quarters +1 knowledge and +1 culture.","Rallies","military","nationalist","War weariness grows at half speed."],
+[5,"C","Grand embassies","Political envoys work faster; truces shorter.","Treaty ports","diplomatic","globalist","Trade deals +2 wealth."],
+[5,"W","Joint-stock companies","Trade routes +2 wealth.","Free trade","economic","globalist","+1 wealth per foreign route."],
+[6,"B","Industry of war","Units cost 80%; engineers lay railway twice as fast.","War bonds","economic","nationalist","Buying units with wealth costs 75%."],
+[6,"V","Mass levy","A city may train one more unit at once.","Schooling","economic","liberal","+2 knowledge per city."],
+[6,"C","Civil service","Administrators count double.","Bureaucracy","economic","conservative","+1 production per city."],
+[6,"W","Open science","Techs an ally knows cost you 75%.","Exchanges","diplomatic","liberal","+1 knowledge per alliance per city."],
+[7,"B","Home guard","Units +20% defending in own land.","Blackout","military","conservative","Rivals' spies take twice as long in your land."],
+[7,"V","Space race","The ark costs 85%.","Rocketry prizes","economic","liberal","+3 knowledge per scholars' quarter."],
+[7,"C","Memory of nations","The archive costs 85%.","Chroniclers","economic","conservative","+1 culture per legendary per city."],
+[7,"W","World council","Your share of the coalition shield costs 80%.","Accords","diplomatic","globalist","+3 stability per alliance."],
+[8,"B","Deep shelters doctrine","Deep shelters cost 80%.","Total mobilisation","military","nationalist","Production +20% while at war."],
+[8,"V","Launch programme","The ark builds 20% faster.","Engineers' corps","economic","liberal","Quarters cost 80%."],
+[8,"C","Living archive","The archive builds 20% faster.","Keepers","economic","conservative","Culture +20%."],
+[8,"W","Planetary concord","The shield needs one member fewer.","Open skies","diplomatic","globalist","Others' projects in sight are shown in full."]];
+const G=[
+[0,"–","Chiefdom","1 military, 1 economic","None (everyone starts with it)."],
+[2,"B","Kingship","1 military, 1 economic, 1 wildcard","+2 stability."],
+[2,"V","War council","2 military, 1 economic","New units +5 experience."],
+[2,"C","Temple state","1 economic, 1 diplomatic, 1 wildcard","+1 culture per city."],
+[2,"W","City league","1 economic, 2 diplomatic","+1 wealth per city."],
+[4,"B","Feudal monarchy","2 military, 1 economic, 1 wildcard","Units +10% defending in own land."],
+[4,"V","Republic of arms","2 military, 1 economic, 1 wildcard","Units cost 90%."],
+[4,"C","Imperial court","1 each and 1 wildcard","+3 stability; +1 culture per legendary held."],
+[4,"W","Merchant republic","2 economic, 1 diplomatic, 1 wildcard","Market jobs +1 wealth."],
+[6,"B","Absolute monarchy","2 military, 2 economic, 1 wildcard","+1 production per city."],
+[6,"V","People's republic","2 military, 1 economic, 1 diplomatic, 1 wildcard","+1 knowledge per city."],
+[6,"C","Constitutional monarchy","1 military, 1 economic, 2 diplomatic, 1 wildcard","+3 stability; +1 culture per city."],
+[6,"W","Democracy","1 military, 2 economic, 1 diplomatic, 1 wildcard","+1 contentment per city."]];
+// Eastmark's story (round 150, Engines): taken civics, the curve and its events
+const taken={1:"B",2:"C",3:"W",4:"V",5:"B"};
+const paid={4:100};
+const recovered={1:{q:"C",round:88}};
+const tierRound=[15,40,76,101,130,155,185,205];
+const qOrder=["B","V","C","W"];
+const ages=[["Founding",1],["Kingdoms",76],["Engines",130]];
+const NOW=150;
+let r='<div></div>'+tiers.map((t,i)=>`<div class="h"><b>${esc(t[0])}</b>round ${tierRound[i]}<br>price ${t[2]}</div>`).join('');
+for(const q of qOrder){
+ r+=`<div class="q"><span class="sw" style="background:${Q[q].c}"></span>${Q[q].n}</div>`;
+ for(let t=1;t<=8;t++){
+  const c=C.find(x=>x[0]===t&&x[1]===q);
+  let cls="cell",sub="";
+  if(t<=5){ if(taken[t]===q){cls+=" taken";sub=paid[t]?`taken r${tierRound[t-1]}: ${paid[t]} culture`:`taken r${tierRound[t-1]}: free`;}
+   else if(recovered[t]&&recovered[t].q===q){cls+=" taken";sub=`philosopher, r${recovered[t].round}`;}
+   else {cls+=" missed";sub=`philosopher: ${tiers[t-1][2]}, ${4+t} rounds`;} }
+  else {cls+=" future";sub=q==="B"?"would be free":(q==="W"?"closed (diagonal)":"would cost "+tiers[t-1][2]);}
+  if(q==="B"&&t===6)cls+=" now";
+  r+=`<div class="${cls}" style="border-left:3px solid ${Q[q].c}">${esc(c[2])}<small>${esc(sub)}</small></div>`;
+ }
+}
+document.getElementById('rib').innerHTML=r;
+// positions per round: keyframes (round, nationalist +, conservative +); 76 an heir's pull, 130 a golden revolution
+const keys=[[1,10,10],[15,12,9],[25,6,8],[33,-2,9],[40,-6,8],[55,-8,5],[75,-9,3],[76,-9,-7],[86,-7,-9],[94,-6,-11],[101,-3,-12],[108,4,-11],[115,10,-9],[129,14,-6],[130,14,24],[140,16,22],[150,18,20]];
+const path=(ks,wob)=>{const out=[];for(let rd=1;rd<=NOW;rd++){let i=0;while(i<ks.length-2&&ks[i+1][0]<=rd)i++;const a=ks[i],b=ks[i+1],f=Math.min(1,Math.max(0,(rd-a[0])/(b[0]-a[0])));const w=wob*Math.sin(rd*.7);out.push([rd,a[1]+(b[1]-a[1])*f+w,a[2]+(b[2]-a[2])*f-w*.6]);}return out;};
+const me=path(keys,.5);
+const rivals=[["Westmark",path([[1,-10,-10],[60,-18,-12],[150,-25,-18]],.15)],["Northreach",path([[1,8,-10],[80,3,-20],[150,5,-28]],.15)],["Southwatch",path([[1,-10,10],[90,-6,16],[150,-15,22]],.15)]];
+const R=32;const quadOf=(x,z)=>x>=0?(z>=0?"B":"V"):(z>=0?"C":"W");
+const marks=[];
+for(let t=1;t<=5;t++){const c=C.find(x=>x[0]===t&&x[1]===taken[t]);marks.push({rd:tierRound[t-1],txt:c[2],kind:"civic"});}
+marks.push({rd:88,txt:"Ancestral rites (philosopher)",kind:"rec"});
+marks.push({rd:40,txt:"Temple state",kind:"gov"},{rd:101,txt:"Merchant republic",kind:"gov"});
+marks.push({rd:76,txt:"Heir: +10 liberal",kind:"ev"},{rd:130,txt:"Revolution: +30 conservative",kind:"ev"});
+const col={B:"#cf5b4f",V:"#d6a043",C:"#9a7fd6",W:"#3fb0a6"};
+const kindName={civic:"Civic",gov:"Government",ev:"",rec:"Recovered by a philosopher"};
+const detail={15:"Bastion · free",40:"Covenant · free",76:"Commonwealth · free",101:"Vanguard · 100 culture",130:"Bastion · free",88:"Covenant · 40 culture, 5 rounds"};
+const effectOf=n=>{const c=C.find(x=>x[2]===n.replace(" (philosopher)",""));if(c)return c[3];const g=G.find(x=>x[2]===n);return g?g[4]+" Slots: "+g[3]+".":"";};
+const cv=document.getElementById('c3'),fig=cv.parentElement,ctx=cv.getContext('2d');const hits=[],markHits=[];
+const ROLL=0;let tilt=0,shadows=true,yaw=-.35,focus=NOW,target=NOW;
+const ageOf=rd=>ages.filter(a=>a[1]<=rd).pop()[0];
+const wrap=(t,w)=>{const out=[];let line="";for(const word of t.split(" ")){const tr=line?line+" "+word:word;if(ctx.measureText(tr).width>w&&line){out.push(line);line=word;}else line=tr;}if(line)out.push(line);return out;};
+const draw3=()=>{const dpr=window.devicePixelRatio||1,W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const S=3*R/50,D=420*R/50,camY=60*R/50,f=Math.min(W,H)*1.9,cx=W*.55,cy=H*.31,rc=Math.cos(ROLL),rs=Math.sin(ROLL),ca=Math.cos(yaw),sa=Math.sin(yaw);
+ // world: x nationalist+, y conservative+, z time (towards the viewer); the camera sits D in front of the focused round
+ const cpt=Math.cos(tilt),spt=Math.sin(tilt);const P=(x,y,t)=>{const z=(t-focus)*S,xc=x*ca-z*sa,zc0=x*sa+z*ca,yp=y*cpt+zc0*spt,zc=-y*spt+zc0*cpt,dep=D-zc;if(dep<25*R/50)return null;const k=f/dep,u=xc*k,v=-(yp-camY)*k;return [cx+u*rc+v*rs,cy-u*rs+v*rc,k];};
+ const line=(a,b,c,w,dash)=>{if(!a||!b)return;ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);};
+ const lab=(t,x,y,c,al,sz)=>{ctx.font=`${sz||13}px 'IBM Plex Sans',sans-serif`;ctx.textAlign=al||"left";ctx.lineWidth=4;ctx.strokeStyle="#0d121b";ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y);};
+ const tMin=1,tMax=NOW+12;
+ // the tunnel's four long edges
+ [[-R,-R],[R,-R],[R,R],[-R,R]].forEach(c=>{let prev=null;for(let t=tMin;t<=tMax;t+=3){const q=P(c[0],c[1],t);if(prev&&q)line(prev,q,"#33507a66",1);prev=q;}});
+ // age frames, and the frame at the focused round with its quadrants
+ const frame=(t,stroke,dash)=>{const cs=[P(-R,-R,t),P(R,-R,t),P(R,R,t),P(-R,R,t)];if(cs.some(c=>!c))return null;ctx.setLineDash(dash||[]);ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.beginPath();cs.forEach((c,i)=>i?ctx.lineTo(c[0],c[1]):ctx.moveTo(c[0],c[1]));ctx.closePath();ctx.stroke();ctx.setLineDash([]);return cs;};
+ ages.forEach(a=>{const cs=frame(a[1],"#33507a99",[4,4]);if(cs){const top=cs.slice().sort((m,n)=>m[1]-n[1])[0];lab(`${a[0]} begins · r${a[1]}`,top[0],top[1]-6,"#99a6ba","center");}});
+ const fr=Math.round(focus);
+ [["B",0,R,0,R],["V",0,R,-R,0],["C",-R,0,0,R],["W",-R,0,-R,0]].forEach(q=>{const cs=[P(q[1],q[3],fr),P(q[2],q[3],fr),P(q[2],q[4],fr),P(q[1],q[4],fr)];if(cs.some(c=>!c))return;ctx.beginPath();cs.forEach((c,i)=>i?ctx.lineTo(c[0],c[1]):ctx.moveTo(c[0],c[1]));ctx.closePath();ctx.fillStyle=col[q[0]]+"22";ctx.fill();});
+ const fc=frame(fr,"#3e8fe0",[]);
+ if(fc){line(P(0,-R,fr),P(0,R,fr),"#4b5a72",1);line(P(-R,0,fr),P(R,0,fr),"#4b5a72",1);
+  const e=P(R+6,0,fr),w=P(-R-6,0,fr),u=P(0,R+6,fr),d=P(0,-R-6,fr);lab("Nationalist",e[0],e[1]+4,"#e0e6f0","left");lab("Globalist",w[0],w[1]+4,"#e0e6f0","right");lab("Conservative",u[0],u[1],"#e0e6f0","center");lab("Liberal",d[0],d[1]+12,"#e0e6f0","center");
+  [["B",R*.55,R*.8],["V",R*.55,-R*.8],["C",-R*.55,R*.8],["W",-R*.55,-R*.8]].forEach(q=>{const p=P(q[1],q[2],fr);lab(Q[q[0]].n,p[0],p[1],col[q[0]],"center",12);});}
+ // the time axis through the centre, with tier ticks
+ {let prev=null;for(let t=tMin;t<=tMax;t+=2){const q=P(0,0,t);if(prev&&q)line(prev,q,"#8fa3c2",1.2);prev=q;}const e=P(0,0,tMin);if(e)lab("centre",e[0]-6,e[1]-6,"#8fa3c2","right",12);}
+ tierRound.forEach((tr,i)=>{const a=P(0,0,tr);if(!a)return;ctx.fillStyle=tr<=NOW?"#99a6ba":"#3e8fe0";ctx.beginPath();ctx.arc(a[0],a[1],2.5,0,7);ctx.fill();});
+ // the curve, past to present, coloured by quadrant, beyond the focus dimmed
+ // the curve's shadows: on the right (nationalist) wall, and on the liberal face of the tunnel (its floor)
+ if(shadows){{ctx.lineWidth=2.5;ctx.strokeStyle="rgba(0,0,0,.45)";ctx.beginPath();let st=false;me.forEach(m=>{if(m[0]>focus+.5)return;const q=P(R,m[2],m[0]);if(!q)return;st?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);st=true;});ctx.stroke();}
+ ctx.lineWidth=2.5;ctx.strokeStyle="rgba(0,0,0,.55)";ctx.beginPath();let st=false;me.forEach(m=>{if(m[0]>focus+.5)return;const q=P(m[1],-R,m[0]);if(!q)return;st?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);st=true;});ctx.stroke();
+  // centre lines on the two shadow walls: 0 liberal–conservative on the right wall, 0 globalist–nationalist on the floor
+  {let a=null,b=null;for(let t=tMin;t<=tMax;t+=2){const qa=P(R,0,t),qb=P(0,-R,t);if(a&&qa)line(a,qa,"#8fa3c288",1,[5,4]);if(b&&qb)line(b,qb,"#8fa3c288",1,[5,4]);a=qa;b=qb;}}}
+ // the curve as continuous runs, one per stretch in a quadrant; jumps (heir, revolution) dashed; beyond the viewed round faint
+ {const pts=me.map(m=>[m,P(m[1],m[2],m[0])]);let run=null;const flush=()=>{if(run&&run.pts.length>1){ctx.globalAlpha=run.past?1:.1;ctx.lineJoin="round";ctx.lineCap="round";ctx.strokeStyle=col[run.q];ctx.lineWidth=Math.min(4,Math.max(1.4,run.k*1.3));ctx.beginPath();run.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();}run=null;};
+  for(let i=0;i<pts.length;i++){const [m,q]=pts[i];if(!q){flush();continue;}const qd=quadOf(m[1],m[2]),past=m[0]<=focus+.5;
+   if(i>0&&pts[i-1][1]&&Math.abs(m[2]-pts[i-1][0][2])>5){flush();ctx.globalAlpha=past?1:.1;line(pts[i-1][1],q,col[qd],1.5,[3,3]);}
+   if(!run||run.q!==qd||run.past!==past){const last=run&&run.pts[run.pts.length-1];flush();run={q:qd,past,pts:last&&Math.abs(m[2]-pts[i-1][0][2])<=5?[last]:[],k:q[2]};}
+   run.pts.push(q);run.k=q[2];}
+  flush();}
+ ctx.globalAlpha=1;
+ // no marker per turn, but clicking the curve anywhere jumps to that turn
+ hits.length=0;me.forEach(m=>{if(m[0]>focus+.5)return;const q=P(m[1],m[2],m[0]);if(q)hits.push([m[0],q[0],q[1]]);});
+ // the cards, far ones first
+ const cards=marks.map(m=>{const pt=me[m.rd-1];return {m,q:P(pt[1],pt[2],pt[0])};}).filter(c=>c.q).sort((a,b)=>a.q[2]-b.q[2]);
+ cards.forEach(({m,q})=>{if(m.rd>focus+1.5)return;const near=Math.abs(m.rd-focus),sc=Math.min(1.1,q[2]*.42),al=Math.max(.1,1-near/25);if(sc<.3)return;
+  const w=200*sc,pad=8*sc,fs=Math.max(10,13*sc);ctx.font=`${fs}px 'IBM Plex Sans',sans-serif`;
+  const body=m.kind==="ev"?[]:wrap(effectOf(m.txt),w-2*pad).slice(0,3);const h=pad*2+fs*1.25*(2+body.length)+(detail[m.rd]&&m.kind!=="gov"&&m.kind!=="ev"?fs*1.25:0);
+  const side=(m.kind==="gov"||m.kind==="ev")?-1:1,x=side>0?q[0]+18*sc:q[0]-18*sc-w,y=q[1]-h-22*sc;
+  ctx.globalAlpha=al;line([q[0],q[1]],[side>0?x:x+w,y+h],"#f1dc9c99",1);
+  ctx.beginPath();ctx.roundRect(x,y,w,h,6*sc);ctx.fillStyle="rgba(17,22,31,.94)";ctx.fill();ctx.strokeStyle=m.kind==="gov"?"#3e8fe0":m.kind==="ev"?"#e0e6f0":"#d8b45a";ctx.lineWidth=near<3?2:1;ctx.stroke();
+  const qq=quadOf(q?me[m.rd-1][1]:0,me[m.rd-1][2]);ctx.fillStyle=m.kind==="civic"||m.kind==="rec"?col[(C.find(x=>x[2]===m.txt.replace(" (philosopher)",""))||[0,qq])[1]]:"#3e8fe0";if(m.kind!=="ev")ctx.fillRect(x,y+6*sc,3*sc,h-12*sc);
+  let ty=y+pad+fs;ctx.textAlign="left";ctx.fillStyle="#99a6ba";ctx.font=`${fs*.85}px 'IBM Plex Sans',sans-serif`;ctx.fillText(`r${m.rd} · ${ageOf(m.rd)}${kindName[m.kind]?" · "+kindName[m.kind]:""}`,x+pad,ty);ty+=fs*1.3;
+  ctx.font=`600 ${fs*1.1}px Cinzel,Georgia,serif`;ctx.fillStyle="#fbf3dc";ctx.fillText(m.txt.replace(" (philosopher)",""),x+pad,ty);ty+=fs*1.25;
+  ctx.font=`${fs}px 'IBM Plex Sans',sans-serif`;ctx.fillStyle="#e0e6f0";body.forEach(l=>{ctx.fillText(l,x+pad,ty);ty+=fs*1.25;});
+  if(detail[m.rd]&&m.kind!=="gov"&&m.kind!=="ev"){ctx.fillStyle="#f1dc9c";ctx.fillText(m.kind==="rec"?detail[88]:detail[m.rd],x+pad,ty);}
+  ctx.globalAlpha=1;
+  ctx.beginPath();ctx.arc(q[0],q[1],5*Math.max(.6,sc),0,7);ctx.fillStyle=m.kind==="gov"?"#3e8fe0":"#d8b45a";ctx.fill();});
+ markHits.length=0;marks.forEach(m=>{const pt=me[m.rd-1],q=P(pt[1],pt[2],pt[0]);if(q&&m.rd<=focus+.5)markHits.push([m.rd,q[0],q[1]]);});
+ // the focused round's position
+ const s0=me[fr-1],qs=P(s0[1],s0[2],fr);if(qs){ctx.beginPath();ctx.arc(qs[0],qs[1],8,0,7);ctx.fillStyle="#fff";ctx.fill();}
+ const x=Math.round(s0[1]),z=Math.round(s0[2]),qq=quadOf(s0[1],s0[2]);
+ document.getElementById('read').innerHTML=`Round ${fr} · ${ageOf(fr)}<br>${Math.abs(x)} ${x>=0?"nationalist":"globalist"}, ${Math.abs(z)} ${z>=0?"conservative":"liberal"} · <span style="color:${col[qq]}">${Q[qq].n}</span>`;
+ document.getElementById('rnd').value=fr;};
+const ro3=new ResizeObserver(draw3);ro3.observe(fig);
+let anim=null;const glide=()=>{const d=target-focus;if(Math.abs(d)<.05){focus=target;draw3();anim=null;return;}focus+=d*.2;draw3();anim=requestAnimationFrame(glide);};
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go=v=>{target=Math.max(1,Math.min(NOW,v));if(reduce){focus=target;draw3();}else if(!anim)anim=requestAnimationFrame(glide);};
+document.getElementById('rnd').addEventListener('input',e=>go(+e.target.value));
+fig.addEventListener('wheel',e=>{e.preventDefault();go(target+(e.deltaY>0?-2:2));},{passive:false});
+fig.tabIndex=0;fig.addEventListener('keydown',e=>{if(e.key==="ArrowUp"||e.key==="ArrowRight"){go(target+1);e.preventDefault();}if(e.key==="ArrowDown"||e.key==="ArrowLeft"){go(target-1);e.preventDefault();}});
+const stops=[...new Set(marks.map(m=>m.rd))].sort((a,b)=>a-b);
+document.getElementById('pv').onclick=()=>{const s=stops.filter(r=>r<Math.round(target)).pop();go(s??1);};
+document.getElementById('nx').onclick=()=>{const s=stops.find(r=>r>Math.round(target));go(s??NOW);};
+let drag=null,dragY=0,moved=0;fig.addEventListener('pointerdown',e=>{if(e.target!==cv)return;drag=e.clientX;dragY=e.clientY;moved=0;try{fig.setPointerCapture(e.pointerId);}catch(_){}});
+const nearest=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const [list,rad] of [[markHits,16],[hits,10]]){for(const h of list){const d=Math.hypot(h[1]-x,h[2]-y);if(d<rad&&d<bd){bd=d;best=h[0];}}if(best!==null)return best;}return null;};
+cv.addEventListener('mousemove',e=>{if(drag===null)cv.style.cursor=nearest(e)!==null?'pointer':'grab';});
+fig.addEventListener('pointermove',e=>{if(drag===null)return;moved+=Math.abs(e.clientX-drag)+Math.abs(e.clientY-dragY);yaw=Math.max(-1.2,Math.min(-.35,yaw+(e.clientX-drag)*.004));tilt=Math.max(-.6,Math.min(0,tilt+(e.clientY-dragY)*.004));drag=e.clientX;dragY=e.clientY;draw3();});
+fig.addEventListener('pointerup',e=>{if(drag!==null&&moved<4){const r=nearest(e);if(r!==null)go(r);}drag=null;});
+document.getElementById('sh3').onclick=e=>{shadows=!shadows;e.target.setAttribute('aria-pressed',shadows);draw3();};
+document.getElementById('u3').onclick=()=>{tilt=Math.max(-.6,tilt-.12);draw3();};document.getElementById('d3').onclick=()=>{tilt=Math.min(0,tilt+.12);draw3();};
+document.getElementById('l3').onclick=()=>{yaw=Math.max(-1.2,yaw-.12);draw3();};document.getElementById('r3').onclick=()=>{yaw=Math.min(-.35,yaw+.12);draw3();};
+
+
+// pick screen (tier 2, Eastmark in Bastion)
+const own="B",diag="W";
+document.getElementById('choices').innerHTML=qOrder.map(q=>{const c=C.find(x=>x[0]===2&&x[1]===q);const isOwn=q===own,isDiag=q===diag;
+ const price=isOwn?'<span class="cost" style="color:var(--gold2)">Free: your quadrant</span>':isDiag?'<span class="dim">Closed: diagonal to you</span>':'<span class="cost">60 culture</span>';
+ return `<div class="ch ${isOwn?"own":""} ${isDiag?"closedc":""}"><div class="k"><span class="sw" style="background:${Q[q].c}"></span>${Q[q].n}</div><div class="t">${esc(c[2])}</div><div>${esc(c[3])}</div><div class="card">Card: <b>${esc(c[4])}</b> (${c[5]}, pulls ${c[6]}): ${esc(c[7])}</div><div class="price">${price}<button class="btn ${isOwn?"main":""}" ${isDiag?"disabled":""}>Take</button></div></div>`}).join('');
+// government slots and cards
+const slots=[["military","Levies","Units and settlers cost 90%."],["economic","",""],["wildcard","Tribute","Trade deals +2 wealth."]];
+document.getElementById('slots').innerHTML=slots.map(x=>x[1]?`<div class="slot"><div class="kind">${x[0]}</div><b>${esc(x[1])}</b>${esc(x[2])}</div>`:`<div class="slot empty"><div class="kind">${x[0]}</div>Empty: no economic card yet (Inquiry's or Assemblies' would fit; a philosopher can recover them)</div>`).join('');
+const mine=[["Levies","military","nationalist","Units and settlers cost 90%. From Marcher lords.",true],["Tribute","diplomatic","globalist","Trade deals +2 wealth. From Sacred kingship.",true]];
+document.getElementById('cards').innerHTML=mine.map(x=>`<li><b>${esc(x[0])}${x[4]?' · slotted':''}</b><span class="pill">${x[1]} · pulls ${x[2]}</span><small>${esc(x[3])}</small></li>`).join('');
+// shift table
+const S=[["Nationalist"],
+["War declared (justified): a war of expansion","declarer","+3 nationalist","1","12","militarist"],
+["War declared (unjustified)","declarer","+5 nationalist, +2 conservative","1","20 / 8","militarist, authority"],
+["City captured","new owner","+3 nationalist","1","12","militarist, authority"],
+["Improvement seized","new owner","+1 nationalist","1","6","militarist, authority"],
+["Attacking (a unit attacks)","attacker","+1 nationalist","5","15","militarist"],
+["Unit trained (not a settler)","owner","+1 nationalist","5","10","militarist"],
+["Garrison quarter built","owner","+2 nationalist, +1 conservative","1","6 / 3","authority, tradition"],
+["Trade route to your own city (stage 3)","owner","+1 nationalist","2","8","new"],
+["A general in post (R-05) · a spy in post","official's civ","+1 nationalist","5 rounds","10 per role","new"],
+["Globalist"],
+["Peace made","both sides","+3 globalist","1","12","diplomatic"],
+["Peace held (each 10 rounds at peace with all)","player","+2 globalist","1","14","diplomatic"],
+["Trade deal made with a city-state (foreign trade)","civilisation","+2 globalist","1","10","new"],
+["Market quarter built (until stage 3's routes say where trade goes)","owner","+1 globalist","1","6","liberty"],
+["Joining an ally's war; an alliance or marriage made (stage 4)","joiner, both","+3 globalist","1","12","new"],
+["Trade route to a foreign city (stage 3)","owner","+1 globalist","2","8","new"],
+["A political or trade envoy in post (R-05)","official's civ","+1 globalist","5 rounds","10 per role","new"],
+["Liberal"],
+["City founded: going wide","owner","+2 liberal","1","12","new"],
+["Tech discovered","owner","+1 liberal","2","6","progress"],
+["Scholars' quarter built","owner","+2 liberal","1","10","progress"],
+["Neighbourhood quarter built","owner","+1 liberal","1","8","liberty"],
+["A content city (contentment 2 or more, at its turn start)","owner","+1 liberal","10","8","liberty"],
+["Improvement upgraded · unit upgraded","owner","+1 liberal","1 · 2","4 · 4","progress"],
+["A scientist or philosopher in post (R-05)","official's civ","+1 liberal","5 rounds","10 per role","new"],
+["Conservative"],
+["Any quarter densified: building up","owner","+1 conservative","1","12","new"],
+["Farm, lumber camp or fishing boats built","owner","+1 conservative","2","10","tradition"],
+["Army tradition earned","owner","+3 conservative","1","9","tradition"],
+["An unhappy city (contentment −2 or less)","owner","+1 conservative","10","8","authority"],
+["An administrator or engineer in post (R-05)","official's civ","+1 conservative","5 rounds","10 per role","new"],
+["Every source"],
+["A slotted policy card","owner","+1 towards its pole","5 rounds","10 per pole (all cards)","new"],
+["Heir's accession · revolution · tribal history","owner","+10 · 30 · start 10/10","–","–","kept"]];
+document.querySelector('#shifts tbody').innerHTML=S.map(x=>x.length===1?`<tr class="sec"><td colspan="6">${x[0]}</td></tr>`:`<tr class="${/stage|R-05/.test(x[0])?"later":""}"><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="n">${x[3]}</td><td class="n">${x[4]}</td><td>${x[5]}</td></tr>`).join('');
+document.querySelector('#civics tbody').innerHTML=C.map(c=>`<tr><td style="white-space:nowrap">${tiers[c[0]-1][0]}</td><td><span class="sw" style="display:inline-block;background:${Q[c[1]].c}"></span> ${Q[c[1]].n}</td><td><b>${esc(c[2])}</b></td><td>${esc(c[3])}</td><td>${esc(c[4])} <span class="dim">(${c[5]}, ${c[6]})</span>: ${esc(c[7])}</td></tr>`).join('');
+document.querySelector('#govs tbody').innerHTML=G.map(g=>`<tr><td style="white-space:nowrap">${g[0]?tiers[g[0]-1][0]:"start"}</td><td>${g[1]==="–"?"–":`<span class="sw" style="display:inline-block;background:${Q[g[1]].c}"></span> ${Q[g[1]].n}`}</td><td><b>${esc(g[2])}</b></td><td>${esc(g[3])}</td><td>${esc(g[4])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

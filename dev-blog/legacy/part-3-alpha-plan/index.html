@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Legacy, part 3: the plan for the alpha | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="What I&#x27;m planning next for Legacy: an alpha with every core system in and working together, from four ages ending in an asteroid strike to a two-axis identity and a court of officials, to prove the game is fun before I fine-tune each system one by one.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/part-3-alpha-plan/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Legacy, part 3: the plan for the alpha | DAX Interactive">
+	<meta property="og:description" content="What I&#x27;m planning next for Legacy: an alpha with every core system in and working together, from four ages ending in an asteroid strike to a two-axis identity and a court of officials, to prove the game is fun before I fine-tune each system one by one.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/part-3-alpha-plan/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-07">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Legacy, part 3: the plan for the alpha</h1>
+			<p class="meta">7 December 2026 · Max Hakin · Part 3 of the Legacy dev blog · 6 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>roadmap</li><li>ui-design</li><li>mockups</li></ul>
+
+			<p data-b="0"><a href="/dev-blog/legacy/part-1-idea-and-prototype/">Part 1</a> was the idea and the battle prototype. <a href="/dev-blog/legacy/part-2-vertical-slice/">Part 2</a> was the vertical slice: one complete age. This post is about what comes next.</p>
+
+			<p data-b="1">The goal of this next stretch is an <strong>alpha</strong>: every core system of the game in and working as it should. They don't need to be perfect or pretty. What I want is for them to be in a coherent state, where I can prove that they complement one another and that the game is fun. Once I've got there, I can go back and fine-tune each system one by one, on the way to the full release on Steam.</p>
+
+			<h2 data-b="2" id="what-the-alpha-will-be">What the alpha will be</h2>
+
+			<p data-b="3">A civilisation's story from its first city, through every age, to the cataclysm that ends the world, where the greatest legacy wins. In numbers:</p>
+
+			<ul data-b="4">
+				<li><strong>Four ages:</strong> <em>Founding</em>, <em>Kingdoms</em>, <em>Engines</em> and <em>the Last Age</em>. The names will be my own, because the world is earth-like but has no borrowed history.</li>
+				<li><strong>About 225 rounds</strong> in a full game, at most 260.</li>
+				<li><strong>One standard planet</strong> of 4,002 tiles, <strong>six civilisations</strong>, a city-state each, and barbarians.</li>
+			</ul>
+
+			<p data-b="5">Each age will bring its own technologies, units and buildings: embarking across the sea and a few warships from Kingdoms on, <strong>switchback paths</strong> up cliffs, then <strong>tunnels</strong>, then <strong>lifts</strong>, and <strong>railways</strong> built by an engineer in Engines.</p>
+
+			<h3 data-b="6">The ending: an asteroid</h3>
+
+			<p data-b="7">When the Last Age begins, everyone will see an asteroid coming, and exactly when it will strike: <strong>50 rounds later</strong>. Each kind of civilisation will have its own way to survive it:</p>
+
+			<ul data-b="8">
+				<li><strong>The ark</strong> for science,</li>
+				<li><strong>deep shelters</strong> for economy and expansion,</li>
+				<li><strong>the coalition shield</strong> for diplomacy, shared by everyone who pays into it,</li>
+				<li><strong>the archive</strong> for culture.</li>
+			</ul>
+
+			<p data-b="9">Projects will be hidden unless you can see the city, so spies will matter, and military civilisations will have their own endgame: defending their project, and sabotaging or capturing everyone else's. Survival will be all or nothing, worth about <strong>50 legacy</strong>: enough to decide a close game, not enough to overturn a dominant one. Your <strong>legacy</strong> will be the sum of your age points across every age, shown on a public tracker.</p>
+
+			<p data-b="10">And if one civilisation runs away with it? Any two rivals who've met it will be able to <strong>denounce</strong> it. It will lose legacy, their wars on it will count as justified, and the war that follows can swing things back, either way.</p>
+
+			<h2 data-b="11" id="who-you-become-take-two">Who you become, take two</h2>
+
+			<p data-b="12">The slice's identity worked mechanically, but three axes were hard to steer, and the civics screen (three square charts) was hard to read. For the alpha, I'm going to rebuild identity:</p>
+
+			<ul data-b="13">
+				<li><strong>Two axes:</strong> <strong>Globalism ↔ Nationalism</strong> and <strong>Liberalism ↔ Conservatism</strong>. Conquest will push you nationalist, trade abroad globalist, going wide liberal, building up conservative.</li>
+				<li><strong>Four quadrants</strong> by which side of zero you're on: <strong>Bastion</strong>, <strong>Vanguard</strong>, <strong>Covenant</strong> and <strong>Commonwealth</strong>.</li>
+				<li><strong>Time as the third axis.</strong> Civics will come in <strong>two tiers per age</strong>. When a tier opens, you'll pick one straight away: your own quadrant's civic free, a neighbouring quadrant's for <strong>culture</strong> (which will become a fifth yield and a currency), and the diagonal one closed to you.</li>
+				<li><strong>Governments</strong> will unlock the same way and give <strong>policy card</strong> slots. A government that ends up diagonal to where you stand will start straining your stability.</li>
+				<li>A <strong>philosopher</strong> will be able to recover a civic you missed.</li>
+			</ul>
+
+			<p data-b="14">Every new screen will start as a mockup before I build it in the game. I use Claude as a tool to turn my ideas into quick interactive HTML mockups, iterate on them round by round, and then implement the one I'm happy with.</p>
+
+			<figure data-b="15">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-tier-pick-mockup.png" width="1096" height="634" alt="Mockup: a tier opens, and you pick one of four civics, one free, two for 60 culture, one closed">
+				<figcaption>Mockup of a tier opening. Standing army will be free because it's your quadrant's, Inquiry and Sacred kingship will cost culture, and Assemblies will be closed because it's diagonal to you.</figcaption>
+			</figure>
+
+			<p data-b="16">The screen I'm most excited about is the new <strong>civics map</strong>. It will replace both the old civics screen and the identity panel, because your history <em>is</em> your identity: your civilisation's position every turn, drawn as one curve running through time in 3D, coloured by quadrant, with every civic, government, heir and revolution marked on it.</p>
+
+			<figure data-b="17">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png" width="1096" height="848" alt="Mockup of the planned civics map: a 3D curve through four quadrants with unlock cards, a round slider and controls" loading="lazy">
+				<figcaption>The civics map I'm planning to build. Scroll to travel back through your history.</figcaption>
+			</figure>
+
+			<p data-b="18">You can try the mockup yourself: <a href="/dev-blog/legacy/media/03-alpha-plan/civics-map-interactive-mockup.html">interactive civics map mockup</a>. Drag to turn it and scroll to travel through time.</p>
+
+			<h2 data-b="19" id="a-court-of-officials">A court of officials</h2>
+
+			<p data-b="20">The slice gave you three nameless heirs at the end of the age. The alpha will give your civilisation <strong>people</strong>:</p>
+
+			<ul data-b="21">
+				<li><strong>A court that grows with the ages:</strong> one official in Founding, two in Kingdoms, four in Engines, six in the Last Age. They'll be your ruler, their family and courtiers, and they'll serve for one age.</li>
+				<li><strong>Any official will be able to take any post</strong> (general, city administrator, scientist, philosopher, trade or political envoy, engineer, and later spy), but their education will make one kind of post work 50% better.</li>
+				<li><strong>How you use them will move your identity.</strong> A court full of generals will pull you nationalist.</li>
+				<li><strong>Heirs will come from the family.</strong> At each age's end you'll choose between three descendants, and each will arrive with the next age's court attached.</li>
+				<li><strong>Marriage alliances</strong> from the second age will bind two ruling families: no war on each other, and each joining at once if the other is attacked. Proposals will sit in the deal screen alongside everything else you can trade.</li>
+				<li><strong>Officials can be captured</strong> when their army falls or their city is taken, then kept, released or traded back.</li>
+			</ul>
+
+			<figure data-b="22">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/court-pane-mockup.png" width="1096" height="1023" alt="Mockup of the court pane: officials listed by post on the left, the selected official&#x27;s education, traits and possible posts on the right" loading="lazy">
+				<figcaption>Mockup of the court pane. One button will accept the suggested posts for every idle official, so the court never becomes a chore.</figcaption>
+			</figure>
+
+			<figure data-b="23">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/heir-choice-mockup.png" width="1096" height="647" alt="Mockup of the heir choice: three descendants side by side, each with their own court of five" loading="lazy">
+				<figcaption>Choosing an heir will mean choosing their court too.</figcaption>
+			</figure>
+
+			<h2 data-b="24" id="a-living-world">A living world</h2>
+
+			<p data-b="25">Beyond identity and the court, the alpha will add:</p>
+
+			<ul data-b="26">
+				<li><strong>A chronicle.</strong> Each civilisation will keep a record of its great deeds and its losses: cities taken and lost, wars won, legends crowned, great sieges withstood. Great moments will pop up as a card, and a history screen will list them by age.</li>
+				<li><strong>Grand rivers worth settling:</strong> freshwater fish, and a <strong>grand bridge</strong> that carries a city across its river.</li>
+				<li><strong>Cities and trade:</strong> building will employ people, so a city can work on several things at once. Markets will open trader slots, and trade routes will run city to city, wearing roads between them.</li>
+				<li><strong>Diplomacy and war:</strong> alliances, deals made of terms ("50 iron if you join this war"), war goals, envoys and spies.</li>
+			</ul>
+
+			<h2 data-b="27" id="the-road-there">The road there</h2>
+
+			<p data-b="28">The alpha is several times the size of the slice, so I've split the work into stages. Each one will open with a design gate, where I settle the rules and numbers before building, and end with a check, just as the slice did. Stages 1 to 7 build the alpha; stage 8 is the fine-tuning that comes after it.</p>
+
+			<figure data-b="29">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/roadmap.png" width="960" height="520" alt="The road to alpha: seven stages to build the alpha, then an eighth for fine-tuning and Steam" loading="lazy">
+				<figcaption>Seven stages to alpha, then fine-tuning for release.</figcaption>
+			</figure>
+
+			<ol data-b="30">
+				<li><strong>Groundwork:</strong> take the game past one age, make long games load fast, design the game's shape, identity and officials, and build the chronicle and the grand rivers.</li>
+				<li><strong>Who rules:</strong> the two axes, culture, civic tiers, the 3D civics map, governments and cards, then the court, posts, philosophers, envoys, marriages and great people.</li>
+				<li><strong>Cities and trade.</strong></li>
+				<li><strong>Diplomacy and war.</strong></li>
+				<li><strong>The ages:</strong> Kingdoms, Engines and the Last Age, boats, tunnels, railways and the legacy tracker.</li>
+				<li><strong>The endgame:</strong> the asteroid and the four ways to survive it.</li>
+				<li><strong>The strategic AI:</strong> computer opponents that judge positions instead of single attacks, fixing the weakness the prototype found.</li>
+				<li><strong>After alpha:</strong> fine-tune each system one by one, then the tutorial, final art and audio, balance, and the release on Steam.</li>
+			</ol>
+
+			<h2 data-b="31" id="what-i-ll-be-watching-for">What I'll be watching for</h2>
+
+			<p data-b="32">The alpha will have its own success questions on top of the slice's:</p>
+
+			<ul data-b="33">
+				<li>Do officials feel like people, and does where you place them matter?</li>
+				<li>Do players steer their civics deliberately, and does their government feel earned?</li>
+				<li>Do wars have aims, and do alliances and coalitions change who fights whom?</li>
+				<li>Does a runaway leader get checked without the game feeling rigged?</li>
+				<li>Does every kind of civilisation have a meaningful way through the cataclysm?</li>
+				<li>Do late-game turns stay quick?</li>
+			</ul>
+
+			<p data-b="34">The last one matters most to me. The players I'm making this for will forgive complexity and long games. They won't forgive tedium.</p>
+
+			<p data-b="35">Next up is stage 1. I'll write again when it's done.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/part-2-vertical-slice/"><span>Previous</span>Legacy, part 2: The first age, from the menu to the end screen</a>
+			<a class="next" href="/dev-blog/legacy/alpha-stage-1/"><span>Next</span>Alpha Stage 1: And the game goes on</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>DAX Interactive dev blog</title>
+	<subtitle>Development updates on the games in progress.</subtitle>
+	<link href="https://daxinteractive.com/dev-blog/feed.xml" rel="self"/>
+	<link href="https://daxinteractive.com/dev-blog/"/>
+	<id>https://daxinteractive.com/dev-blog/</id>
+	<updated>2026-12-07T12:00:00Z</updated>
+	<entry>
+		<title>Alpha Stage 1: And the game goes on</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/alpha-stage-1/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/alpha-stage-1/</id>
+		<updated>2026-12-07T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>Stage 1 of Legacy&#x27;s road to alpha is complete: the game now carries on into a second age, long games load in under a second, the designs for identity and officials are settled (one screen took sixteen mockup rounds), and the chronicle and grand rivers are in.</summary>
+	</entry>
+	<entry>
+		<title>Legacy, part 3: the plan for the alpha</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/part-3-alpha-plan/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/part-3-alpha-plan/</id>
+		<updated>2026-12-07T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>What I&#x27;m planning next for Legacy: an alpha with every core system in and working together, from four ages ending in an asteroid strike to a two-axis identity and a court of officials, to prove the game is fun before I fine-tune each system one by one.</summary>
+	</entry>
+	<entry>
+		<title>Legacy, part 2: The first age, from the menu to the end screen</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/part-2-vertical-slice/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/part-2-vertical-slice/</id>
+		<updated>2026-12-07T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>How Legacy grew from a battle prototype into a vertical slice: generated planets, cities that sprawl or build upward, roads worn by commuters, identity that moves with your play, and an age that ends in golden or dark. Plus what I learned building it.</summary>
+	</entry>
+	<entry>
+		<title>Legacy, part 1: where the land decides the war</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/part-1-idea-and-prototype/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/part-1-idea-and-prototype/</id>
+		<updated>2026-12-07T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>The idea behind Legacy, a turn-based 4X on a spherical hex planet, what I think makes it different, and the prototype I built to answer one question: is fighting on this terrain fun?</summary>
+	</entry>
+</feed>

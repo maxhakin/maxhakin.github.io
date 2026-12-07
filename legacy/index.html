@@ -7,35 +7,46 @@
 	<link rel="icon" href="/favicon.ico" sizes="48x48">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-	<meta name="description" content="Legacy: A novel 4x strategy game.">
+	<meta name="description" content="Legacy: a 4X strategy game with a tactical edge, in development for Windows and Mac. Development blog and roadmap.">
 	<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 	<header>
 		<a class="name" href="/">DAX Interactive</a>
-		<nav><a href="/legacy/">Legacy</a></nav>
+		<nav><a href="/legacy/">Legacy</a> <a href="/dev-blog/legacy/">Dev blog</a></nav>
 	</header>
 	<main>
 		<h1>Legacy</h1>
-		<p class="lead">A novel 4x strategy game in development for Windows and Mac. The game features a more tactical scope. This is it's development blog</p>
-			<h2>Scope</h2>
-			<p>Legacy is a turn based strategy game set on a procedurally generated hex planet. Its terrain shapes every decision: mountains create barriers and vantage points, rivers channel armies toward crossings, and cities grow across the land as players build quarters and improvements.</p>
-			<p>You begin with a people whose identity is still taking shape. The choices you make in settlement, research, trade and war move your civilisation along different paths, unlock its civics and influence how it is remembered. At each age transition, the game reflects that history through your civilisation’s standing, its heir or revolution, and the deeds that may become legendary.</p>
-			<p>Legacy brings together tactical, map-driven warfare and a history that grows from the player’s own choices. Its world is invented, but its technologies and civic development follow an earth-adjacent progression. The long-term contest is for legacy: when the world ends in a cataclysm, the civilisation with the greatest legacy wins—unless conquest decides the outcome first.</p>
-			<p>The game is being built in Godot with a separate C# rules library designed for repeatable simulation and future multiplayer. The first public release is planned for single-player on Steam.</p>
+		<p class="lead">A 4X strategy game with a tactical edge, in development for Windows and Mac. This is its development blog.</p>
+		<h2>Scope</h2>
+		<p>Legacy is a turn based strategy game set on a procedurally generated hex planet. Its terrain shapes every decision: mountains create barriers and vantage points, rivers channel armies toward crossings, and cities grow across the land as players build quarters and improvements.</p>
+		<p>You begin with a people whose identity is still taking shape. The choices you make in settlement, research, trade and war move your civilisation along different paths, unlock its civics and influence how it is remembered. At each age transition, the game reflects that history through your civilisation’s standing, its heir or revolution, and the deeds that may become legendary.</p>
+		<p>Legacy brings together tactical, map-driven warfare and a history that grows from the player’s own choices. Its world is invented, but its technologies and civic development follow an earth-adjacent progression. The long-term contest is for legacy: when the world ends in a cataclysm, the civilisation with the greatest legacy wins—unless conquest decides the outcome first.</p>
+		<p>The game is being built in Godot with a separate C# rules library designed for repeatable simulation and future multiplayer. The first public release is planned for single-player on Steam.</p>
 
-			<h2>Roadmap</h2>
-				<h3>Built: the tactical combat prototype</h3>
-				<p>The prototype tested whether terrain could make battles rewarding. It introduced the spherical hex map, height and river systems, armies of up to three units, tactical combat, local hotseat play and a basic computer opponent. The prototype is complete and has been playtested.</p>
-				<h3>In progress: the one-age vertical slice</h3>
-				<p>The current phase is building a playable section of the full game, from starting a new planet through its first age transition. It already includes the main settlement and growth loop, contested territory, war and peace, research, civilisation identity, civics, heirs and revolutions, and legendary deeds. Barbarians, city-states and trade with them are also part of the slice.</p>
-				<p>The next work is to bring the remaining pieces together: complete the computer opponents and front end, refine presentation and audio, then tune and playtest the slice end to end. The slice is intended to prove that terrain, player choices and a civilisation’s emerging identity form one satisfying loop.</p>
-				<h3>Planned: first release</h3>
-				<p>The first release is planned as a single-player game on Steam. It will expand the slice across all ages, add the legacy victory and tracker, and build toward a world-ending cataclysm with survival routes. It will also include computer opponents designed to understand terrain, armies and territory, plus saving and loading, tutorials, and release-quality art and audio.</p>
-				<h3>Later possibilities</h3>
-				<p>Online multiplayer is planned after the single-player release. Other longer-term possibilities include the full royal dynasty system, curated maps, additional cataclysms, a space-age layer, and buildings that reshape the land. These are later ambitions, and their timing may change as the core game develops.</p>
+		<h2>Roadmap</h2>
+		<h3>Built: the tactical combat prototype</h3>
+		<p>The prototype tested whether terrain could make battles rewarding. It introduced the spherical hex map, height and river systems, armies of up to three units, tactical combat, local hotseat play and a basic computer opponent. The prototype is complete and has been playtested.</p>
+		<h3>In progress: the one-age vertical slice</h3>
+		<p>The current phase is building a playable section of the full game, from starting a new planet through its first age transition. It already includes the main settlement and growth loop, contested territory, war and peace, research, civilisation identity, civics, heirs and revolutions, and legendary deeds. Barbarians, city-states and trade with them are also part of the slice.</p>
+		<p>The next work is to bring the remaining pieces together: complete the computer opponents and front end, refine presentation and audio, then tune and playtest the slice end to end. The slice is intended to prove that terrain, player choices and a civilisation’s emerging identity form one satisfying loop.</p>
+		<h3>Planned: first release</h3>
+		<p>The first release is planned as a single-player game on Steam. It will expand the slice across all ages, add the legacy victory and tracker, and build toward a world-ending cataclysm with survival routes. It will also include computer opponents designed to understand terrain, armies and territory, plus saving and loading, tutorials, and release-quality art and audio.</p>
+		<h3>Later possibilities</h3>
+		<p>Online multiplayer is planned after the single-player release. Other longer-term possibilities include the full royal dynasty system, curated maps, additional cataclysms, a space-age layer, and buildings that reshape the land. These are later ambitions, and their timing may change as the core game develops.</p>
 
-		<p><a href="/legacy/updates/02-10-26.html">Update 1</a></p>
+		<h2>Development blog</h2>
+		<p>Detailed progress reports now live on the <a href="/dev-blog/legacy/">Legacy dev blog</a>: what got built at each stage, what playtesting showed, and what I learned.</p>
+		<ul>
+			<li><a href="/dev-blog/legacy/part-1-idea-and-prototype/">Part 1: where the land decides the war</a></li>
+			<li><a href="/dev-blog/legacy/part-2-vertical-slice/">Part 2: the first age, from the menu to the end screen</a></li>
+			<li><a href="/dev-blog/legacy/part-3-alpha-plan/">Part 3: the plan for the alpha</a></li>
+			<li><a href="/dev-blog/legacy/alpha-stage-1/">Alpha Stage 1: and the game goes on</a></li>
+		</ul>
+		<h3>Earlier updates</h3>
+		<ul>
+			<li><a href="/legacy/updates/02-10-26.html">Update 1: from prototype to a living world</a></li>
+		</ul>
 	</main>
 	<footer>© 2026 DAX Interactive</footer>
 </body>
