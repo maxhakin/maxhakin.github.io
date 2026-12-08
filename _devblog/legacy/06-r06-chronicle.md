@@ -14,7 +14,7 @@ cover_alt: "A great deed card in the game: Eastholm taken, with a castle picture
 # Alpha - Stage 1.6: The chronicle
 
 [Alpha Stage 1](legacy-devlog-alpha-stage-1) gave the chronicle a few paragraphs. This post takes a
-closer look at how it works and the decisions behind it. I built it on 5 December 2026.
+closer look at how it works and the decisions behind it.
 
 ## Why a chronicle
 

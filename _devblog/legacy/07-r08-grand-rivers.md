@@ -33,8 +33,8 @@ grand-river tile.
 ![Two freshwater fish markers on a grand river beside the city of Kelmouth, with a sea fish marker further off](media/07-r08-grand-rivers/freshwater-fish.png)
 *Freshwater fish on a grand river below Kelmouth, with a sea fish further off for comparison.*
 
-Fish only appear on stretches with no ford or bridge, and they're deliberately rare: about two a
-planet. Finding one should feel like finding a good spot.
+Fish only appear on stretches with no ford or bridge. Grand rivers are deliberately rare: about two a
+planet. Finding one should feel like finding a good spot.However, I enjoy them so much I think I'll increase their frequency.
 
 There was one technical detail I cared about. The planet generator runs in stages, each drawing from
 the seeded random generator. If I'd added the fish into an existing stage, every draw after it would

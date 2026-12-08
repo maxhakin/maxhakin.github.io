@@ -13,7 +13,7 @@ cover_alt: "Mockup of a civic tier opening: four civics, one free, two costing 6
 
 # Alpha - Stage 2.2: Culture becomes a currency
 
-[The last step](legacy-devlog-r-10-two-axes) rebuilt identity on two axes and four quadrants. This
+[Stage 2.1](legacy-devlog-r-10-two-axes) rebuilt identity on two axes and four quadrants. This
 one, gives it a currency.
 
 ## A fifth yield

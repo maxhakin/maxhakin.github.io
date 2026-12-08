@@ -7,14 +7,14 @@ series: "Legacy dev blog"
 series_part: 9
 summary: "Civics now come in eight tiers across the four ages. When a tier opens, everyone picks one straight away: your own quadrant's free, a neighbour's for culture, the diagonal one closed. Plus a computer settler that tried to found the same city 28 times."
 tags: [legacy, gamedev, 4x, strategy, godot, csharp, game-design, ai, devlog]
-cover_image: media/09-r12-civic-tiers/civic-pick.png
-cover_alt: "The civic pick screen in Legacy: Founding, first tier, with four civics side by side, one free, two for 40 culture and one closed."
+cover_image: media/09-r12-civic-tiers/civic-pick-rebuilt.png
+cover_alt: "The civic pick screen in Legacy: Founding, second tier, four civics in two columns, one free, two for 60 culture and one closed."
 ---
 
 # Alpha - Stage 2.3: Civic tiers and picks
 
-[Two steps ago](legacy-devlog-r-10-two-axes) identity moved to two axes and four quadrants.
-[Last step](legacy-devlog-r-11-culture) gave it a currency. This step, R-12, is what both were built
+In [Alpha - Stage 2.1](legacy-devlog-r-10-two-axes) identity moved to two axes and four quadrants.
+[Last step](legacy-devlog-r-11-culture) gave it a currency. This step is what both were built
 for: choosing civics. Finished on 7 December 2026.
 
 ## How civics used to work
@@ -44,9 +44,9 @@ before it does anything else:
 
 The other three are missed. A philosopher will be able to recover them later, at a price.
 
-![The civic pick screen: Founding, first tier, four civics, Envoys free, two for 40 culture and Marcher lords closed](media/09-r12-civic-tiers/civic-pick.png)
-*The pick in the game. This civilisation is in the Commonwealth, so Envoys is free, Warrior code and
-Ancestral rites cost 40 culture it doesn't have yet, and Marcher lords is closed.*
+![The civic pick screen: Founding, second tier, Assemblies free, Inquiry and Sacred kingship for 60 culture, Standing army closed](media/09-r12-civic-tiers/civic-pick-rebuilt.png)
+*The pick in the game, at round 40. This civilisation is in the Commonwealth, so Assemblies is free,
+Inquiry and Sacred kingship cost 60 culture it doesn't have yet, and Standing army is closed.*
 
 This is where identity and choice meet. Where you stand decides what's free, culture buys a step
 sideways, and time keeps bringing new choices. A civic you've taken **stays yours** even if you
@@ -71,14 +71,46 @@ The later tiers' civics use their real effects wherever the rules already have t
 rest are in the data and say "(to come)" until the later ages get their content. Each civic also names
 the **policy card** it gives, ready for the next steps.
 
-## Changes from the mockup
+## Rebuilding it to match the mockup
 
-The pick screen is round 1 of the civics mockups. Two changes came while building it: your culture is
-a line on the screen rather than in the top bar, and each quadrant is **named in words**, not only
-shown by colour. One of my rules is that nothing in the game is shown through colour alone.
+The pick screen comes from round 1 of the civics mockups. The first version that got built didn't look
+much like it. So I came back to it and rebuilt it in the mockups image.
 
 ![Mockup: a tier opens, and you pick one of four civics, one free, two for 60 culture, one closed](media/03-alpha-plan/civics-tier-pick-mockup.png)
 *The mockup it was built from.*
+
+![The first version of the pick screen: Founding, first tier, four civics side by side in plain boxes, with the quadrant and culture as lines of text above them](media/09-r12-civic-tiers/civic-pick.png)
+*The first version, before the rebuild: four boxes in a row, with your quadrant and culture as lines
+of text.*
+
+The rebuilt screen has the mockup's blue edge, rounded corners and shadow, with the title in a serif
+and the instruction beside it. The four civics sit in two columns, and each card shows:
+
+- a colour swatch beside its **quadrant's name**, in the same colours as the civics map,
+- the civic's name and its effect,
+- the **policy card** it gives, under a thin line,
+- its price beside **Take**: "Free: your quadrant" in gold, the culture price in pink, or "Closed:
+  diagonal to you" in grey.
+
+Your own quadrant's card is outlined in gold, and the closed one fades. While a pick waits, the top
+bar shows which quadrant you're in and where you stand on the two axes.
+
+Each quadrant is still **named in words** as well as shown by colour. One of my rules is that nothing in
+the game is shown through colour alone. And one case the mockup didn't cover stays from the first
+version: when you can't afford a civic, its card stays, with Take disabled and how much culture you
+have beside the price.
+
+The government pick, which arrives a couple of steps later, uses the same screen, so it got the new
+look too.
+
+![The government pick: first age, four governments in two columns, City league free, War council and Temple state for 120 culture, Kingship closed](media/09-r12-civic-tiers/government-pick.png)
+*The government pick that follows the civic pick, on the same screen.*
+
+It still needs one fix. At 1280 wide the screen itself fits, but the top bar is now too long with the
+quadrant on it, and stability and age points run off the right edge. That's on the list.
+
+![The civic pick at 1280 wide, with the top bar running off the right edge](media/09-r12-civic-tiers/civic-pick-1280.png)
+*The same pick at 1280 wide. The screen fits; the top bar doesn't yet.*
 
 ## The computer, and what culture is worth
 

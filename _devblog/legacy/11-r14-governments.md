@@ -13,8 +13,8 @@ cover_alt: "Mockup of Legacy's government screen: Kingship, its slots filled wit
 
 # Alpha - Stage 2.5: Governments and policy cards
 
-With civics in place, this step, R-14, adds what they plug into: **governments** and **policy
-cards**. Finished on 8 December 2026.
+With civics in place, this step adds what they plug into: **governments** and **policy
+cards**.
 
 ## Governments
 

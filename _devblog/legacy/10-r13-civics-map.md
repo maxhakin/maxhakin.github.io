@@ -14,7 +14,7 @@ cover_alt: "Legacy's civics map: four quadrants in a frame seen at an angle, wit
 # Alpha - Stage 2.4: The civics map
 
 In stage 1 I spent [sixteen mockup rounds in one day](legacy-devlog-alpha-stage-1) on a single
-screen: the civics map. This step, R-13, builds it. Finished on 8 December 2026.
+screen: the civics map. This step builds it.
 
 ## What it shows
 
