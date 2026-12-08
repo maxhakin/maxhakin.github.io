@@ -1,5 +1,5 @@
 ---
-title: "Legacy, part 2: The first age, from the menu to the end screen"
+title: "Legacy: Vertical Slice"
 slug: legacy-devlog-02-vertical-slice
 date: 2026-12-07
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/02-vertical-slice/2026-11-05-buildings-on-the-map.png
 cover_alt: "Legacy on 5 November 2026: the cities of Harrowgate, Kelmouth, Ashford and Brindle on green hex land, with buildings, farms and paths between them."
 ---
 
-# Legacy, part 2: The first age, from the menu to the end screen
+# Legacy: Vertical Slice
 
 In [part 1](legacy-devlog-01-idea-and-prototype) I built a prototype to prove that fighting over
 Legacy's terrain is fun. It was. But a 4X isn't just battles, and the core of my pitch, *the land

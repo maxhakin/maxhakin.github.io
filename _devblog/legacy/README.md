@@ -17,6 +17,18 @@ whichever Claude) publishes them on the website.
 | 6 | `06-r11-culture.md` | Stage 2, step 2: Culture becomes a currency | `media/03-alpha-plan/civics-tier-pick-mockup.png` |
 | 7 | `07-r06-chronicle.md` | Stage 1, step 6: The chronicle | `media/04-alpha-stage-1/chronicle-deed-card.png` |
 | 8 | `08-r08-grand-rivers.md` | Stage 1, step 8: Grand rivers worth settling | `media/04-alpha-stage-1/grand-bridge.png` |
+| 9 | `09-r12-civic-tiers.md` | Stage 2, step 3: Civic tiers and picks | `media/09-r12-civic-tiers/civic-pick.png` |
+| 10 | `10-r13-civics-map.md` | Stage 2, step 4: The civics map | `media/10-r13-civics-map/civics-map-tiers.png` |
+| 11 | `11-r14-governments.md` | Stage 2, step 5: Governments and policy cards | `media/11-r14-governments/government-screen-mockup.png` |
+| 12 | `12-r15-revolutions.md` | Stage 2, step 6: Revolutions bring governments | `media/12-r15-revolutions/transition-before-r15.png` |
+| 13 | `13-r16-the-court.md` | Stage 2, step 7: The court and heirs from the family | `media/03-alpha-plan/heir-choice-mockup.png` |
+| 14 | `14-r17-posts.md` | Stage 2, step 8: Posts, and losing the people in them | `media/03-alpha-plan/court-pane-mockup.png` |
+
+Parts 9 to 14 carry on stage 2's per-step updates from part 6, in order (slugs
+`legacy-devlog-r-12-civic-tiers`, `-r-13-civics-map`, `-r-14-governments`, `-r-15-revolutions`,
+`-r-16-the-court`, `-r-17-posts`, each prefixed `legacy-devlog`). Each links to the step before by slug.
+Parts 13 and 14 reuse part 3's mockups; the court pane and heir screen they show are built in later
+steps.
 
 Parts 7 and 8 are closer looks at two stage 1 steps that part 4 summarised (slugs
 `legacy-devlog-r-06-chronicle` and `legacy-devlog-r-08-grand-rivers`). They were built before parts 5
@@ -128,6 +140,18 @@ wide); show those at their natural size rather than stretched to the column widt
 **Part 8, R-08 grand rivers (5 December 2026):** `media/08-r08-grand-rivers/`
 - `freshwater-fish.png`: two freshwater fish on a grand river by Kelmouth, taken from the R-11 build
   (a sandbox planet generated with seed 3, round 70). The bridge is part 4's `grand-bridge.png`.
+
+**Parts 9 to 12, R-12 to R-15 (7–8 December 2026):** in-game shots from the smoke test run windowed
+during those steps, and one mockup.
+- `media/09-r12-civic-tiers/civic-pick.png`: the tier pick, Founding's first tier.
+- `media/10-r13-civics-map/civics-map-tiers.png`: the civics map at round 13 with All tiers open;
+  `civics-map-tube-line.png`: after the developer's first check, with the line drawn as a tube (later
+  reverted).
+- `media/11-r14-governments/government-screen-mockup.png`: the government screen from the civics
+  mockups' round 1 (a mockup); `civics-map-government-card.png`: the civics map at a game's end with a
+  government's card.
+- `media/12-r15-revolutions/transition-before-r15.png`: the age-end screen as it was before R-15 (the
+  caption says so).
 
 Mockups are design mockups, not in-game screens; the captions say which is which. All art is
 placeholder, not final.

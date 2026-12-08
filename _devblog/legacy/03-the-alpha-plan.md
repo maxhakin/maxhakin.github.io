@@ -1,5 +1,5 @@
 ---
-title: "Legacy, part 3: the plan for the alpha"
+title: "Legacy: The plan for the alpha"
 slug: legacy-devlog-03-alpha-plan
 date: 2026-12-07
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/03-alpha-plan/civics-mockup-round-16-final.png
 cover_alt: "Mockup of Legacy's planned civics map: a coloured curve running through four quadrant panels in 3D, with unlock cards standing along it."
 ---
 
-# Legacy, part 3: the plan for the alpha
+# Legacy: The plan for the alpha
 
 [Part 1](legacy-devlog-01-idea-and-prototype) was the idea and the battle prototype.
 [Part 2](legacy-devlog-02-vertical-slice) was the vertical slice: one complete age. This post is about
@@ -33,8 +33,8 @@ where the greatest legacy wins. In numbers:
 - **One standard planet** of 4,002 tiles, **six civilisations**, a city-state each, and barbarians.
 
 Each age will bring its own technologies, units and buildings: embarking across the sea and a few
-warships from Kingdoms on, **switchback paths** up cliffs, then **tunnels**, then **lifts**, and
-**railways** built by an engineer in Engines.
+warships within Kingdoms. Other ideas I'm excited to implement are **switchback paths** up cliffs, then **tunnels**, then **lifts**, and
+**railways** built by an engineer in Engines. Planning, plotting, and interconnecting all these different technologies and civics will be a hard task.
 
 ### The ending: an asteroid
 

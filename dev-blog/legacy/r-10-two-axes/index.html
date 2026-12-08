@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Stage 2, step 1: Two axes and four quadrants | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="The first step of stage 2 rebuilds who your civilisation becomes: two identity axes instead of three, four quadrants, a record of where you stood every turn, and an unexpected computer bug the change shook loose.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-10-two-axes/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Stage 2, step 1: Two axes and four quadrants | DAX Interactive">
+	<meta property="og:description" content="The first step of stage 2 rebuilds who your civilisation becomes: two identity axes instead of three, four quadrants, a record of where you stood every turn, and an unexpected computer bug the change shook loose.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-10-two-axes/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-08">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Stage 2, step 1: Two axes and four quadrants</h1>
+			<p class="meta">8 December 2026 · Max Hakin · Part 5 of the Legacy dev blog · 5 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>ai</li></ul>
+
+			<p data-b="0"><a href="/dev-blog/legacy/alpha-stage-1/">Stage 1</a> laid the groundwork. Stage 2, <strong>"Who rules"</strong>, is the big one: identity, culture, civics, governments, and then a whole court of officials. Rather than wait until the end of the stage, I'm going to write up the steps as they land. This is the first one, R-10, finished on 7 December 2026.</p>
+
+			<h2 data-b="1" id="why-change-identity-at-all">Why change identity at all</h2>
+
+			<p data-b="2">In the vertical slice, a civilisation's identity moved along <strong>three axes</strong>, and civics unlocked by themselves when you went far enough along them. It worked, but it was hard to steer. With three axes pulling at once you couldn't tell where an action was taking you, and the civics screen needed three square charts to show it all.</p>
+
+			<figure data-b="3">
+				<img src="/dev-blog/legacy/media/02-vertical-slice/identity-axes.png" width="1152" height="648" alt="The slice&#x27;s identity screen, with three axes">
+				<figcaption>Before: the slice's three axes.</figcaption>
+			</figure>
+
+			<p data-b="4">So identity now runs on <strong>two axes</strong>:</p>
+
+			<ul data-b="5">
+				<li><strong>Globalism ↔ Nationalism:</strong> how your people deal with the world. Open, allied and trading abroad, or turned inward to the nation, its army and its expansion.</li>
+				<li><strong>Liberalism ↔ Conservatism:</strong> how they change. Spreading wide, reforming and learning, or building up, keeping and ordering.</li>
+			</ul>
+
+			<p data-b="6">Each runs from −100 to +100. Which side of zero you're on puts you in one of <strong>four quadrants</strong>:</p>
+
+			<div data-b="7" class="table-wrap"><table><thead><tr><th></th><th>Liberal</th><th>Conservative</th></tr></thead><tbody><tr><td><strong>Nationalist</strong></td><td>Vanguard</td><td>Bastion</td></tr><tr><td><strong>Globalist</strong></td><td>Commonwealth</td><td>Covenant</td></tr></tbody></table></div>
+
+			<p data-b="8">Your quadrant is decided by sign alone, with no neutral band in the middle. That was a deliberate choice. You're always in exactly one quadrant, so there's always one diagonal quadrant you're furthest from, and later that's the one whose civics are closed to you. Sitting in the centre can't give you everything. (Landing exactly on zero keeps you on the side you were last on.)</p>
+
+			<h2 data-b="9" id="what-moves-you">What moves you</h2>
+
+			<p data-b="10">Every action that says something about your civilisation nudges one axis or the other. The table behind it has <strong>22 rows</strong>, and I wanted it to read <em>kinds</em> of action rather than map the old axes across one to one. A few examples:</p>
+
+			<ul data-b="11">
+				<li>Declaring a war of expansion or capturing a city pushes you <strong>nationalist</strong>. Declaring a war without justification pushes you further, and conservative too.</li>
+				<li>Making peace, holding peace and trading with city-states push you <strong>globalist</strong>.</li>
+				<li>Founding cities (going wide), researching and building scholars' quarters push you <strong>liberal</strong>.</li>
+				<li>Densifying a quarter (building up), farming and earning traditions push you <strong>conservative</strong>.</li>
+			</ul>
+
+			<p data-b="12">Every row has a cap per age, and most only fire every few times, so you can't farm your way to a pole by repeating one cheap action.</p>
+
+			<p data-b="13">Each civilisation's starting tribal history now begins 10 points into one quadrant: <strong>Raiding clans</strong> (Bastion), <strong>Council of elders</strong> (Covenant), <strong>Wandering traders</strong> (Commonwealth) and <strong>Star-watchers</strong> (Vanguard). Heirs now lean towards one of the four poles, and a revolution jumps you 30 points along one axis.</p>
+
+			<h2 data-b="14" id="keeping-the-history">Keeping the history</h2>
+
+			<p data-b="15">Here's the part a player won't notice yet. At the start of every one of its turns, each civilisation's position is now <strong>recorded</strong>. Your own history is yours alone while the game runs, and everyone's is revealed at the end.</p>
+
+			<p data-b="16">That record is what the <strong>civics map</strong> will draw in a later step: your position every turn as one curve running through time, coloured by quadrant. I spent sixteen mockup rounds on that screen in stage 1. Now the game is keeping the data it needs.</p>
+
+			<figure data-b="17">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png" width="1096" height="848" alt="Mockup of the planned civics map: a 3D curve through four quadrants" loading="lazy">
+				<figcaption>The civics map mockup from part 3. This step records the positions its curve is drawn from.</figcaption>
+			</figure>
+
+			<p data-b="18">Until the civic tiers arrive in the next step or two, the slice's twelve civics stay as a stopgap. Each now belongs to a quadrant and unlocks when you're 20 points towards both of its poles, so the game is playable on two axes in the meantime.</p>
+
+			<h2 data-b="19" id="the-bug-that-wasn-t-about-identity">The bug that wasn't about identity</h2>
+
+			<p data-b="20">After the change, one of the computer's economy tests started failing. On one particular seed, a computer civilisation was going 22 rounds with <strong>no army at all</strong>.</p>
+
+			<p data-b="21">At first it looked like an identity problem, but it wasn't. The new starting positions changed the random draws, so this game played out differently, and barbarians picked off that civilisation's units one by one. That exposed two weaknesses in how the computer plans that had always been there:</p>
+
+			<ol data-b="22">
+				<li>Units queued in slow cities, which wouldn't be finished for ages, counted as its army, so the computer thought it was defended.</li>
+				<li>With no army on the map, it still queued settlers first.</li>
+			</ol>
+
+			<p data-b="23">Now a queued unit only counts if its city will make it soon, and a civilisation with nothing to fight with builds a defender before another settler. Neither fix alone was enough to pass the test. Both together are.</p>
+
+			<p data-b="24">I like bugs like this. The repeatable simulation meant I could replay the exact game, round by round, and see where it went wrong, rather than guess at it.</p>
+
+			<h2 data-b="25" id="checking-it">Checking it</h2>
+
+			<ul data-b="26">
+				<li><strong>All the tests pass</strong>, 1,612 of them, including one for each of the 22 shift rows: each fires on its event and only then, and stops at its cap for the age.</li>
+				<li><strong>10 two-age computer games:</strong> every game reached the end of both ages, no command was refused, and every replay matched its record exactly.</li>
+				<li><strong>Speed is well within budget:</strong> the slowest computer turn took 96 ms, the slowest round 259 ms.</li>
+			</ul>
+
+			<h3 data-b="27">One thing that didn't come out as planned</h3>
+
+			<p data-b="28">In those ten games, <strong>nobody ever ended up in Covenant</strong> (globalist and conservative) by the end of an age. At the first age's end, 18 of the 30 civilisations were in Commonwealth, 8 in Vanguard and 4 in Bastion.</p>
+
+			<p data-b="29">The reason is in the numbers: the liberal rows outweigh the conservative ones for the way the computer plays. Founding cities, researching and building scholars' quarters all add up, so even the Council of elders, which starts in Covenant, drifts to the liberal side by around round 50.</p>
+
+			<p data-b="30">I haven't changed any numbers for it yet. This shift table is a starting point that I've already planned to overhaul after the release, and I want to see how it feels when I play myself at the end of this stage before tuning it.</p>
+
+			<h2 data-b="31" id="next-culture">Next: culture</h2>
+
+			<p data-b="32">The next step gives identity a currency. Culture becomes a fifth yield that you bank, and it's what will pay for a step sideways into a neighbouring quadrant's civics.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/alpha-stage-1/"><span>Previous</span>Alpha Stage 1: And the game goes on</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>

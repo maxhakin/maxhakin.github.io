@@ -481,8 +481,7 @@ def write_game_page_list(posts):
     indent_ = text[text.rindex("\n", 0, b) + 1:b]
     items = []
     for p in posts:
-        label = re.sub(r"^Legacy, part", "Part", p["title"])
-        label = re.sub(r": (\w)", lambda m: ": " + m.group(1).lower(), label, count=1)
+        label = re.sub(r"^Legacy(, part \d+)?: ", f"Part {p['series_part']}: ", p["title"])
         items.append(f'{indent_}\t<li><a href="{p["url"]}">{html.escape(label)}</a></li>')
     page_path.write_text(text[:a] + "\n" + "\n".join(items) + "\n" + indent_ + text[b:], encoding="utf-8")
 

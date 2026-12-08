@@ -9,3 +9,9 @@
 06-r11-culture.md
 07-r06-chronicle.md
 08-r08-grand-rivers.md
+09-r12-civic-tiers.md
+10-r13-civics-map.md
+11-r14-governments.md
+12-r15-revolutions.md
+13-r16-the-court.md
+14-r17-posts.md

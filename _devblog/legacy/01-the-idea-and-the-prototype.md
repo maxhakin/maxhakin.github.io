@@ -1,5 +1,5 @@
 ---
-title: "Legacy, part 1: where the land decides the war"
+title: "Legacy: an idea."
 slug: legacy-devlog-01-idea-and-prototype
 date: 2026-12-07
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/01-prototype/2026-10-27-attack-forecast.jpg
 cover_alt: "The Legacy prototype on 27 October 2026: red and blue units face each other across a ridge of grey cliffs, with an attack forecast showing high ground +20%."
 ---
 
-# Legacy, part 1: where the land decides the war
+# Legacy: an idea.
 
 I've played strategy games for most of my life: Civilization, Humankind, Old World, Crusader Kings.
 Over the years I kept running into the same itch none of them quite scratched, so I've started
