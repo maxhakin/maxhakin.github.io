@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 3: Civic tiers and picks"
+title: "Alpha - Stage 2.3: Civic tiers and picks"
 slug: legacy-devlog-r-12-civic-tiers
 date: 2026-12-12
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/09-r12-civic-tiers/civic-pick.png
 cover_alt: "The civic pick screen in Legacy: Founding, first tier, with four civics side by side, one free, two for 40 culture and one closed."
 ---
 
-# Stage 2, step 3: Civic tiers and picks
+# Alpha - Stage 2.3: Civic tiers and picks
 
 [Two steps ago](legacy-devlog-r-10-two-axes) identity moved to two axes and four quadrants.
 [Last step](legacy-devlog-r-11-culture) gave it a currency. This step, R-12, is what both were built

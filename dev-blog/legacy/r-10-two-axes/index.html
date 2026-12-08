@@ -3,14 +3,14 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Stage 2, step 1: Two axes and four quadrants | DAX Interactive</title>
+	<title>Alpha - Stage 2.1: Two axes and four quadrants | DAX Interactive</title>
 	<link rel="icon" href="/favicon.ico" sizes="48x48">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="description" content="The first step of stage 2 rebuilds who your civilisation becomes: two identity axes instead of three, four quadrants, a record of where you stood every turn, and an unexpected computer bug the change shook loose.">
 	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-10-two-axes/">
 	<meta property="og:type" content="article">
-	<meta property="og:title" content="Stage 2, step 1: Two axes and four quadrants | DAX Interactive">
+	<meta property="og:title" content="Alpha - Stage 2.1: Two axes and four quadrants | DAX Interactive">
 	<meta property="og:description" content="The first step of stage 2 rebuilds who your civilisation becomes: two identity axes instead of three, four quadrants, a record of where you stood every turn, and an unexpected computer bug the change shook loose.">
 	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-10-two-axes/">
 	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png">
@@ -32,11 +32,11 @@
 	<main>
 		<article class="post">
 			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
-			<h1 data-title>Stage 2, step 1: Two axes and four quadrants</h1>
+			<h1 data-title>Alpha - Stage 2.1: Two axes and four quadrants</h1>
 			<p class="meta">8 December 2026 · Max Hakin · Part 5 of the Legacy dev blog · 5 min read</p>
 			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>ai</li></ul>
 
-			<p data-b="0"><a href="/dev-blog/legacy/alpha-stage-1/">Stage 1</a> laid the groundwork. Stage 2, <strong>"Who rules"</strong>, is the big one: identity, culture, civics, governments, and then a whole court of officials. Rather than wait until the end of the stage, I'm going to write up the steps as they land. This is the first one, R-10, finished on 7 December 2026.</p>
+			<p data-b="0"><a href="/dev-blog/legacy/alpha-stage-1/">Stage 2.0</a> laid the groundwork. Stage 2, <strong>"Who rules"</strong>, is the big one: identity, culture, civics, governments, and then a whole court of officials. Rather than wait until the end of the stage, I'm going to write up the steps as they land. This is the first one.</p>
 
 			<h2 data-b="1" id="why-change-identity-at-all">Why change identity at all</h2>
 
@@ -79,11 +79,11 @@
 
 			<p data-b="15">Here's the part a player won't notice yet. At the start of every one of its turns, each civilisation's position is now <strong>recorded</strong>. Your own history is yours alone while the game runs, and everyone's is revealed at the end.</p>
 
-			<p data-b="16">That record is what the <strong>civics map</strong> will draw in a later step: your position every turn as one curve running through time, coloured by quadrant. I spent sixteen mockup rounds on that screen in stage 1. Now the game is keeping the data it needs.</p>
+			<p data-b="16">That record is what the <strong>civics map</strong> will draw in a later step: your position every turn as one curve running through time, coloured by quadrant. I spent sixteen mockup rounds on that screen in stage 2.0. Now the game is keeping the data it needs.</p>
 
 			<figure data-b="17">
 				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png" width="1096" height="848" alt="Mockup of the planned civics map: a 3D curve through four quadrants" loading="lazy">
-				<figcaption>The civics map mockup from part 3. This step records the positions its curve is drawn from.</figcaption>
+				<figcaption>The civics map mockup from stage 2.0. This step records the positions its curve is drawn from.</figcaption>
 			</figure>
 
 			<p data-b="18">Until the civic tiers arrive in the next step or two, the slice's twelve civics stay as a stopgap. Each now belongs to a quadrant and unlocks when you're 20 points towards both of its poles, so the game is playable on two axes in the meantime.</p>
@@ -101,7 +101,7 @@
 
 			<p data-b="23">Now a queued unit only counts if its city will make it soon, and a civilisation with nothing to fight with builds a defender before another settler. Neither fix alone was enough to pass the test. Both together are.</p>
 
-			<p data-b="24">I like bugs like this. The repeatable simulation meant I could replay the exact game, round by round, and see where it went wrong, rather than guess at it.</p>
+			<p data-b="24">I like bugs like this. The repeatable simulation meant I could replay the exact game, round by round, and see where it went wrong, rather than guess at it. It does make me realise what a daunting task designing actually smart AI will be, but that's a worry for another day.</p>
 
 			<h2 data-b="25" id="checking-it">Checking it</h2>
 
@@ -117,7 +117,7 @@
 
 			<p data-b="29">The reason is in the numbers: the liberal rows outweigh the conservative ones for the way the computer plays. Founding cities, researching and building scholars' quarters all add up, so even the Council of elders, which starts in Covenant, drifts to the liberal side by around round 50.</p>
 
-			<p data-b="30">I haven't changed any numbers for it yet. This shift table is a starting point that I've already planned to overhaul after the release, and I want to see how it feels when I play myself at the end of this stage before tuning it.</p>
+			<p data-b="30">I haven't changed any numbers for it yet. This shift table is a starting point that I've already planned to overhaul before the alpha release, and I want to see how it feels when I play myself at the end of this stage before tuning it.</p>
 
 			<h2 data-b="31" id="next-culture">Next: culture</h2>
 
@@ -125,7 +125,7 @@
 		</article>
 
 		<nav class="pager" aria-label="More posts in this series">
-			<a class="prev" href="/dev-blog/legacy/alpha-stage-1/"><span>Previous</span>Alpha Stage 1: And the game goes on</a>
+			<a class="prev" href="/dev-blog/legacy/alpha-stage-1/"><span>Previous</span>Alpha - Stage 2.0: And the game goes on</a>
 			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
 		</nav>
 

@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 5: Governments and policy cards"
+title: "Alpha - Stage 2.5: Governments and policy cards"
 slug: legacy-devlog-r-14-governments
 date: 2026-12-14
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/11-r14-governments/government-screen-mockup.png
 cover_alt: "Mockup of Legacy's government screen: Kingship, its slots filled with policy cards, and a warning about strain."
 ---
 
-# Stage 2, step 5: Governments and policy cards
+# Alpha - Stage 2.5: Governments and policy cards
 
 With civics in place, this step, R-14, adds what they plug into: **governments** and **policy
 cards**. Finished on 8 December 2026.

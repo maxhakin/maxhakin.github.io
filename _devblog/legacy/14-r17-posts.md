@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 8: Posts, and losing the people in them"
+title: "Alpha - Stage 2.8: Posts, and losing the people in them"
 slug: legacy-devlog-r-17-posts
 date: 2026-12-17
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/03-alpha-plan/court-pane-mockup.png
 cover_alt: "Mockup of Legacy's court pane: officials in post as administrator, general and philosopher, one idle after escaping, and a captive held."
 ---
 
-# Stage 2, step 8: Posts, and losing the people in them
+# Alpha - Stage 2.8: Posts, and losing the people in them
 
 [Last step](legacy-devlog-r-16-the-court) gave each civilisation a court. This step, R-17, gives the
 court something to do. Finished on 8 December 2026.

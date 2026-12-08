@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 4: The civics map"
+title: "Alpha - Stage 2.4: The civics map"
 slug: legacy-devlog-r-13-civics-map
 date: 2026-12-13
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/10-r13-civics-map/civics-map-tiers.png
 cover_alt: "Legacy's civics map: four quadrants in a frame seen at an angle, with a panel listing every tier's civics and what each would cost."
 ---
 
-# Stage 2, step 4: The civics map
+# Alpha - Stage 2.4: The civics map
 
 In stage 1 I spent [sixteen mockup rounds in one day](legacy-devlog-alpha-stage-1) on a single
 screen: the civics map. This step, R-13, builds it. Finished on 8 December 2026.

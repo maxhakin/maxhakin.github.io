@@ -1,17 +1,17 @@
 ---
-title: "Stage 1, step 6: The chronicle"
+title: "Alpha - Stage 1.6: The chronicle"
 slug: legacy-devlog-r-06-chronicle
-date: 2026-12-10
+date: 2026-12-09
 author: Max Hakin
 series: "Legacy dev blog"
-series_part: 7
+series_part: 6
 summary: "A closer look at Legacy's chronicle: every civilisation now keeps a record of its great deeds and its losses, from great sieges withstood to armies destroyed, with cards, a history screen and a history for every unit."
 tags: [legacy, gamedev, 4x, strategy, godot, csharp, game-design, ui-design, mockups, devlog]
 cover_image: media/04-alpha-stage-1/chronicle-deed-card.png
 cover_alt: "A great deed card in the game: Eastholm taken, with a castle picture and a Look at Eastholm button."
 ---
 
-# Stage 1, step 6: The chronicle
+# Alpha - Stage 1.6: The chronicle
 
 [Alpha Stage 1](legacy-devlog-alpha-stage-1) gave the chronicle a few paragraphs. This post takes a
 closer look at how it works and the decisions behind it. I built it on 5 December 2026.
@@ -67,7 +67,7 @@ Every row has a cap per age, so a long war can't flood the chronicle.
 As with every new screen, it started as a mockup: a deed's card, a loss's card, the history screen and
 an army's own history.
 
-![Mockup of a great deed card: Harrowgate held, a great siege withstood, with Look at Harrowgate and Close buttons](media/07-r06-chronicle/2026-12-05-deed-card-mockup.png)
+![Mockup of a great deed card: Harrowgate held, a great siege withstood, with Look at Harrowgate and Close buttons](media/06-r06-chronicle/2026-12-05-deed-card-mockup.png)
 *The deed card mockup, 5 December. The names and numbers are sample content.*
 
 I liked it, but I already know I'll want to completely redesign these screens later. So the question

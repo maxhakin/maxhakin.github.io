@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 6: Revolutions bring governments"
+title: "Alpha - Stage 2.6: Revolutions bring governments"
 slug: legacy-devlog-r-15-revolutions
 date: 2026-12-15
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/12-r15-revolutions/transition-before-r15.png
 cover_alt: "Legacy's age-end screen: the first age has ended in a dark age, with the choice to accept a revolution or go on with lasting penalties."
 ---
 
-# Stage 2, step 6: Revolutions bring governments
+# Alpha - Stage 2.6: Revolutions bring governments
 
 A short one. This step, R-15, connects the end of an age to the governments from
 [the last step](legacy-devlog-r-14-governments). Finished on 8 December 2026.

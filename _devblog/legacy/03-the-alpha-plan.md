@@ -136,7 +136,7 @@ Beyond identity and the court, the alpha will add:
 
 The alpha is several times the size of the slice, so I've split the work into stages. Each one will
 open with a design gate, where I settle the rules and numbers before building, and end with a check,
-just as the slice did. Stages 1 to 7 build the alpha; stage 8 is the fine-tuning that comes after it.
+just as the slice did. Stages 1 to 7 build the alpha; stage 8 is the fine-tuning that comes after it. I expect stage 8 to be the biggest of all, but we will cross that bridge when we come to it.
 
 ![The road to alpha: seven stages to build the alpha, then an eighth for fine-tuning and Steam](media/03-alpha-plan/roadmap.png)
 *Seven stages to alpha, then fine-tuning for release.*

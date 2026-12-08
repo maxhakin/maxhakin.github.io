@@ -1,20 +1,20 @@
 ---
-title: "Stage 2, step 2: Culture becomes a currency"
+title: "Alpha - Stage 2.2: Culture becomes a currency"
 slug: legacy-devlog-r-11-culture
-date: 2026-12-09
+date: 2026-12-11
 author: Max Hakin
 series: "Legacy dev blog"
-series_part: 6
+series_part: 8
 summary: "Culture is now Legacy's fifth yield, banked like a currency: from city centres, a new forum quarter, legendaries and great deeds. Nothing spends it yet, and the computer had to be taught that it's worth building forums at all."
 tags: [legacy, gamedev, 4x, strategy, godot, csharp, game-design, economy, ai, devlog]
 cover_image: media/03-alpha-plan/civics-tier-pick-mockup.png
 cover_alt: "Mockup of a civic tier opening: four civics, one free, two costing 60 culture, one closed."
 ---
 
-# Stage 2, step 2: Culture becomes a currency
+# Alpha - Stage 2.2: Culture becomes a currency
 
 [The last step](legacy-devlog-r-10-two-axes) rebuilt identity on two axes and four quadrants. This
-one, R-11, gives it a currency. Finished on 7 December 2026.
+one, gives it a currency.
 
 ## A fifth yield
 
@@ -50,21 +50,21 @@ columns. One of the rules I set myself at the start is that **nothing in the gam
 through art or colour**, so culture's yield pip is a different shape (a cross), not just a different
 colour.
 
-![Three forums on the map, each marked with a pediment over three columns and "Fo 1", beside the cities Brindle and Ashford](media/06-r11-culture/forums-on-the-map.png)
+![Three forums on the map, each marked with a pediment over three columns and "Fo 1", beside the cities Brindle and Ashford](media/08-r11-culture/forums-on-the-map.png)
 *Forums built by the computer playing my side, round 70. Each is marked "Fo 1" (a forum, level 1);
 the cream temple with the plum roof beside Ashford is one of the buildings.*
 
 There's no "culture focus" for a city. A forum job counts the same as any other job with the same total
-yield, and if you want your citizens working the forum, you pin them there.
+yield, and if you want your citizens working the forum, you pin them there. I may change this in the future however, especially If I flesh out culture's purpose and uses like I intend to.
 
 You can see your bank and how much it grows each turn in the yields bar along the top, with a
 breakdown of where it comes from. Each city's forecast shows its share. Rivals' banks are private.
 
-![The yields bar's culture chip, 164 +11, with its tooltip listing each city's culture](media/06-r11-culture/culture-in-the-yields-bar.png)
+![The yields bar's culture chip, 164 +11, with its tooltip listing each city's culture](media/08-r11-culture/culture-in-the-yields-bar.png)
 *Culture in the yields bar: 164 banked, +11 a turn. The cities with a working forum give 3, the
 others 1.*
 
-![Brindle's city panel: 3 culture a turn, 1 from the city centre and 2 from a pinned forum job](media/06-r11-culture/forum-in-the-city-panel.png)
+![Brindle's city panel: 3 culture a turn, 1 from the city centre and 2 from a pinned forum job](media/08-r11-culture/forum-in-the-city-panel.png)
 *Brindle's forecast: the city centre gives 1 culture and the pinned forum job 2.*
 
 ## Nothing spends it yet
@@ -80,7 +80,7 @@ This step only builds the currency. What it buys comes next:
 *The mockup from part 3 of what culture will pay for: a step sideways into a neighbouring quadrant.*
 
 Culture is only for identity. I decided it won't buy production, legacy or anything else, so it stays
-a currency with one clear job.
+a currency with one clear job... for now.
 
 ## Teaching the computer to want culture
 

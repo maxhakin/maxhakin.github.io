@@ -6,9 +6,9 @@
 03-the-alpha-plan.md
 04-alpha-stage-1.md
 05-r10-two-axes.md
-06-r11-culture.md
-07-r06-chronicle.md
-08-r08-grand-rivers.md
+06-r06-chronicle.md
+07-r08-grand-rivers.md
+08-r11-culture.md
 09-r12-civic-tiers.md
 10-r13-civics-map.md
 11-r14-governments.md

@@ -1,5 +1,5 @@
 ---
-title: "Alpha Stage 1: And the game goes on"
+title: "Alpha - Stage 2.0: And the game goes on"
 slug: legacy-devlog-alpha-stage-1
 date: 2026-12-07
 author: Max Hakin
@@ -11,11 +11,10 @@ cover_image: media/04-alpha-stage-1/second-age-begins.png
 cover_alt: "Legacy's world map with a banner reading The second age begins, several civilisations' cities spread across a continent."
 ---
 
-# Alpha Stage 1: And the game goes on
+# Alpha - Stage 2.0: And the game goes on
 
-In [part 3](legacy-devlog-03-alpha-plan) I laid out my plan for getting Legacy to alpha, in
-stages. The first, **"Groundwork"**, is done. I planned it on 5 December 2026 and signed it
-off on 7 December.
+In [my previous post](legacy-devlog-03-alpha-plan) I laid out my plan for getting Legacy to alpha, in
+stages. The first, **"Groundwork"**, is done.
 
 ![The road to alpha, with stage 1 marked done and stage 2 next](media/04-alpha-stage-1/roadmap-stage-1-done.png)
 *One stage down, seven to go.*
@@ -70,7 +69,7 @@ loading a full game under 2 seconds for the rules and 5 in the game.
 
 ## Settling the designs
 
-Three design gates settled the rules and numbers before any of it gets built:
+Three design gates settled the rules and numbers before any of it gets built for the alpha release:
 
 - **The game's shape:** four ages, about 225 rounds, the standard planet with six civilisations,
   the asteroid and its four survival routes, and what's in and out of the alpha.

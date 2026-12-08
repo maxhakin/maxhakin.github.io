@@ -1,6 +1,6 @@
 # Legacy dev blog: hand-off for publishing
 
-> **Now kept in the website repo.** These posts and their media moved here from the game repo (`Legacy/docs/devblog/`) on 7 December 2026, and this folder is now their source. How the site builds, schedules and publishes them is in the website's own README (the dev blog entry); the hand-off notes below are kept for the naming conventions and the media list.
+> **Now kept in the website repo.** These posts and their media moved here from the game repo (`Legacy/docs/devblog/`), and this folder is now their source. How the site builds, schedules and publishes them is in the website's own README (the dev blog entry); the hand-off notes below are kept for the naming conventions and the media list.
 
 Four posts, written in Max's voice, ready to publish as a series. A fifth will follow when stage 2 is done. This page is for whoever (or
 whichever Claude) publishes them on the website.
@@ -14,30 +14,31 @@ whichever Claude) publishes them on the website.
 | 3 | `03-the-alpha-plan.md` | Legacy, part 3: the plan for the alpha | `media/03-alpha-plan/civics-mockup-round-16-final.png` |
 | 4 | `04-alpha-stage-1.md` | Alpha Stage 1: And the game goes on | `media/04-alpha-stage-1/second-age-begins.png` |
 | 5 | `05-r10-two-axes.md` | Stage 2, step 1: Two axes and four quadrants | `media/03-alpha-plan/civics-mockup-round-16-final.png` |
-| 6 | `06-r11-culture.md` | Stage 2, step 2: Culture becomes a currency | `media/03-alpha-plan/civics-tier-pick-mockup.png` |
-| 7 | `07-r06-chronicle.md` | Stage 1, step 6: The chronicle | `media/04-alpha-stage-1/chronicle-deed-card.png` |
-| 8 | `08-r08-grand-rivers.md` | Stage 1, step 8: Grand rivers worth settling | `media/04-alpha-stage-1/grand-bridge.png` |
-| 9 | `09-r12-civic-tiers.md` | Stage 2, step 3: Civic tiers and picks | `media/09-r12-civic-tiers/civic-pick.png` |
-| 10 | `10-r13-civics-map.md` | Stage 2, step 4: The civics map | `media/10-r13-civics-map/civics-map-tiers.png` |
-| 11 | `11-r14-governments.md` | Stage 2, step 5: Governments and policy cards | `media/11-r14-governments/government-screen-mockup.png` |
-| 12 | `12-r15-revolutions.md` | Stage 2, step 6: Revolutions bring governments | `media/12-r15-revolutions/transition-before-r15.png` |
-| 13 | `13-r16-the-court.md` | Stage 2, step 7: The court and heirs from the family | `media/03-alpha-plan/heir-choice-mockup.png` |
-| 14 | `14-r17-posts.md` | Stage 2, step 8: Posts, and losing the people in them | `media/03-alpha-plan/court-pane-mockup.png` |
+| 6 | `06-r06-chronicle.md` | Alpha - Stage 1.6: The chronicle | `media/04-alpha-stage-1/chronicle-deed-card.png` |
+| 7 | `07-r08-grand-rivers.md` | Alpha - Stage 1.8: Grand rivers worth settling | `media/04-alpha-stage-1/grand-bridge.png` |
+| 8 | `08-r11-culture.md` | Stage 2, step 2: Culture becomes a currency | `media/03-alpha-plan/civics-tier-pick-mockup.png` |
+| 9 | `09-r12-civic-tiers.md` | Alpha - Stage 2.3: Civic tiers and picks | `media/09-r12-civic-tiers/civic-pick.png` |
+| 10 | `10-r13-civics-map.md` | Alpha - Stage 2.4: The civics map | `media/10-r13-civics-map/civics-map-tiers.png` |
+| 11 | `11-r14-governments.md` | Alpha - Stage 2.5: Governments and policy cards | `media/11-r14-governments/government-screen-mockup.png` |
+| 12 | `12-r15-revolutions.md` | Alpha - Stage 2.6: Revolutions bring governments | `media/12-r15-revolutions/transition-before-r15.png` |
+| 13 | `13-r16-the-court.md` | Alpha - Stage 2.7: The court and heirs from the family | `media/03-alpha-plan/heir-choice-mockup.png` |
+| 14 | `14-r17-posts.md` | Alpha - Stage 2.8: Posts, and losing the people in them | `media/03-alpha-plan/court-pane-mockup.png` |
 
-Parts 9 to 14 carry on stage 2's per-step updates from part 6, in order (slugs
+Parts 9 to 14 carry on stage 2's per-step updates from part 8, in order (slugs
 `legacy-devlog-r-12-civic-tiers`, `-r-13-civics-map`, `-r-14-governments`, `-r-15-revolutions`,
 `-r-16-the-court`, `-r-17-posts`, each prefixed `legacy-devlog`). Each links to the step before by slug.
 Parts 13 and 14 reuse part 3's mockups; the court pane and heir screen they show are built in later
 steps.
 
-Parts 7 and 8 are closer looks at two stage 1 steps that part 4 summarised (slugs
-`legacy-devlog-r-06-chronicle` and `legacy-devlog-r-08-grand-rivers`). They were built before parts 5
-and 6, so they can be published in either order; they reuse part 4's screenshots and add one new image
-each.
+Parts 6 and 7 are closer looks at two stage 1 steps that part 4 summarised (slugs
+`legacy-devlog-r-06-chronicle` and `legacy-devlog-r-08-grand-rivers`). They reuse part 4's screenshots
+and add one new image each. They were built before stage 2 began, and part 8 (culture) leans on the
+chronicle's great deeds, so they come before part 8. Part 5 (R-10) was already published when this
+order was fixed, so it stays where it is; it doesn't depend on either.
 
-Parts 5 and 6 are per-step updates within stage 2 (slugs `legacy-devlog-r-10-two-axes` and
-`legacy-devlog-r-11-culture`). Part 5 reuses images already uploaded with parts 2 and 3; part 6 adds
-three screenshots in `media/06-r11-culture/`. Part 5 links back to part 4 by its slug
+Parts 5 and 8 are per-step updates within stage 2 (slugs `legacy-devlog-r-10-two-axes` and
+`legacy-devlog-r-11-culture`). Part 5 reuses images already uploaded with parts 2 and 3; part 8 adds
+three screenshots in `media/08-r11-culture/`. Part 5 links back to part 4 by its slug
 `legacy-devlog-alpha-stage-1`.
 
 Each file starts with YAML front matter: `title`, `slug`, `date`, `author`, `series`,
@@ -127,17 +128,17 @@ wide); show those at their natural size rather than stretched to the column widt
 - In the game: `chronicle-deed-card.png`, `chronicle-loss-card.png`, `chronicle-history.png`,
   `chronicle-unit-history.png`, `grand-bridge.png`.
 
-**Part 6, R-11 culture (7 December 2026):** `media/06-r11-culture/`, taken from the R-11 build after
+**Part 8, R-11 culture (7 December 2026):** `media/08-r11-culture/`, taken from the R-11 build after
 70 rounds of the sandbox played by the computer on every side, with a citizen pinned to each forum.
 - `forums-on-the-map.png`: three forums and their markers.
 - `culture-in-the-yields-bar.png`: the culture chip's tooltip (cropped to the top of the screen).
 - `forum-in-the-city-panel.png`: Brindle's forecast with its forum job.
 
-**Part 7, R-06 the chronicle (5 December 2026):** `media/07-r06-chronicle/`
+**Part 6, R-06 the chronicle (5 December 2026):** `media/06-r06-chronicle/`
 - `2026-12-05-deed-card-mockup.png`: the deed card from the chronicle mockup's round 1 (a design
   mockup; its names are sample content). The in-game shots are part 4's `chronicle-*.png`.
 
-**Part 8, R-08 grand rivers (5 December 2026):** `media/08-r08-grand-rivers/`
+**Part 7, R-08 grand rivers (5 December 2026):** `media/07-r08-grand-rivers/`
 - `freshwater-fish.png`: two freshwater fish on a grand river by Kelmouth, taken from the R-11 build
   (a sandbox planet generated with seed 3, round 70). The bridge is part 4's `grand-bridge.png`.
 

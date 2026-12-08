@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 7: The court and heirs from the family"
+title: "Alpha - Stage 2.7: The court and heirs from the family"
 slug: legacy-devlog-r-16-the-court
 date: 2026-12-16
 author: Max Hakin
@@ -11,7 +11,7 @@ cover_image: media/03-alpha-plan/heir-choice-mockup.png
 cover_alt: "Mockup of Legacy's heir choice: three descendants of Isolde II, each with a leaning, education, characteristics and a court of five officials."
 ---
 
-# Stage 2, step 7: The court and heirs from the family
+# Alpha - Stage 2.7: The court and heirs from the family
 
 Up to now, Legacy's civilisations have been run by nobody in particular. At the end of an age you
 chose between three nameless heirs. This step, R-16, gives every civilisation **people**. Finished on

@@ -1,5 +1,5 @@
 ---
-title: "Stage 2, step 1: Two axes and four quadrants"
+title: "Alpha - Stage 2.1: Two axes and four quadrants"
 slug: legacy-devlog-r-10-two-axes
 date: 2026-12-08
 author: Max Hakin
@@ -11,12 +11,11 @@ cover_image: media/03-alpha-plan/civics-mockup-round-16-final.png
 cover_alt: "Mockup of Legacy's planned civics map: a coloured curve running through four quadrant panels in 3D, with unlock cards standing along it."
 ---
 
-# Stage 2, step 1: Two axes and four quadrants
+# Alpha - Stage 2.1: Two axes and four quadrants
 
-[Stage 1](legacy-devlog-alpha-stage-1) laid the groundwork. Stage 2, **"Who rules"**, is the big one:
+[Stage 2.0](legacy-devlog-alpha-stage-1) laid the groundwork. Stage 2, **"Who rules"**, is the big one:
 identity, culture, civics, governments, and then a whole court of officials. Rather than wait until
-the end of the stage, I'm going to write up the steps as they land. This is the first one, R-10, finished
-on 7 December 2026.
+the end of the stage, I'm going to write up the steps as they land. This is the first one.
 
 ## Why change identity at all
 
@@ -75,10 +74,10 @@ everyone's is revealed at the end.
 
 That record is what the **civics map** will draw in a later step: your position every turn as one
 curve running through time, coloured by quadrant. I spent sixteen mockup rounds on that screen in
-stage 1. Now the game is keeping the data it needs.
+stage 2.0. Now the game is keeping the data it needs.
 
 ![Mockup of the planned civics map: a 3D curve through four quadrants](media/03-alpha-plan/civics-mockup-round-16-final.png)
-*The civics map mockup from part 3. This step records the positions its curve is drawn from.*
+*The civics map mockup from stage 2.0. This step records the positions its curve is drawn from.*
 
 Until the civic tiers arrive in the next step or two, the slice's twelve civics stay as a stopgap.
 Each now belongs to a quadrant and unlocks when you're 20 points towards both of its poles, so the
@@ -102,7 +101,7 @@ with builds a defender before another settler. Neither fix alone was enough to p
 together are.
 
 I like bugs like this. The repeatable simulation meant I could replay the exact game, round by round,
-and see where it went wrong, rather than guess at it.
+and see where it went wrong, rather than guess at it. It does make me realise what a daunting task designing actually smart AI will be, but that's a worry for another day.
 
 ## Checking it
 
@@ -123,7 +122,7 @@ plays. Founding cities, researching and building scholars' quarters all add up, 
 elders, which starts in Covenant, drifts to the liberal side by around round 50.
 
 I haven't changed any numbers for it yet. This shift table is a starting point that I've already
-planned to overhaul after the release, and I want to see how it feels when I play myself at the end of
+planned to overhaul before the alpha release, and I want to see how it feels when I play myself at the end of
 this stage before tuning it.
 
 ## Next: culture

@@ -1,17 +1,17 @@
 ---
-title: "Stage 1, step 8: Grand rivers worth settling"
+title: "Alpha - Stage 1.8: Grand rivers worth settling"
 slug: legacy-devlog-r-08-grand-rivers
-date: 2026-12-11
+date: 2026-12-10
 author: Max Hakin
 series: "Legacy dev blog"
-series_part: 8
+series_part: 7
 summary: "A closer look at Legacy's grand rivers: freshwater fish to work, and a grand bridge that carries a city across the river and becomes a crossing for everyone, enemies included."
 tags: [legacy, gamedev, 4x, strategy, godot, csharp, game-design, map-generation, devlog]
 cover_image: media/04-alpha-stage-1/grand-bridge.png
 cover_alt: "A grand bridge across a grand river beside the city of Harrowgate."
 ---
 
-# Stage 1, step 8: Grand rivers worth settling
+# Alpha - Stage 1.8: Grand rivers worth settling
 
 [Alpha Stage 1](legacy-devlog-alpha-stage-1) mentioned grand rivers briefly. This post looks at them
 more closely. I built this step on 5 December 2026.
@@ -30,7 +30,7 @@ Some stretches of grand river now carry **freshwater fish** (think salmon). Like
 worked by fishing boats: the boats give 2 food, and the fish add 2 more. Boats can't work any other
 grand-river tile.
 
-![Two freshwater fish markers on a grand river beside the city of Kelmouth, with a sea fish marker further off](media/08-r08-grand-rivers/freshwater-fish.png)
+![Two freshwater fish markers on a grand river beside the city of Kelmouth, with a sea fish marker further off](media/07-r08-grand-rivers/freshwater-fish.png)
 *Freshwater fish on a grand river below Kelmouth, with a sea fish further off for comparison.*
 
 Fish only appear on stretches with no ford or bridge, and they're deliberately rare: about two a

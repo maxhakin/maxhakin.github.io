@@ -33,6 +33,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 BLOG = SITE / "dev-blog"
 LEGACY = BLOG / "legacy"
+GAME_PAGE = SITE / "legacy" / "index.html"
 ORIGIN = "https://daxinteractive.com"
 
 # Post slug in the source -> folder under /dev-blog/legacy/.
@@ -474,7 +475,7 @@ def write_feed(posts):
 
 def write_game_page_list(posts):
     """The list of posts on the game's own page, /legacy/, between its two marker comments."""
-    page_path = SITE / "legacy" / "index.html"
+    page_path = GAME_PAGE
     text = page_path.read_text(encoding="utf-8")
     start, end = "<!-- devblog posts: start -->", "<!-- devblog posts: end -->"
     a, b = text.index(start) + len(start), text.index(end)
@@ -524,6 +525,31 @@ def build(src_dir):
         if d.is_dir() and not any(d.iterdir()):
             d.rmdir()
     print(f"{len(posts)} posts, {len(used_media)} media files")
+
+
+def build_preview(src_dir, root):
+    """For the local editor only: build every listed post, scheduled ones included,
+    into root (outside the published site), leaving the real pages alone. Media isn't
+    copied; the editor serves it straight from src_dir."""
+    global BLOG, LEGACY, GAME_PAGE
+    shutil.rmtree(root, ignore_errors=True)
+    (root / "legacy").mkdir(parents=True)
+    shutil.copy2(GAME_PAGE, root / "legacy" / "index.html")
+    saved = BLOG, LEGACY, GAME_PAGE
+    BLOG, LEGACY, GAME_PAGE = root / "dev-blog", root / "dev-blog" / "legacy", root / "legacy" / "index.html"
+    try:
+        posts = sorted((parse_post(f) for f in published_files(src_dir)), key=lambda p: p["series_part"])
+        used_media = set()
+        for i, p in enumerate(posts):
+            write_post(p, posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None,
+                       src_dir, used_media)
+        write_legacy_index(posts)
+        write_blog_index(posts)
+        write_feed(posts)
+        write_game_page_list(posts)
+    finally:
+        BLOG, LEGACY, GAME_PAGE = saved
+    return posts
 
 
 def watch(src_dir):
