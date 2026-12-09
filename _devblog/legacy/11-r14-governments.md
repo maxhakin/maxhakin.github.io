@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.5: Governments and policy cards"
 slug: legacy-devlog-r-14-governments
-date: 2026-12-14
+date: 2026-12-24
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 11

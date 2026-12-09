@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.6: Revolutions bring governments"
 slug: legacy-devlog-r-15-revolutions
-date: 2026-12-15
+date: 2026-12-27
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 12

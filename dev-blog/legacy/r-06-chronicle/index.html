@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 1.6: The chronicle | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="A closer look at Legacy&#x27;s chronicle: every civilisation now keeps a record of its great deeds and its losses, from great sieges withstood to armies destroyed, with cards, a history screen and a history for every unit.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-06-chronicle/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 1.6: The chronicle | DAX Interactive">
+	<meta property="og:description" content="A closer look at Legacy&#x27;s chronicle: every civilisation now keeps a record of its great deeds and its losses, from great sieges withstood to armies destroyed, with cards, a history screen and a history for every unit.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-06-chronicle/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/04-alpha-stage-1/chronicle-deed-card.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-09">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 1.6: The chronicle</h1>
+			<p class="meta">9 December 2026 · Max Hakin · Part 6 of the Legacy dev blog · 5 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>ui-design</li><li>mockups</li></ul>
+
+			<p data-b="0"><a href="/dev-blog/legacy/alpha-stage-1/">Alpha Stage 1</a> gave the chronicle a few paragraphs. This post takes a closer look at how it works and the decisions behind it.</p>
+
+			<h2 data-b="1" id="why-a-chronicle">Why a chronicle</h2>
+
+			<p data-b="2">One of the pillars of Legacy is <strong>history made by the players</strong>. Not a scripted story, but the things that actually happened in your game: the city that held out, the army that was wiped out at a ford, the war you won. The vertical slice already noticed some of these (a city could become a legendary candidate through its deeds), but nothing kept them. Once a moment passed, it was gone.</p>
+
+			<p data-b="3">Now each civilisation keeps a <strong>chronicle</strong> of its great deeds and its losses, each with the round, the age, the place and who was involved.</p>
+
+			<h2 data-b="4" id="where-it-lives">Where it lives</h2>
+
+			<p data-b="5">The first decision was where the chronicle should live. The lighter option was to build it in the screen's code from the events the player sees. But then it would be lost when you load a game, and nothing else in the game could read it.</p>
+
+			<p data-b="6">So it lives in the <strong>rules</strong>, like everything else that matters. Each player's chronicle is part of the game state: saved, replayed and checked with the rest. It's filled from a <strong>data table</strong> that says which event makes which entry, how important it is, whether others may see it, and how many an age it may write. That's the same pattern as the identity shifts, and it means adding a new kind of entry is a line of data, not new code.</p>
+
+			<p data-b="7">That choice is already paying off. In stage 2, great deeds give <strong>culture</strong>, and the culture rules simply read the chronicle.</p>
+
+			<p data-b="8"><strong>Privacy</strong> follows the game's fog of war. You see your own chronicle in full. Of your rivals', you see only the public deeds (legendaries crowned, wars won, how they ended the age), and a place only if you've explored it.</p>
+
+			<h2 data-b="9" id="what-counts-as-a-great-deed">What counts as a great deed</h2>
+
+			<p data-b="10">Some entries are simple: a city founded, taken or lost, a legendary crowned, a tradition earned. Others needed a definition.</p>
+
+			<ul data-b="11">
+				<li><strong>A great siege withstood.</strong> My first rule was attacks on a city over a few rounds, but one unit poking at a city isn't a siege. So a siege is <strong>at least 3 units of one enemy at war around the city centre for 3 rounds or more</strong>, without the city falling. The deed is written once the city has been free of them for 2 rounds.</li>
+				<li><strong>A war won.</strong> Each war keeps a tally: 5 for a city taken, 2 for an improvement seized and 1 for an enemy unit destroyed. At peace, the side more than 3 ahead has won. Within 3, it ended even. Wars with barbarians don't count.</li>
+				<li><strong>An army destroyed</strong> is a loss only when its units fell in a fight. Disbanding an army yourself isn't a defeat.</li>
+			</ul>
+
+			<p data-b="12">Every row has a cap per age, so a long war can't flood the chronicle.</p>
+
+			<h2 data-b="13" id="mockup-first">Mockup first</h2>
+
+			<p data-b="14">As with every new screen, it started as a mockup: a deed's card, a loss's card, the history screen and an army's own history.</p>
+
+			<figure data-b="15">
+				<img src="/dev-blog/legacy/media/06-r06-chronicle/2026-12-05-deed-card-mockup.png" width="1120" height="540" alt="Mockup of a great deed card: Harrowgate held, a great siege withstood, with Look at Harrowgate and Close buttons">
+				<figcaption>The deed card mockup, 5 December. The names and numbers are sample content.</figcaption>
+			</figure>
+
+			<p data-b="16">I liked it, but I already know I'll want to completely redesign these screens later. So the question was whether to spend time now getting them exactly right, or to build the basics. I built the basics. The look lives only in the screen code and the words in their own tested layer, so a redesign later replaces those without touching the rules. What mattered now was that each entry records enough (round, age, place, who, what kind) for a better screen to show more later.</p>
+
+			<h2 data-b="17" id="the-cards">The cards</h2>
+
+			<p data-b="18">A great moment pops a <strong>card</strong>, and a loss gets its own card in ash and ember. Smaller moments go to the banner at the top of the screen, as before.</p>
+
+			<figure data-b="19">
+				<img src="/dev-blog/legacy/media/04-alpha-stage-1/chronicle-deed-card.png" width="1152" height="648" alt="A great deed card in the game: Eastholm taken" loading="lazy">
+				<figcaption>A great deed's card. "Look at Eastholm" takes the camera there.</figcaption>
+			</figure>
+
+			<figure data-b="20">
+				<img src="/dev-blog/legacy/media/04-alpha-stage-1/chronicle-loss-card.png" width="1152" height="648" alt="A loss card in ember red and grey" loading="lazy">
+				<figcaption>A loss's card, greyed and struck through in ember.</figcaption>
+			</figure>
+
+			<p data-b="21">One thing changed while building. The plan was for a card to pop when the command that caused it was made. But a loss usually happens in someone else's turn, and in hotseat that's while another player has the screen. So now an entry pops when <strong>its owner next has the screen</strong>. When you take over after a rival's turn, you see "Eastholm lost" then, not them.</p>
+
+			<p data-b="22">To keep cards from getting tedious, only one shows at a time ("+2 more" counts the rest), and a setting lets you choose all cards, losses only or banners only.</p>
+
+			<h2 data-b="23" id="the-history-screen-and-unit-histories">The history screen and unit histories</h2>
+
+			<p data-b="24">The chronicle has its own screen, a new wedge on the dial (or J). It lists everything by age, newest first, with filters for deeds, losses, legendaries, war, cities, armies and ages, and a toggle for your rivals' public deeds.</p>
+
+			<figure data-b="25">
+				<img src="/dev-blog/legacy/media/04-alpha-stage-1/chronicle-history.png" width="1152" height="648" alt="The chronicle history screen with filters and entries" loading="lazy">
+				<figcaption>The history screen.</figcaption>
+			</figure>
+
+			<p data-b="26">Units and armies keep their own short history too: their fights, kills, captures and promotions. The counts are kept whole and the latest 12 lines are listed. It's shown from the History wedge of a unit's menu, which had been a greyed-out placeholder since the slice.</p>
+
+			<figure data-b="27">
+				<img src="/dev-blog/legacy/media/04-alpha-stage-1/chronicle-unit-history.png" width="1152" height="648" alt="A unit&#x27;s history panel beside its radial menu" loading="lazy">
+				<figcaption>A unit's history, opened from its menu.</figcaption>
+			</figure>
+
+			<h2 data-b="28" id="checking-it">Checking it</h2>
+
+			<ul data-b="29">
+				<li><strong>Every table row</strong> has a test that it writes its entry on its event and only then, and stops at its cap. Another test plays a game through the online-ready host and checks that rivals' private entries never reach a player. All 1,485 tests pass.</li>
+				<li><strong>A played game:</strong> the smoke test plays a hotseat game where each side takes the other's city, and checks the deed card, the loss card, the history screen and its filters, and a unit's history.</li>
+				<li><strong>20 computer games</strong> to the end of the age: no refused commands, every replay matched, and the slowest computer turn took 63 ms.</li>
+			</ul>
+
+			<p data-b="30">Because the chronicle is part of the checked game state, games saved before this step no longer replay. That's a price I'll keep paying while the game is in development, and it's why the save format is versioned.</p>
+
+			<h2 data-b="31" id="built-out-of-order">Built out of order</h2>
+
+			<p data-b="32">The chronicle was meant to come after the second age (R-01), so that entries could carry their age. But the second age had to wait for the vertical slice's sign-off, and the chronicle didn't really depend on it. So I built it first, with each entry recording the age as the slice already tracked it. When the second age landed, the chronicle carried on across ages without any change.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-10-two-axes/"><span>Previous</span>Alpha - Stage 2.1: Two axes and four quadrants</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>

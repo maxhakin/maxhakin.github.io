@@ -5,7 +5,15 @@
 	<link href="https://daxinteractive.com/dev-blog/feed.xml" rel="self"/>
 	<link href="https://daxinteractive.com/dev-blog/"/>
 	<id>https://daxinteractive.com/dev-blog/</id>
-	<updated>2026-12-08T12:00:00Z</updated>
+	<updated>2026-12-09T12:00:00Z</updated>
+	<entry>
+		<title>Alpha - Stage 1.6: The chronicle</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/r-06-chronicle/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/r-06-chronicle/</id>
+		<updated>2026-12-09T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>A closer look at Legacy&#x27;s chronicle: every civilisation now keeps a record of its great deeds and its losses, from great sieges withstood to armies destroyed, with cards, a history screen and a history for every unit.</summary>
+	</entry>
 	<entry>
 		<title>Alpha - Stage 2.1: Two axes and four quadrants</title>
 		<link href="https://daxinteractive.com/dev-blog/legacy/r-10-two-axes/"/>

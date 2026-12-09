@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.7: The court and heirs from the family"
 slug: legacy-devlog-r-16-the-court
-date: 2026-12-16
+date: 2026-12-30
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 13

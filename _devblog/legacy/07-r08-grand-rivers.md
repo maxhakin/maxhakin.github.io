@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 1.8: Grand rivers worth settling"
 slug: legacy-devlog-r-08-grand-rivers
-date: 2026-12-10
+date: 2026-12-12
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 7

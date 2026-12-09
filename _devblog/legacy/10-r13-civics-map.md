@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.4: The civics map"
 slug: legacy-devlog-r-13-civics-map
-date: 2026-12-13
+date: 2026-12-21
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 10

@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.8: Posts, and losing the people in them"
 slug: legacy-devlog-r-17-posts
-date: 2026-12-17
+date: 2027-01-02
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 14

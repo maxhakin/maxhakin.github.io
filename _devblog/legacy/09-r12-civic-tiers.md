@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.3: Civic tiers and picks"
 slug: legacy-devlog-r-12-civic-tiers
-date: 2026-12-12
+date: 2026-12-18
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 9

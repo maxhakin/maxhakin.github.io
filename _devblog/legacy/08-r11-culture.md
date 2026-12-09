@@ -1,7 +1,7 @@
 ---
 title: "Alpha - Stage 2.2: Culture becomes a currency"
 slug: legacy-devlog-r-11-culture
-date: 2026-12-11
+date: 2026-12-15
 author: Max Hakin
 series: "Legacy dev blog"
 series_part: 8
