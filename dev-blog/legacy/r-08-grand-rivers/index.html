@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 1.8: Grand rivers worth settling | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="A closer look at Legacy&#x27;s grand rivers: freshwater fish to work, and a grand bridge that carries a city across the river and becomes a crossing for everyone, enemies included.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-08-grand-rivers/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 1.8: Grand rivers worth settling | DAX Interactive">
+	<meta property="og:description" content="A closer look at Legacy&#x27;s grand rivers: freshwater fish to work, and a grand bridge that carries a city across the river and becomes a crossing for everyone, enemies included.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-08-grand-rivers/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/04-alpha-stage-1/grand-bridge.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-12">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 1.8: Grand rivers worth settling</h1>
+			<p class="meta">12 December 2026 · Max Hakin · Part 7 of the Legacy dev blog · 3 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>map-generation</li></ul>
+
+			<p data-b="0"><a href="/dev-blog/legacy/alpha-stage-1/">Alpha Stage 1</a> mentioned grand rivers briefly. This post looks at them more closely. I built this step on 5 December 2026.</p>
+
+			<h2 data-b="1" id="the-problem">The problem</h2>
+
+			<p data-b="2">Legacy has two kinds of river. Small rivers are passable. <strong>Grand rivers</strong> can only be crossed at fords and bridges, so they shape where armies can go. That makes them great for battles, but until now they gave you no reason to build a city beside one. They were walls, not places.</p>
+
+			<p data-b="3">This step gives them two things: something to work, and something to build.</p>
+
+			<h2 data-b="4" id="freshwater-fish">Freshwater fish</h2>
+
+			<p data-b="5">Some stretches of grand river now carry <strong>freshwater fish</strong> (think salmon). Like sea fish, they're worked by fishing boats: the boats give 2 food, and the fish add 2 more. Boats can't work any other grand-river tile.</p>
+
+			<figure data-b="6">
+				<img src="/dev-blog/legacy/media/07-r08-grand-rivers/freshwater-fish.png" width="1280" height="720" alt="Two freshwater fish markers on a grand river beside the city of Kelmouth, with a sea fish marker further off">
+				<figcaption>Freshwater fish on a grand river below Kelmouth, with a sea fish further off for comparison.</figcaption>
+			</figure>
+
+			<p data-b="7">Fish only appear on stretches with no ford or bridge. Grand rivers are deliberately rare: about two a planet. Finding one should feel like finding a good spot.However, I enjoy them so much I think I'll increase their frequency.</p>
+
+			<p data-b="8">There was one technical detail I cared about. The planet generator runs in stages, each drawing from the seeded random generator. If I'd added the fish into an existing stage, every draw after it would shift and <strong>every generated planet would change</strong>. So the fish have their own stage with its own random stream, and a test checks that a planet changes only where fish are placed. Same seed, same planet, now with fish.</p>
+
+			<h2 data-b="9" id="the-grand-bridge">The grand bridge</h2>
+
+			<p data-b="10">A city next to a grand river can build a <strong>grand bridge</strong> across it, once it has Masonry. It costs 60 production, or <strong>half on a ford</strong>, where the river is already shallow.</p>
+
+			<p data-b="11">It works like a quarter. The land around it becomes the city's core, so <strong>the city continues across the river</strong>, and it can build more quarters on the far side. It gives 1 housing and a job worth 1 wealth. I chose a job rather than a flat bonus, so the wealth comes when someone works it.</p>
+
+			<figure data-b="12">
+				<img src="/dev-blog/legacy/media/04-alpha-stage-1/grand-bridge.png" width="1280" height="720" alt="A grand bridge across a grand river beside Harrowgate" loading="lazy">
+				<figcaption>A grand bridge carrying Harrowgate across its river, labelled on the map like a quarter.</figcaption>
+			</figure>
+
+			<h3 data-b="13">A bridge for everyone</h3>
+
+			<p data-b="14">The biggest decision was whether other players could use it. I decided yes: once it's built, a grand bridge is a <strong>crossing for everyone, enemies included</strong>, like any other bridge. It's a real trade-off. Your city gains land and a new route, but you've also opened a way across a river that used to protect you. Bridges can't be destroyed yet; that will come later.</p>
+
+			<p data-b="15">Building this meant solving a small puzzle. The terrain map is fixed during a game, and online play will check that each player has the same one. So a built bridge can't edit the map. Instead, built bridges are a <strong>layer over the map</strong> that every movement rule reads. And it follows the fog of war: another player's units only route across your bridge once they've seen it.</p>
+
+			<h2 data-b="16" id="teaching-the-computer">Teaching the computer</h2>
+
+			<p data-b="17">The computer builds grand bridges too, with a simple rule: build one where a city sits on a grand river with land across. At first, with a low weight, it built none in 20 games. With a higher weight, it built two.</p>
+
+			<p data-b="18">That sounds low, but it's honest. The computer's cities rarely sit on grand rivers: 6 out of about 370 across those games. Bridges will stay rare unless the computer learns to value river sites when it settles.</p>
+
+			<h2 data-b="19" id="checking-it">Checking it</h2>
+
+			<ul data-b="20">
+				<li><strong>Tests</strong> for every rule: fish only on grand rivers (over 8 planet seeds), the boats' yield, the bridge's core land, housing, job and half cost on a ford, every way a bridge is refused, and routes across it for its owner and for others once they've seen it. All 1,445 tests pass.</li>
+				<li><strong>20 computer games</strong> to the end of the age: no refused commands, every replay matched, and the slowest computer turn took 60 ms.</li>
+			</ul>
+
+			<h2 data-b="21" id="built-early">Built early</h2>
+
+			<p data-b="22">This step was planned for after the vertical slice was signed off. But it didn't depend on anything the sign-off would bring, and it didn't touch the parts of the slice still open then, so I built it a day early. Working in separate branches made that safe: it stayed on its own until the slice was done, then merged in.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-06-chronicle/"><span>Previous</span>Alpha - Stage 1.6: The chronicle</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>
