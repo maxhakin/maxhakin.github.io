@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 2.2: Culture becomes a currency | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="Culture is now Legacy&#x27;s fifth yield, banked like a currency: from city centres, a new forum quarter, legendaries and great deeds. Nothing spends it yet, and the computer had to be taught that it&#x27;s worth building forums at all.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-11-culture/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 2.2: Culture becomes a currency | DAX Interactive">
+	<meta property="og:description" content="Culture is now Legacy&#x27;s fifth yield, banked like a currency: from city centres, a new forum quarter, legendaries and great deeds. Nothing spends it yet, and the computer had to be taught that it&#x27;s worth building forums at all.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-11-culture/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/03-alpha-plan/civics-tier-pick-mockup.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-15">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 2.2: Culture becomes a currency</h1>
+			<p class="meta">15 December 2026 · Max Hakin · Part 8 of the Legacy dev blog · 5 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>economy</li><li>ai</li></ul>
+
+			<p data-b="0"><a href="/dev-blog/legacy/r-10-two-axes/">Stage 2.1</a> rebuilt identity on two axes and four quadrants. This one, gives it a currency.</p>
+
+			<h2 data-b="1" id="a-fifth-yield">A fifth yield</h2>
+
+			<p data-b="2">Cities in Legacy produce food, production, wealth and knowledge. Now there's a fifth: <strong>culture</strong>. Unlike the others, it isn't spent inside the city. It goes into a <strong>bank</strong> for your whole civilisation, and it stays there. It carries across ages, a captured city takes none of it with it, and it can never go below zero.</p>
+
+			<p data-b="3">It comes from four places:</p>
+
+			<div data-b="4" class="table-wrap"><table><thead><tr><th>Source</th><th>Culture</th></tr></thead><tbody><tr><td>Each city centre</td><td>+1 a round</td></tr><tr><td>Each filled job in a <strong>forum</strong></td><td>+2 a round</td></tr><tr><td>Each crowned / renowned legendary you hold</td><td>+2 / +1 a round</td></tr><tr><td>A great deed in the chronicle: a great siege withstood, a war won, a legendary crowned</td><td>+10, once</td></tr></tbody></table></div>
+
+			<p data-b="5">The great deeds come from the chronicle I built in stage 1, so it now does more than keep a record. Holding out against a siege is worth something beyond keeping the city.</p>
+
+			<p data-b="6">A legendary's culture goes to <strong>whoever holds it</strong>. Take a rival's legendary city and its culture comes with it. Your bank stays yours, though; you can't steal what someone has already banked.</p>
+
+			<h2 data-b="7" id="the-forum">The forum</h2>
+
+			<p data-b="8">The forum is a new quarter, unlocked by <strong>Writing</strong>. It levels up like the other quarters, and each level adds housing and more jobs, every one worth +2 culture. It's deliberately a match for the scholars' quarter in cost and size, so choosing between them is a choice between knowledge and culture, not a choice between a good quarter and a bad one.</p>
+
+			<p data-b="9">On the map, it's a temple: a plinth, columns and a gabled roof, with a marker of a pediment over three columns. One of the rules I set myself at the start is that <strong>nothing in the game is shown only through art or colour</strong>, so culture's yield pip is a different shape (a cross), not just a different colour.</p>
+
+			<figure data-b="10">
+				<img src="/dev-blog/legacy/media/08-r11-culture/forums-on-the-map.png" width="1280" height="720" alt="Three forums on the map, each marked with a pediment over three columns and &quot;Fo 1&quot;, beside the cities Brindle and Ashford">
+				<figcaption>Forums built by the computer playing my side, round 70. Each is marked "Fo 1" (a forum, level 1); the cream temple with the plum roof beside Ashford is one of the buildings.</figcaption>
+			</figure>
+
+			<p data-b="11">There's no "culture focus" for a city. A forum job counts the same as any other job with the same total yield, and if you want your citizens working the forum, you pin them there. I may change this in the future however, especially If I flesh out culture's purpose and uses like I intend to.</p>
+
+			<p data-b="12">You can see your bank and how much it grows each turn in the yields bar along the top, with a breakdown of where it comes from. Each city's forecast shows its share. Rivals' banks are private.</p>
+
+			<figure data-b="13">
+				<img src="/dev-blog/legacy/media/08-r11-culture/culture-in-the-yields-bar.png" width="1280" height="240" alt="The yields bar&#x27;s culture chip, 164 +11, with its tooltip listing each city&#x27;s culture" loading="lazy">
+				<figcaption>Culture in the yields bar: 164 banked, +11 a turn. The cities with a working forum give 3, the others 1.</figcaption>
+			</figure>
+
+			<figure data-b="14">
+				<img src="/dev-blog/legacy/media/08-r11-culture/forum-in-the-city-panel.png" width="1280" height="720" alt="Brindle&#x27;s city panel: 3 culture a turn, 1 from the city centre and 2 from a pinned forum job" loading="lazy">
+				<figcaption>Brindle's forecast: the city centre gives 1 culture and the pinned forum job 2.</figcaption>
+			</figure>
+
+			<h2 data-b="15" id="nothing-spends-it-yet">Nothing spends it yet</h2>
+
+			<p data-b="16">This step only builds the currency. What it buys comes next:</p>
+
+			<ul data-b="17">
+				<li><strong>Civics:</strong> when a new tier of civics opens, your own quadrant's civic is free and a neighbouring quadrant's costs culture. That's the next step.</li>
+				<li><strong>Governments and policy cards</strong>, a few steps later.</li>
+				<li><strong>Philosophers</strong>, who can recover civics you missed, with the officials.</li>
+			</ul>
+
+			<figure data-b="18">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-tier-pick-mockup.png" width="1096" height="634" alt="Mockup: a tier opens, and you pick one of four civics, one free, two for 60 culture, one closed" loading="lazy">
+				<figcaption>The mockup from part 3 of what culture will pay for: a step sideways into a neighbouring quadrant.</figcaption>
+			</figure>
+
+			<p data-b="19">Culture is only for identity. I decided it won't buy production, legacy or anything else, so it stays a currency with one clear job... for now.</p>
+
+			<h2 data-b="20" id="teaching-the-computer-to-want-culture">Teaching the computer to want culture</h2>
+
+			<p data-b="21">I gave the computer a weight for culture, the same as it has for knowledge, and ran the games. It built <strong>no forums at all</strong>.</p>
+
+			<p data-b="22">The reason was the identity system from the last step. Building a scholars' quarter pushes a civilisation liberal, and the computer values that pull more than a forum's culture. With the scholars' quarter always winning, the forum never got a look in, however I set the weight per point of culture.</p>
+
+			<p data-b="23">The fix was to value a city's <strong>first</strong> culture quarter separately. Now each computer city builds one forum and then judges any more on their merits. In ten games, they built <strong>15 to 19 forums</strong> a game, about one a city.</p>
+
+			<p data-b="24">It's a good example of systems pushing on each other in ways you don't see until you run them together. And it's why each step ends with games between computer players, not just tests.</p>
+
+			<h2 data-b="25" id="what-the-games-showed">What the games showed</h2>
+
+			<p data-b="26">I ran <strong>10 two-age games</strong> between computer civilisations. Every game reached the end of both ages, no command was refused, and every replay matched exactly. All 1,630 tests pass.</p>
+
+			<p data-b="27">The most useful thing these games produced is a measure of how much culture civilisations actually have:</p>
+
+			<div data-b="28" class="table-wrap"><table><thead><tr><th></th><th>Banked</th><th>Income a round</th></tr></thead><tbody><tr><td>End of the first age</td><td>124–435 (average 250)</td><td>3–14 (average 8)</td></tr><tr><td>End of the second age</td><td>390–1,365 (average 749)</td><td>3–29 (average 11)</td></tr></tbody></table></div>
+
+			<p data-b="29">The planned prices for the first age's civics are 40 and 60 culture. These numbers say every civilisation could afford a step sideways long before the age ends, and probably more than one. That's cheaper than I want. My aim is for a culture-minded civilisation to buy about one neighbouring civic an age. So I'll tune the prices against these numbers when I build the picks in the next step.</p>
+
+			<p data-b="30">Two other things changed a little. Average age points dropped slightly (96 to 93 in the first age, with 10 golden ages instead of 13). And <strong>Covenant</strong>, the quadrant nobody reached in the last step's games, now turns up: one civilisation at the first age's end and two at the second.</p>
+
+			<h2 data-b="31" id="next-civic-tiers">Next: civic tiers</h2>
+
+			<p data-b="32">Next comes the step culture was built for. Civics will come in <strong>eight tiers</strong> across the four ages. When a tier opens, every civilisation picks one of its four civics straight away: its own quadrant's for free, a neighbour's for culture, and the diagonal one closed.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-08-grand-rivers/"><span>Previous</span>Alpha - Stage 1.8: Grand rivers worth settling</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>
