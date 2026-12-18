@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 2.3: Civic tiers and picks | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="Civics now come in eight tiers across the four ages. When a tier opens, everyone picks one straight away: your own quadrant&#x27;s free, a neighbour&#x27;s for culture, the diagonal one closed. Plus a computer settler that tried to found the same city 28 times.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-12-civic-tiers/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 2.3: Civic tiers and picks | DAX Interactive">
+	<meta property="og:description" content="Civics now come in eight tiers across the four ages. When a tier opens, everyone picks one straight away: your own quadrant&#x27;s free, a neighbour&#x27;s for culture, the diagonal one closed. Plus a computer settler that tried to found the same city 28 times.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-12-civic-tiers/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/09-r12-civic-tiers/civic-pick-rebuilt.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-18">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 2.3: Civic tiers and picks</h1>
+			<p class="meta">18 December 2026 · Max Hakin · Part 9 of the Legacy dev blog · 6 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>ai</li></ul>
+
+			<p data-b="0">In <a href="/dev-blog/legacy/r-10-two-axes/">Alpha - Stage 2.1</a> identity moved to two axes and four quadrants. <a href="/dev-blog/legacy/r-11-culture/">Last step</a> gave it a currency. This step is what both were built for: choosing civics. Finished on 7 December 2026.</p>
+
+			<h2 data-b="1" id="how-civics-used-to-work">How civics used to work</h2>
+
+			<p data-b="2">In the vertical slice, civics unlocked <strong>by themselves</strong>: go far enough along an axis and you got one. That meant identity decided everything and you never actually made a choice. You just found out what you'd unlocked.</p>
+
+			<h2 data-b="3" id="tiers-that-open-with-time">Tiers that open with time</h2>
+
+			<p data-b="4">Now civics come in <strong>eight tiers</strong>, two per age. Each tier holds four civics, one for each quadrant.</p>
+
+			<div data-b="5" class="table-wrap"><table><thead><tr><th>Tier</th><th>Age</th><th>Opens</th><th>Price of a neighbour's civic</th></tr></thead><tbody><tr><td>1</td><td>Founding</td><td>round 15</td><td>40 culture</td></tr><tr><td>2</td><td>Founding</td><td>round 40</td><td>60</td></tr><tr><td>3</td><td>Kingdoms</td><td>the age's first round</td><td>80</td></tr><tr><td>4</td><td>Kingdoms</td><td>25 rounds in</td><td>100</td></tr><tr><td>5–8</td><td>Engines, the Last Age</td><td>the same pattern</td><td>130 to 220</td></tr></tbody></table></div>
+
+			<p data-b="6">When a tier opens, <strong>every civilisation picks one of its four civics at the start of its next turn</strong>, before it does anything else:</p>
+
+			<ul data-b="7">
+				<li>your <strong>own quadrant's</strong> civic is <strong>free</strong>,</li>
+				<li>a <strong>neighbouring</strong> quadrant's costs <strong>culture</strong>,</li>
+				<li>the <strong>diagonal</strong> quadrant's is <strong>closed</strong> to you.</li>
+			</ul>
+
+			<p data-b="8">The other three are missed. A philosopher will be able to recover them later, at a price.</p>
+
+			<figure data-b="9">
+				<img src="/dev-blog/legacy/media/09-r12-civic-tiers/civic-pick-rebuilt.png" width="1920" height="1080" alt="The civic pick screen: Founding, second tier, Assemblies free, Inquiry and Sacred kingship for 60 culture, Standing army closed">
+				<figcaption>The pick in the game, at round 40. This civilisation is in the Commonwealth, so Assemblies is free, Inquiry and Sacred kingship cost 60 culture it doesn't have yet, and Standing army is closed.</figcaption>
+			</figure>
+
+			<p data-b="10">This is where identity and choice meet. Where you stand decides what's free, culture buys a step sideways, and time keeps bringing new choices. A civic you've taken <strong>stays yours</strong> even if you later drift into another quadrant.</p>
+
+			<p data-b="11">A few details I settled while building:</p>
+
+			<ul data-b="12">
+				<li><strong>The price is set when you pick, not when the tier opened.</strong> If your position crosses into another quadrant before your turn comes, the prices move with you.</li>
+				<li><strong>You can't put the pick off.</strong> Until you've chosen, your other orders are refused. The free civic is always affordable, so the choice never blocks the game.</li>
+				<li><strong>If two tiers are waiting</strong>, you pick them in the order they opened.</li>
+				<li><strong>Each civic taken gives 3 culture points</strong> towards the age's score, however you got it.</li>
+			</ul>
+
+			<h2 data-b="13" id="thirty-two-civics">Thirty-two civics</h2>
+
+			<p data-b="14">The slice's twelve civics are replaced by the full set of <strong>32</strong> from the design. Founding's eight are complete, with their effects. Some needed new kinds of effect, such as a combat bonus that only applies <strong>outside your own land</strong> (raiders), or a yield for each trade deal you have running.</p>
+
+			<p data-b="15">The later tiers' civics use their real effects wherever the rules already have that kind of effect. The rest are in the data and say "(to come)" until the later ages get their content. Each civic also names the <strong>policy card</strong> it gives, ready for the next steps.</p>
+
+			<h2 data-b="16" id="rebuilding-it-to-match-the-mockup">Rebuilding it to match the mockup</h2>
+
+			<p data-b="17">The pick screen comes from round 1 of the civics mockups. The first version that got built didn't look much like it. So I came back to it and rebuilt it in the mockups image.</p>
+
+			<figure data-b="18">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-tier-pick-mockup.png" width="1096" height="634" alt="Mockup: a tier opens, and you pick one of four civics, one free, two for 60 culture, one closed" loading="lazy">
+				<figcaption>The mockup it was built from.</figcaption>
+			</figure>
+
+			<figure data-b="19">
+				<img src="/dev-blog/legacy/media/09-r12-civic-tiers/civic-pick.png" width="1152" height="648" alt="The first version of the pick screen: Founding, first tier, four civics side by side in plain boxes, with the quadrant and culture as lines of text above them" loading="lazy">
+				<figcaption>The first version, before the rebuild: four boxes in a row, with your quadrant and culture as lines of text.</figcaption>
+			</figure>
+
+			<p data-b="20">The rebuilt screen has the mockup's blue edge, rounded corners and shadow, with the title in a serif and the instruction beside it. The four civics sit in two columns, and each card shows:</p>
+
+			<ul data-b="21">
+				<li>a colour swatch beside its <strong>quadrant's name</strong>, in the same colours as the civics map,</li>
+				<li>the civic's name and its effect,</li>
+				<li>the <strong>policy card</strong> it gives, under a thin line,</li>
+				<li>its price beside <strong>Take</strong>: "Free: your quadrant" in gold, the culture price in pink, or "Closed: diagonal to you" in grey.</li>
+			</ul>
+
+			<p data-b="22">Your own quadrant's card is outlined in gold, and the closed one fades. While a pick waits, the top bar shows which quadrant you're in and where you stand on the two axes.</p>
+
+			<p data-b="23">Each quadrant is still <strong>named in words</strong> as well as shown by colour. One of my rules is that nothing in the game is shown through colour alone. And one case the mockup didn't cover stays from the first version: when you can't afford a civic, its card stays, with Take disabled and how much culture you have beside the price.</p>
+
+			<p data-b="24">The government pick, which arrives a couple of steps later, uses the same screen, so it got the new look too.</p>
+
+			<figure data-b="25">
+				<img src="/dev-blog/legacy/media/09-r12-civic-tiers/government-pick.png" width="1920" height="1080" alt="The government pick: first age, four governments in two columns, City league free, War council and Temple state for 120 culture, Kingship closed" loading="lazy">
+				<figcaption>The government pick that follows the civic pick, on the same screen.</figcaption>
+			</figure>
+
+			<p data-b="26">It still needs one fix. At 1280 wide the screen itself fits, but the top bar is now too long with the quadrant on it, and stability and age points run off the right edge. That's on the list.</p>
+
+			<figure data-b="27">
+				<img src="/dev-blog/legacy/media/09-r12-civic-tiers/civic-pick-1280.png" width="1280" height="720" alt="The civic pick at 1280 wide, with the top bar running off the right edge" loading="lazy">
+				<figcaption>The same pick at 1280 wide. The screen fits; the top bar doesn't yet.</figcaption>
+			</figure>
+
+			<h2 data-b="28" id="the-computer-and-what-culture-is-worth">The computer, and what culture is worth</h2>
+
+			<p data-b="29">The computer picks straight away. It takes the free civic unless a neighbour's is worth more to it than the culture it costs, judging effects the same way it judges an heir's characteristics.</p>
+
+			<p data-b="30">Last time I worried the prices were too low, since every civilisation has far more culture banked than a civic costs. It turned out the price barely matters to the computer. What decides how often it buys is <strong>how much it values culture</strong>. Valued highly, it bought no neighbours' civics at all in the first age. Valued lower, it buys about one in most second ages. I've left the prices as designed for now. Governments and card swaps also spend culture, so I'll judge the prices once those exist, and again when I play.</p>
+
+			<p data-b="31">In 10 two-age games, the first age's picks were 58 free and 2 bought. In the second age, it was 36 free and 22 bought. And all four quadrants now appear in the picks, Covenant included.</p>
+
+			<h2 data-b="32" id="the-settler-that-wouldn-t-give-up">The settler that wouldn't give up</h2>
+
+			<p data-b="33">The most useful find came from the big <strong>release-scale</strong> test games, which play all four ages on a full-size planet. In one of them, a computer settler asked to found a city <strong>every round from round 54 to 81</strong>, and was refused 28 times: "Too close to another city".</p>
+
+			<p data-b="34">The city in the way was hidden in the fog, so the computer couldn't see why it was being refused, and nothing told it. The flaw had always been there. This step's changes just led that game to it.</p>
+
+			<p data-b="35">I asked for two fixes:</p>
+
+			<ol data-b="36">
+				<li><strong>The computer is now told when a command is refused</strong>, and never tries to found a city on that tile again.</li>
+				<li><strong>Every player can see which tiles are valid city sites</strong>, even when the city that blocks a tile is still hidden. Your settler's preview, the screen and the computer all agree with the rules, without giving away where the hidden city is.</li>
+			</ol>
+
+			<p data-b="37">There have been no refused foundings since.</p>
+
+			<h2 data-b="38" id="checking-it">Checking it</h2>
+
+			<ul data-b="39">
+				<li><strong>Tests:</strong> tiers open on schedule through a full four-age game, and never in an age that's already over. Prices, refusals, waiting picks in order, culture points, and effects that stay after you leave a quadrant. All 1,642 tests pass.</li>
+				<li><strong>10 two-age games</strong> and <strong>2 four-age release-scale games:</strong> no refused commands, every replay exact.</li>
+				<li><strong>The smoke test</strong> plays a human pick: the screen appears, End turn is refused, and Take on the free civic takes it.</li>
+			</ul>
+
+			<h2 data-b="40" id="next-the-civics-map">Next: the civics map</h2>
+
+			<p data-b="41">Next is the screen I spent sixteen mockup rounds on in stage 1: the civics map, your whole history drawn as one curve through time.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-11-culture/"><span>Previous</span>Alpha - Stage 2.2: Culture becomes a currency</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>
