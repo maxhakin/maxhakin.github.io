@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 2.4: The civics map | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="The civics map from sixteen rounds of mockups is in the game: your civilisation&#x27;s whole history drawn as one curve through time. Three rounds of checks, and the one change I took back.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-13-civics-map/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 2.4: The civics map | DAX Interactive">
+	<meta property="og:description" content="The civics map from sixteen rounds of mockups is in the game: your civilisation&#x27;s whole history drawn as one curve through time. Three rounds of checks, and the one change I took back.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-13-civics-map/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/10-r13-civics-map/civics-map-tiers.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-21">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 2.4: The civics map</h1>
+			<p class="meta">21 December 2026 · Max Hakin · Part 10 of the Legacy dev blog · 3 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>ui-design</li><li>mockups</li></ul>
+
+			<p data-b="0">In stage 1 I spent <a href="/dev-blog/legacy/alpha-stage-1/">sixteen mockup rounds in one day</a> on a single screen: the civics map. This step builds it.</p>
+
+			<h2 data-b="1" id="what-it-shows">What it shows</h2>
+
+			<p data-b="2">The civics map replaces two old screens, the slice's civics screen and its identity panel, because your history <em>is</em> your identity.</p>
+
+			<ul data-b="3">
+				<li>The two identity axes run across the floor, and <strong>time runs through them</strong> towards you.</li>
+				<li>Your position at every turn is drawn as <strong>one curve</strong>, coloured by the quadrant it passes through.</li>
+				<li>Every civic you took stands on the curve as a card, along with each heir's pull and revolution as a dashed jump.</li>
+				<li>A frame marks where each new age began.</li>
+				<li>You can scroll, drag a slider or step from one unlock to the next to travel through your history, and turn and tilt the view.</li>
+			</ul>
+
+			<p data-b="4">Beside it, <strong>All tiers</strong> unfolds a table of every tier: what you took and how, what you missed and what a philosopher would charge to recover it, and what each future civic would cost from where you stand now.</p>
+
+			<figure data-b="5">
+				<img src="/dev-blog/legacy/media/10-r13-civics-map/civics-map-tiers.png" width="1152" height="648" alt="The civics map at round 13 with All tiers open: two tiers listed, each civic free, priced or closed">
+				<figcaption>Early in a game, before the first tier: every future civic shows what it would cost from where you stand.</figcaption>
+			</figure>
+
+			<figure data-b="6">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/civics-mockup-round-16-final.png" width="1096" height="848" alt="The round 16 mockup of the civics map" loading="lazy">
+				<figcaption>The mockup it was built from (round 16).</figcaption>
+			</figure>
+
+			<h2 data-b="7" id="3d-drawn-by-hand">3D, drawn by hand</h2>
+
+			<p data-b="8">The plan said to build the map in Godot's 3D. But the mockup I'd chosen doesn't use real 3D. It <strong>projects</strong> a 3D scene onto a flat canvas, with thick smooth lines, dashes, outlined labels and fading cards. All of that is much easier to get right in 2D. So I decided to build it the same way as the mockup: one 2D control that does the projection itself. It looks and behaves like the mockup, without 3D meshes.</p>
+
+			<p data-b="9">To draw the curve, the game now keeps every civic's round, how it was taken and what it cost, and each heir's pull and revolution. While the game runs, only you can see your own history. Once the game is over, the end screen has a "Civics map" button for every civilisation, so you can compare how everyone got where they ended up.</p>
+
+			<h2 data-b="10" id="three-checks">Three checks</h2>
+
+			<p data-b="11">This was the first step where I looked at the built screen and sent it back. My first look had five changes:</p>
+
+			<ol data-b="12">
+				<li>The map was see-through, with the hex world showing behind it. <strong>Make it opaque.</strong></li>
+				<li><strong>Raise the frame</strong> a little.</li>
+				<li>I could click backwards along the history line but <strong>not forwards</strong>.</li>
+				<li><strong>The line looked flat.</strong> Make it look more 3D, like a cylinder.</li>
+				<li><strong>Move the controls</strong> and the All tiers table to the right side of the screen.</li>
+			</ol>
+
+			<p data-b="13">All five were made. The line became a shaded tube.</p>
+
+			<figure data-b="14">
+				<img src="/dev-blog/legacy/media/10-r13-civics-map/civics-map-tube-line.png" width="1152" height="648" alt="The civics map with the line drawn as a shaded tube, a civic card standing on it" loading="lazy">
+				<figcaption>After the first check: opaque, the controls on the right, and the line as a tube.</figcaption>
+			</figure>
+
+			<p data-b="15">At the second look, the line still didn't look 3D to me. I also asked for one more thing: when the tier table is open and you jump to an unlock on the graph, the table should jump to the <strong>same tier</strong>. Both were built. The line became a solid shaded band, and the table now follows the graph.</p>
+
+			<p data-b="16">At the third look the line still looked wrong. So I had it <strong>reverted to the original plain line</strong>, and passed the step as complete. How the line looks can wait for the visual overhaul.</p>
+
+			<p data-b="17">Rather than keep polishing one line, I'll come back to it with the rest of the art. Every other change from the checks stayed, and the map works.</p>
+
+			<h2 data-b="18" id="checking-it">Checking it</h2>
+
+			<ul data-b="19">
+				<li><strong>Screen tests</strong> for the words and the data behind the map: the curve's points through all four quadrants, age frames, cards, the readout and the tier table. All 1,644 tests pass.</li>
+				<li><strong>The smoke test</strong> opens a civilisation's map at the end of a two-age game, steps back to an earlier unlock, clicks a card, closes it and opens another civilisation's.</li>
+				<li><strong>5 two-age computer games:</strong> no refused commands, every replay exact.</li>
+			</ul>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-12-civic-tiers/"><span>Previous</span>Alpha - Stage 2.3: Civic tiers and picks</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>

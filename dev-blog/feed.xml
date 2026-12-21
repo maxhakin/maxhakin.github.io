@@ -5,7 +5,15 @@
 	<link href="https://daxinteractive.com/dev-blog/feed.xml" rel="self"/>
 	<link href="https://daxinteractive.com/dev-blog/"/>
 	<id>https://daxinteractive.com/dev-blog/</id>
-	<updated>2026-12-18T12:00:00Z</updated>
+	<updated>2026-12-21T12:00:00Z</updated>
+	<entry>
+		<title>Alpha - Stage 2.4: The civics map</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/r-13-civics-map/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/r-13-civics-map/</id>
+		<updated>2026-12-21T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>The civics map from sixteen rounds of mockups is in the game: your civilisation&#x27;s whole history drawn as one curve through time. Three rounds of checks, and the one change I took back.</summary>
+	</entry>
 	<entry>
 		<title>Alpha - Stage 2.3: Civic tiers and picks</title>
 		<link href="https://daxinteractive.com/dev-blog/legacy/r-12-civic-tiers/"/>
