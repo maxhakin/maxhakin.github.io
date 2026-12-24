@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 2.5: Governments and policy cards | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="Governments join the civic tiers: pick one at the second tier of each age, fill its slots with policy cards from your civics, and watch for strain if your people drift away from it.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-14-governments/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 2.5: Governments and policy cards | DAX Interactive">
+	<meta property="og:description" content="Governments join the civic tiers: pick one at the second tier of each age, fill its slots with policy cards from your civics, and watch for strain if your people drift away from it.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-14-governments/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/11-r14-governments/government-screen-mockup.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-24">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 2.5: Governments and policy cards</h1>
+			<p class="meta">24 December 2026 · Max Hakin · Part 11 of the Legacy dev blog · 3 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li></ul>
+
+			<p data-b="0">With civics in place, this step adds what they plug into: <strong>governments</strong> and <strong>policy cards</strong>.</p>
+
+			<h2 data-b="1" id="governments">Governments</h2>
+
+			<p data-b="2">Every civilisation starts as a <strong>Chiefdom</strong>, with one military slot and one economic slot.</p>
+
+			<p data-b="3">The second tier of each of the first three ages (tiers 2, 4 and 6) also holds <strong>four governments</strong>, one per quadrant. Straight after picking that tier's civic, you pick a government the same way:</p>
+
+			<ul data-b="4">
+				<li>your own quadrant's is <strong>free</strong>,</li>
+				<li>a neighbouring quadrant's costs <strong>twice the tier's civic price</strong> in culture (120 in the first age),</li>
+				<li>the diagonal one is closed.</li>
+			</ul>
+
+			<p data-b="5">The government you pick is adopted at once, and you <strong>keep it for good</strong>. You can change back to any government you've held, but changing costs <strong>5 stability</strong>, which recovers 1 a round.</p>
+
+			<h2 data-b="6" id="policy-cards">Policy cards</h2>
+
+			<p data-b="7">Each civic you've taken gives you a <strong>policy card</strong>, and a government gives you <strong>slots</strong> to put them in: military, economic, diplomatic, and <strong>wildcards</strong> that take any card. Only slotted cards have an effect.</p>
+
+			<figure data-b="8">
+				<img src="/dev-blog/legacy/media/11-r14-governments/government-screen-mockup.png" width="1112" height="585" alt="Mockup of the government screen: Kingship with Levies in the military slot, Tribute in the wildcard, an empty economic slot and a strain warning">
+				<figcaption>The government screen as mocked up in round 1. The game's version follows it, opened with I.</figcaption>
+			</figure>
+
+			<p data-b="9">Changing your cards is <strong>free</strong> in the turn you gain a civic or a government, and at the start of each new age. Any other time, each card you newly slot costs culture: 5 times the age's number. Moving a card between slots, or emptying one, is always free.</p>
+
+			<p data-b="10">Slotted cards also <strong>pull your identity</strong>: each moves you 1 towards its pole every 5 turns, up to 10 per pole per age across all your cards. So your cards aren't only bonuses. They're also a slow way to steer where your civilisation is heading.</p>
+
+			<h2 data-b="11" id="strain">Strain</h2>
+
+			<p data-b="12">Here's what ties it all together. If your position drifts so that your government's quadrant becomes <strong>diagonal</strong> to where you stand, it starts to <strong>strain</strong> your civilisation: 1 stability a round, up to 10, until you change government or move back. A neighbouring government is fine. Chiefdom never strains.</p>
+
+			<p data-b="13">So a government isn't a choice you make once. It's a commitment that your later actions can pull you away from.</p>
+
+			<h2 data-b="14" id="public-and-private">Public and private</h2>
+
+			<p data-b="15">Everyone can see your government and every government you've held. Your cards are private. When the game works out what your rivals can do, it counts their government's effects but not their cards, because you don't know what those are.</p>
+
+			<h2 data-b="16" id="the-computer">The computer</h2>
+
+			<p data-b="17">The computer picks governments as it picks civics: its own quadrant's free, unless a neighbour's is worth its culture. It fills each slot with the best card it has, and only pays to swap when the gain is worth more than the culture. If its government goes diagonal, it changes to one it holds that isn't.</p>
+
+			<p data-b="18">In 10 two-age games:</p>
+
+			<ul data-b="19">
+				<li>The governments picked were 20 Bastion, 14 Commonwealth, 8 Covenant and 18 Vanguard, all free.</li>
+				<li>There was <strong>one change of government</strong> in all ten games: a civilisation's Kingship went diagonal, and after one strained turn it changed back to Chiefdom.</li>
+				<li>Cards were set 109 times, and only 4 times did the computer pay culture to do it.</li>
+			</ul>
+
+			<figure data-b="20">
+				<img src="/dev-blog/legacy/media/11-r14-governments/civics-map-government-card.png" width="1152" height="648" alt="The civics map at the end of a game, with a government card, Merchant republic, beside a civic card on the curve" loading="lazy">
+				<figcaption>Governments now get their own card on the civics map, on the left of the curve. Civics stay on the right.</figcaption>
+			</figure>
+
+			<h2 data-b="21" id="checking-it">Checking it</h2>
+
+			<ul data-b="22">
+				<li><strong>Tests</strong> for the starting Chiefdom, the government pick waiting after its tier's civic, prices and refusals, changing (stability, and keeping the cards that fit), slots and wildcards, free and paid swaps, the cards' pull and its cap, and strain building and recovering. All 1,672 tests pass.</li>
+				<li><strong>10 two-age games</strong> and <strong>2 four-age release-scale games:</strong> no refused commands, every replay exact. The release-scale games stayed well within the speed budgets: slowest computer turn 167 ms (budget 1 s), slowest round 513 ms (3 s), loading 1.28 s (2 s).</li>
+				<li><strong>The smoke test</strong> takes a government with its Take button, opens the government screen, chooses a card for a slot and sets it.</li>
+			</ul>
+
+			<p data-b="23">The screens are built and tested, but I haven't looked them over in the game myself yet.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-13-civics-map/"><span>Previous</span>Alpha - Stage 2.4: The civics map</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>
