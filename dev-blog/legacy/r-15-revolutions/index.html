@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 2.6: Revolutions bring governments | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="A short step that ties revolutions to the new governments: a revolution you choose lets you take a government in your new quadrant, a forced one imposes it, and your cards are chosen again afterwards.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-15-revolutions/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 2.6: Revolutions bring governments | DAX Interactive">
+	<meta property="og:description" content="A short step that ties revolutions to the new governments: a revolution you choose lets you take a government in your new quadrant, a forced one imposes it, and your cards are chosen again afterwards.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-15-revolutions/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/12-r15-revolutions/transition-before-r15.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2026-12-27">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 2.6: Revolutions bring governments</h1>
+			<p class="meta">27 December 2026 · Max Hakin · Part 12 of the Legacy dev blog · 2 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li></ul>
+
+			<p data-b="0">A short one. This step, R-15, connects the end of an age to the governments from <a href="/dev-blog/legacy/r-14-governments/">the last step</a>. Finished on 8 December 2026.</p>
+
+			<h2 data-b="1" id="how-an-age-ends">How an age ends</h2>
+
+			<p data-b="2">When an age ends, each civilisation chooses how it goes on, depending on how its age went:</p>
+
+			<ul data-b="3">
+				<li><strong>Choose an heir.</strong> The usual path, which keeps the government.</li>
+				<li><strong>A voluntary revolution</strong>, after a golden age. You jump 30 points along one axis, towards a pole you choose.</li>
+				<li><strong>A forced revolution</strong>, after a dark age. You're thrown 30 points away from your strongest pole.</li>
+				<li><strong>Going on with penalties</strong>, the dark age's other option.</li>
+			</ul>
+
+			<figure data-b="4">
+				<img src="/dev-blog/legacy/media/12-r15-revolutions/transition-before-r15.png" width="1152" height="648" alt="The age-end screen after a dark age: accept the revolution, or go on with lasting penalties under a new ruler">
+				<figcaption>The age-end screen before this step, in a short test game where no government tier had opened yet. The revolution now also names the government it brings.</figcaption>
+			</figure>
+
+			<h2 data-b="5" id="what-changed">What changed</h2>
+
+			<p data-b="6">A revolution moves you, often into a new quadrant, so it should change your government too.</p>
+
+			<ul data-b="7">
+				<li><strong>A voluntary revolution names its government.</strong> The screen offers one choice for each pole and each government you could take there: any government of a tier that has already opened, in the quadrant the jump lands you in. That includes one you missed at the time. It's free, and you hold it from then on. You can also keep the government you have.</li>
+				<li><strong>A forced revolution imposes one:</strong> the latest opened government in the quadrant you land in, or Chiefdom if no government tier has opened yet.</li>
+				<li><strong>An heir, or going on with penalties, keeps your government.</strong></li>
+			</ul>
+
+			<p data-b="8">Whatever happens, <strong>your cards</strong> that still fit the new government's slots are kept, and the rest are chosen with a <strong>free swap</strong> in your first turn of the new age. After a revolution changes a human player's government, the government screen opens on their turn so they can do it straight away.</p>
+
+			<p data-b="9">Like every choice at the end of an age, the new government stays private until everyone has chosen.</p>
+
+			<h2 data-b="10" id="the-computer">The computer</h2>
+
+			<p data-b="11">The computer now adds the best government it could take to what a revolution is worth to it. In 10 two-age games there were <strong>5 revolutions</strong>, all voluntary, at the second age's end. Three brought a new government: Temple state once, and City league twice (one of those back to a government it had held before). The other two kept Feudal monarchy. There were no forced revolutions: the three civilisations with dark ages all chose to go on with penalties instead.</p>
+
+			<h2 data-b="12" id="checking-it">Checking it</h2>
+
+			<ul data-b="13">
+				<li><strong>Tests</strong> for what a voluntary revolution offers (including a tier that hasn't opened), what it takes, what a forced one imposes, governments kept by heirs, cards kept and chosen afterwards, and that it all replays. All 1,685 tests pass.</li>
+				<li><strong>10 two-age computer games:</strong> no refused commands, every replay exact.</li>
+			</ul>
+
+			<h2 data-b="14" id="next-people">Next: people</h2>
+
+			<p data-b="15">That completes the identity half of stage 2. Next comes the other half: the <strong>people</strong> who rule.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-14-governments/"><span>Previous</span>Alpha - Stage 2.5: Governments and policy cards</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2026 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>
