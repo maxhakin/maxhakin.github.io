@@ -5,7 +5,15 @@
 	<link href="https://daxinteractive.com/dev-blog/feed.xml" rel="self"/>
 	<link href="https://daxinteractive.com/dev-blog/"/>
 	<id>https://daxinteractive.com/dev-blog/</id>
-	<updated>2026-12-30T12:00:00Z</updated>
+	<updated>2027-01-02T12:00:00Z</updated>
+	<entry>
+		<title>Alpha - Stage 2.8: Posts, and losing the people in them</title>
+		<link href="https://daxinteractive.com/dev-blog/legacy/r-17-posts/"/>
+		<id>https://daxinteractive.com/dev-blog/legacy/r-17-posts/</id>
+		<updated>2027-01-02T12:00:00Z</updated>
+		<author><name>Max Hakin</name></author>
+		<summary>Officials now take posts: generals with armies, administrators and scientists in cities. Posts pull your identity, and when an enemy destroys one, its official may escape or be taken captive.</summary>
+	</entry>
 	<entry>
 		<title>Alpha - Stage 2.7: The court and heirs from the family</title>
 		<link href="https://daxinteractive.com/dev-blog/legacy/r-16-the-court/"/>

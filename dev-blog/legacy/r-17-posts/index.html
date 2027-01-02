@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Alpha - Stage 2.8: Posts, and losing the people in them | DAX Interactive</title>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="description" content="Officials now take posts: generals with armies, administrators and scientists in cities. Posts pull your identity, and when an enemy destroys one, its official may escape or be taken captive.">
+	<link rel="canonical" href="https://daxinteractive.com/dev-blog/legacy/r-17-posts/">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="Alpha - Stage 2.8: Posts, and losing the people in them | DAX Interactive">
+	<meta property="og:description" content="Officials now take posts: generals with armies, administrators and scientists in cities. Posts pull your identity, and when an enemy destroys one, its official may escape or be taken captive.">
+	<meta property="og:url" content="https://daxinteractive.com/dev-blog/legacy/r-17-posts/">
+	<meta property="og:image" content="https://daxinteractive.com/dev-blog/legacy/media/03-alpha-plan/court-pane-mockup.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="alternate" type="application/atom+xml" title="DAX Interactive dev blog" href="/dev-blog/feed.xml">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="stylesheet" href="/dev-blog/dev-blog.css">
+	<meta property="article:published_time" content="2027-01-02">
+</head>
+<body class="devblog">
+	<header>
+		<a class="name" href="/">DAX Interactive</a>
+		<nav>
+			<a href="/dev-blog/">Dev blog</a>
+			<a href="/dev-blog/legacy/">Legacy</a>
+			<a href="/dev-blog/feed.xml">Feed</a>
+		</nav>
+	</header>
+	<main>
+		<article class="post">
+			<p class="crumbs"><a href="/dev-blog/">Dev blog</a> / <a href="/dev-blog/legacy/">Legacy</a></p>
+			<h1 data-title>Alpha - Stage 2.8: Posts, and losing the people in them</h1>
+			<p class="meta">2 January 2027 · Max Hakin · Part 14 of the Legacy dev blog · 3 min read</p>
+			<ul class="tags"><li>gamedev</li><li>4x</li><li>strategy</li><li>godot</li><li>csharp</li><li>game-design</li><li>ai</li><li>performance</li></ul>
+
+			<p data-b="0"><a href="/dev-blog/legacy/r-16-the-court/">Last step</a> gave each civilisation a court. This step, R-17, gives the court something to do. Finished on 8 December 2026.</p>
+
+			<h2 data-b="1" id="posts">Posts</h2>
+
+			<p data-b="2">An official holds one <strong>post</strong> at a time, or is idle. This step builds the first three:</p>
+
+			<div data-b="3" class="table-wrap"><table><thead><tr><th>Post</th><th>Where</th><th>Effect</th><th>Educated for it</th><th>Pulls you</th></tr></thead><tbody><tr><td><strong>General</strong></td><td>an army, or a fighting unit on its own</td><td>its units +10% attacking and defending</td><td>+15%</td><td>nationalist</td></tr><tr><td><strong>Administrator</strong></td><td>one of your cities</td><td>+10% production, +1 contentment</td><td>+15%, +2</td><td>conservative</td></tr><tr><td><strong>Scientist</strong></td><td>a city with a scholars' quarter</td><td>+20% knowledge</td><td>+30%</td><td>liberal</td></tr></tbody></table></div>
+
+			<p data-b="4"><strong>Anyone can fill any post.</strong> An official whose education matches works 50% better, but education never locks you out. I kept the effects modest on purpose: a post should matter without one official deciding a war or a city.</p>
+
+			<p data-b="5">Philosophers, envoys, engineers and spies come in later steps, as more posts in the same system.</p>
+
+			<figure data-b="6">
+				<img src="/dev-blog/legacy/media/03-alpha-plan/court-pane-mockup.png" width="1096" height="1023" alt="Mockup of the court pane: Isolde II as administrator, Aldric as general, Nessa as philosopher, Orrin idle after escaping, and a captive">
+				<figcaption>The court pane as mocked up. This step builds the rules behind it: posts, transit, escapes and captives. The pane itself comes in a later step; for now, posts show in the city panel, on the map and on a selected army.</figcaption>
+			</figure>
+
+			<h2 data-b="7" id="moving-people-around">Moving people around</h2>
+
+			<ul data-b="8">
+				<li><strong>An official's first post of an age takes effect at once</strong>, so a new court isn't held back.</li>
+				<li><strong>Moving them</strong> to another post is free, but they spend <strong>2 rounds in transit</strong>, with no effect.</li>
+				<li><strong>Posts pull your identity:</strong> each official in post moves you 1 towards their post's pole every 5 rounds, up to 10 per kind of post per age. A general pushes you nationalist, a scientist liberal. Who you put where shapes who you become.</li>
+			</ul>
+
+			<h2 data-b="9" id="losing-them">Losing them</h2>
+
+			<p data-b="10">The interesting part is what happens when things go wrong. If an enemy destroys an official's post (a general's army wiped out, or the city taken), the official <strong>escapes</strong> 2 times in 3 and comes back idle after 5 rounds. The other time, they're <strong>captured</strong>.</p>
+
+			<ul data-b="11">
+				<li><strong>The ruler always escapes.</strong></li>
+				<li><strong>Captives can't be used by their captor.</strong> They're held until the captor <strong>releases</strong> them (they're home 2 rounds later), or the age ends. Later, trading them back will be part of diplomacy.</li>
+				<li><strong>Only civilisations take captives.</strong> Officials lost to barbarians or city-states always escape.</li>
+			</ul>
+
+			<p data-b="12">One detail needed care: armies in Legacy break up when they're badly hurt, usually before their last unit falls. So a general would almost never actually be lost. Now <strong>a general stays with the last unit of their army</strong>, and is lost with it. That keeps a general's loss meaningful.</p>
+
+			<h2 data-b="13" id="not-tedious">Not tedious</h2>
+
+			<p data-b="14">A court of six officials, each needing a post after every escape, could become a chore. So the game <strong>suggests</strong> a post for each idle official: their own education's post first, ranked sensibly (a general goes to an army at the front, an administrator to your largest city, a scientist to the city with the most scholars).</p>
+
+			<p data-b="15">The computer uses the same suggestions. It also moves its general to the front when a war starts, and releases a captive once it's at peace with their civilisation.</p>
+
+			<h2 data-b="16" id="what-the-games-showed">What the games showed</h2>
+
+			<p data-b="17">In 10 two-age computer games:</p>
+
+			<ul data-b="18">
+				<li><strong>81 of 90</strong> officials were in post when each age ended, and <strong>200 posts</strong> were given.</li>
+				<li><strong>82 officials escaped, 8 were captured and 6 released.</strong> Most losses are escapes, as designed.</li>
+				<li>Cities sacked rose from 58 to 101 compared with the last step's games.</li>
+				<li><strong>Covenant</strong>, the quadrant that never turned up in the R-10 games, now appears: 5 of 30 civilisations were in it at the end of the first age.</li>
+			</ul>
+
+			<h2 data-b="19" id="a-speed-warning">A speed warning</h2>
+
+			<p data-b="20">The release-scale benchmark plays a whole four-age game: 250 rounds, 11,542 commands. Everything was within budget except one number that came close. <strong>Loading a finished game took 1.94 seconds, against a budget of 2.</strong> Its last snapshot happened to fall 464 commands before the end, twice as far back as in stage 1, so loading had more to replay. It's on my list of things found but not yet fixed.</p>
+
+			<h2 data-b="21" id="checking-it">Checking it</h2>
+
+			<ul data-b="22">
+				<li><strong>Tests</strong> for each post's effect (and that it applies only to its own city or army), transit, every refusal, the pulls and their cap, escapes and captures over 30 seeds (both outcomes, more escapes, the ruler never captured), captives released, generals staying with their last unit, suggestions, and replays. All 1,735 tests pass.</li>
+				<li><strong>10 two-age computer games:</strong> no refused commands, every replay exact.</li>
+			</ul>
+
+			<h2 data-b="23" id="next-the-philosopher">Next: the philosopher</h2>
+
+			<p data-b="24">Next comes the philosopher: an official in a forum who can recover a civic you missed, which is where culture, civics and the court finally meet.</p>
+		</article>
+
+		<nav class="pager" aria-label="More posts in this series">
+			<a class="prev" href="/dev-blog/legacy/r-16-the-court/"><span>Previous</span>Alpha - Stage 2.7: The court and heirs from the family</a>
+			<a class="next" href="/dev-blog/legacy/"><span>Up to date</span>Back to all Legacy posts</a>
+		</nav>
+
+		<aside class="about-dev">
+			<h2>About the developer</h2>
+			<p>Legacy is being made by Max Hakin at DAX Interactive, an independent studio that also makes games and apps for iPhone. Max designs and builds it end to end: the rules, the C# simulation, the Godot client, the interface and the tools that test it.</p>
+			<p>The game is built in Godot 4 with C#, around a deterministic rules library that is kept apart from the engine. These posts follow it from the first prototype towards an alpha and, later, a release on Steam.</p>
+		</aside>
+	</main>
+	<footer>© 2027 DAX Interactive · <a href="/">Home</a> · <a href="/dev-blog/feed.xml">Subscribe to the feed</a></footer>
+</body>
+</html>
